@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import {
     canonical, parseFile, createGateway, verifyBundle, exportKey, restoreKey, issueGrant, readStatus, validateManifest
 } from "../genesis/profile.mjs";
+import { eraseHive } from "../genesis/workshop.mjs";
 
 const schema = JSON.parse(await readFile(new URL("../genesis/gateway-manifest.schema.json", import.meta.url)));
 
@@ -77,4 +78,73 @@ test("lineage grants no authority and a grant binds action, holder, resource, si
     await assert.rejects(readStatus({ ...grant, claims: { ...grant.claims, action: "write" } }, root.bundle, child, schema, now), /scope/);
     await assert.rejects(readStatus({ ...grant, signature: child.bundle.chain.at(-1).signature }, root.bundle, child, schema, now), /grant signature/);
     await assert.rejects(readStatus(grant, root.bundle, { ...child, key: sibling.key }, schema, now), /status request signature/);
+});
+
+function hiveId(hive) {
+    return hive.bundle.chain.at(-1).manifest.id;
+}
+
+test("erasure drops only the selected workshop Hive and its signing key reference", async () => {
+    const selected = await createGateway("Selected", schema);
+    const other = await createGateway("Independent", schema);
+    const hives = new Map([[hiveId(selected), selected], [hiveId(other), other]]);
+    assert.equal(eraseHive(hives, new Map(), hiveId(selected)), true);
+    assert.equal(hives.get(hiveId(selected)), undefined);
+    assert.deepEqual([...hives.values()], [other]);
+    assert.equal(eraseHive(hives, new Map(), hiveId(selected)), false);
+});
+
+test("descendant Hives retain their keys and signed lineage after ancestor erasure", async () => {
+    const root = await createGateway("Root", schema);
+    const child = await createGateway("Child", schema, root);
+    const grandchild = await createGateway("Grandchild", schema, child);
+    const hives = new Map([root, child, grandchild].map(hive => [hiveId(hive), hive]));
+    eraseHive(hives, new Map(), hiveId(root));
+    for (const descendant of [child, grandchild]) {
+        const retained = hives.get(hiveId(descendant));
+        assert.equal(retained.key, descendant.key);
+        assert.equal(retained.bundle.chain[0].manifest.id, hiveId(root));
+        await verifyBundle(retained.bundle, schema);
+    }
+    const branch = await createGateway("New branch", schema, hives.get(hiveId(child)));
+    await verifyBundle(branch.bundle, schema);
+});
+
+test("erasure deletes incoming and outgoing grants and retains unrelated local grants", async () => {
+    const root = await createGateway("Root", schema);
+    const selected = await createGateway("Selected", schema, root);
+    const child = await createGateway("Child", schema, selected);
+    const peer = await createGateway("Peer", schema, root);
+    const hives = new Map([root, selected, child, peer].map(hive => [hiveId(hive), hive]));
+    const incoming = await issueGrant(root, hiveId(selected));
+    const outgoing = await issueGrant(selected, hiveId(child));
+    const unrelated = await issueGrant(root, hiveId(peer));
+    const grants = new Map([[hiveId(selected), incoming], [hiveId(child), outgoing], [hiveId(peer), unrelated]]);
+
+    eraseHive(hives, grants, hiveId(selected));
+
+    assert.deepEqual([...grants], [[hiveId(peer), unrelated]]);
+    assert.match(await readStatus(grants.get(hiveId(peer)), root.bundle, peer, schema), /^Root/);
+    await assert.rejects(readStatus(grants.get(hiveId(child)), selected.bundle, child, schema), /grant/i);
+});
+
+test("an existing backup restores an erased Hive without restoring its local grants", async () => {
+    const original = await createGateway("Original", schema);
+    const child = await createGateway("Child", schema, original);
+    const id = hiveId(original);
+    const publicFile = JSON.stringify(original.bundle);
+    const privateFile = JSON.stringify(await exportKey(original));
+    const hives = new Map([[id, original], [hiveId(child), child]]);
+    const grants = new Map([[hiveId(child), await issueGrant(original, hiveId(child))]]);
+
+    eraseHive(hives, grants, id);
+    const restored = await restoreKey(parseFile(publicFile), parseFile(privateFile), schema);
+    hives.set(hiveId(restored), restored);
+
+    assert.equal(hiveId(restored), id);
+    assert.notEqual(restored.key, original.key);
+    assert.equal(hives.get(hiveId(child)), child);
+    assert.equal(grants.size, 0);
+    const newChild = await createGateway("New Child", schema, restored);
+    await verifyBundle(newChild.bundle, schema);
 });

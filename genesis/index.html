@@ -64,6 +64,7 @@
           <div class="actions">
             <button id="download" type="button">Download public package</button>
             <button id="backup" type="button">Export private backup</button>
+            <button id="erase" class="erase" type="button">Erase Hive</button>
           </div>
           <p class="footnote">Keys live in this tab. Export a private backup to restore a Hive later. The backup is unencrypted. Store it securely and share only the public package.</p>
           <div id="demo" hidden>
@@ -120,6 +121,20 @@
       </div>
     </section>
   </main>
+  <dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-warning">
+    <h2 id="erase-title">Erase this Hive?</h2>
+    <p id="erase-name" class="erase-name"></p>
+    <p id="erase-id" class="fingerprint"></p>
+    <div id="erase-warning">
+      <p>This removes the Hive and its grants from this workshop. You may permanently lose signing control unless you have its private backup and matching public package.</p>
+      <p>Descendants keep their own keys and signed lineage. Downloaded backups and previously shared public packages cannot be deleted remotely.</p>
+      <p>Erasure applies to this tab. It neither revokes access across a network nor guarantees secure destruction of browser memory.</p>
+    </div>
+    <div class="actions">
+      <button id="cancel-erase" type="button" autofocus>Cancel</button>
+      <button id="confirm-erase" class="primary" type="button">Erase Hive</button>
+    </div>
+  </dialog>
   <footer class="shell footer"><a href="../">Alvearium</a><a href="https://github.com/DerekWiner/alvearium-site">Website source ↗</a></footer>
 </body>
 </html>

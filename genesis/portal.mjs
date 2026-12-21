@@ -2,6 +2,7 @@ import {
     createGateway, verifyBundle, exportKey, restoreKey, parseFile,
     maxFileBytes, maxDepth, issueGrant, readStatus
 } from "./profile.mjs";
+import { eraseHive } from "./workshop.mjs";
 
 const element = id => document.getElementById(id);
 const hives = new Map();
@@ -9,6 +10,10 @@ const grants = new Map();
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
+const workshopControls = [
+    "create-button", "restore-button", "backup", "grant", "read-status", "erase", "active", "download"
+].map(element);
+const eraseDialog = element("erase-dialog");
 let schema;
 
 function renderLineage(id, chain) {
@@ -22,12 +27,19 @@ function renderLineage(id, chain) {
 
 function renderHive() {
     const hive = current();
+    element("results").hidden = !hive;
+    element("grant-status").textContent = "";
+    if (!hive) {
+        element("hive-id").textContent = "";
+        element("lineage").replaceChildren();
+        element("demo").hidden = true;
+        return;
+    }
     const manifest = latest(hive);
     element("hive-id").textContent = manifest.id;
     renderLineage("lineage", chainOf(hive));
     const parentId = chainOf(hive).at(-2)?.manifest.id;
     element("demo").hidden = !hives.has(parentId);
-    element("grant-status").textContent = "";
 }
 
 function saveHive(hive) {
@@ -39,7 +51,6 @@ function saveHive(hive) {
     }
     hives.set(manifest.id, hive);
     element("active").value = manifest.id;
-    element("results").hidden = false;
     renderHive();
 }
 
@@ -63,12 +74,13 @@ function task(id, event, buttonId, statusId, run) {
         event.preventDefault();
         const button = element(buttonId);
         if (button.disabled) return;
-        button.disabled = true;
+        const controls = statusId === "verify-status" ? [button] : workshopControls;
+        for (const control of controls) control.disabled = true;
         const status = element(statusId);
         status.textContent = "Working…";
         try { status.textContent = await run(); }
         catch (error) { status.textContent = error.message; }
-        finally { button.disabled = false; }
+        finally { for (const control of controls) control.disabled = false; }
     });
 }
 
@@ -97,6 +109,38 @@ task("backup", "click", "backup", "workshop-status", async () => {
     return "Private backup exported. Keep this file to yourself.";
 });
 element("active").addEventListener("change", renderHive);
+element("erase").addEventListener("click", () => {
+    const manifest = latest(current());
+    eraseDialog.dataset.hiveId = manifest.id;
+    element("erase-name").textContent = manifest.displayName || "Hive";
+    element("erase-id").textContent = manifest.id;
+    eraseDialog.showModal();
+});
+element("cancel-erase").addEventListener("click", () => eraseDialog.close());
+eraseDialog.addEventListener("close", () => {
+    if (eraseDialog.open) return;
+    delete eraseDialog.dataset.hiveId;
+    element("erase-name").textContent = "";
+    element("erase-id").textContent = "";
+});
+element("confirm-erase").addEventListener("click", () => {
+    const id = eraseDialog.dataset.hiveId;
+    if (!eraseHive(hives, grants, id)) {
+        eraseDialog.close();
+        return;
+    }
+    for (const selector of ["active", "parent"]) {
+        const field = element(selector);
+        const option = Array.from(field.options).find(option => option.value === id);
+        const wasSelected = field.value === id;
+        option?.remove();
+        if (wasSelected && field.options.length) field.selectedIndex = 0;
+    }
+    eraseDialog.close();
+    renderHive();
+    element("workshop-status").textContent = "Hive and its associated grants erased from this workshop.";
+    element(current() ? "active" : "name").focus();
+});
 element("download").addEventListener("click", () => {
     const hive = current();
     download(hive.bundle, "hive-" + latest(hive).id.slice(11, 23) + "-public.json");
