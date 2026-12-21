@@ -1,0 +1,43 @@
+# Alvearium Genesis
+
+> Genesis is an experimental browser workshop for creating independent gateway identities, signing and verifying manifests, tracing recursive lineage and demonstrating scoped local permissions.
+
+Autonomous agent activation, live gateway hosting, peer discovery and network-wide permission enforcement are outside the workshop. Signing keys stay under the user's control. Public gateway packages contain verification material and signed records. Private backups belong in private storage. The portal uses the provisional Genesis 0.1.0 manifest schema and a separate experimental proof profile.
+
+## Workshop and protocol
+
+- [Genesis workshop](./)
+- [Genesis verification notes](verification.md): Proof boundaries, tests and reproducibility.
+- [Genesis Markdown guide](index.html.md): Local workflow, limitations, architecture and licensing.
+- [Genesis protocol draft](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_PROTOCOL.md)
+- [Gateway Manifest Specification](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GATEWAY_MANIFEST_SPEC.md)
+- [Upstream Gateway Manifest JSON Schema](https://github.com/DerekWiner/alvearium-genesis/blob/main/schemas/gateway-manifest.schema.json)
+- [Schema used by this workshop](gateway-manifest.schema.json)
+- [Genesis architecture review](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/ALVEARIUM_INTEGRATION_REVIEW.md)
+- [Genesis conformance plan](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_CONFORMANCE_PLAN.md)
+- [Website implementation and browser proof profile](https://github.com/DerekWiner/alvearium-site/blob/main/README.md)
+
+## Architectural horizons
+
+- [Alvearium](https://github.com/DerekWiner/alvearium): Coordination architecture and bounded local Spawn prototype.
+- [Waggle](https://github.com/DerekWiner/waggle.sol): Proposed interaction and action interfaces.
+- [Hive](https://github.com/DerekWiner/hive.bnb): Proposed governance and coordination.
+- [Kernel69](https://github.com/DerekWiner/kernel69): Validation scripts and proposed trust boundaries.
+- [Nectar](https://github.com/DerekWiner/nectar): Contribution, value and incentives specification.
+- [Chronosphere](https://github.com/DerekWiner/alvearium/blob/main/pages/Whitepaper_chronosphere.md): Temporal memory and provenance research.
+- [Alvearium Commons](https://github.com/DerekWiner/alvearium-commons): Narrow research adapters and receipts, including optional ICM context.
+- [REA](https://github.com/DerekWiner/rea): Evidence-first investigation ecosystem.
+- [REA Core schema](https://github.com/DerekWiner/rea-core/blob/main/src/rea_core/schemas/investigation.schema.json): Implemented investigation contract.
+- [REA Orchestrator](https://github.com/DerekWiner/rea-orchestrator): Runnable local dispatch prototype.
+- [Alvea.net](https://github.com/DerekWiner/alvea-net): Proposed geospatial resource and stewardship workflow.
+
+## Source and contributions
+
+- [Genesis source](https://github.com/DerekWiner/alvearium-genesis)
+- [Genesis protocol discussions and issues](https://github.com/DerekWiner/alvearium-genesis/issues)
+- [Organisation website source](https://github.com/alveari/alveari.github.io)
+- [Original website source](https://github.com/DerekWiner/alvearium-site)
+- [Website issue tracker](https://github.com/DerekWiner/alvearium-site/issues)
+- [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/blob/main/CONTRIBUTING.md)
+- [Provisional Foundation declaration](../foundation/index.html.md)
+- [Site-wide discovery index](../llms.txt)

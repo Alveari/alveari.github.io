@@ -90,3 +90,84 @@ details form { margin-top: .75rem; }
     .panel { margin-top: 1.4rem; }
     .principles { grid-template-columns: 1fr; }
 }
+
+.horizons {
+    border-top: 1px solid var(--line);
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.horizons-intro { max-width: 62ch; }
+.horizons-map {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "waggle hive kernel"
+        "nectar genesis chronosphere"
+        "commons rea alvea";
+    gap: clamp(.3rem, 1.5vw, .85rem);
+    max-width: 760px;
+    padding: 0;
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    list-style: none;
+}
+.horizon-genesis { grid-area: genesis; }
+.horizon-waggle { grid-area: waggle; }
+.horizon-hive { grid-area: hive; }
+.horizon-kernel { grid-area: kernel; }
+.horizon-nectar { grid-area: nectar; }
+.horizon-chronosphere { grid-area: chronosphere; }
+.horizon-commons { grid-area: commons; }
+.horizon-rea { grid-area: rea; }
+.horizon-alvea { grid-area: alvea; }
+.horizons-map a {
+    --shape: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%);
+    --outline: #71542d;
+    --surface: #211a10;
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 116px;
+    height: 100%;
+    padding: 1rem max(10%, .65rem);
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.25;
+}
+.horizons-map a::before, .horizons-map a::after {
+    content: "";
+    position: absolute;
+    clip-path: var(--shape);
+}
+.horizons-map a::before { inset: 0; background: var(--outline); z-index: -2; }
+.horizons-map a::after { inset: 1px 2px; background: var(--surface); z-index: -1; }
+.horizons-map a:hover, .horizons-map a:focus-visible {
+    --outline: var(--gold);
+    --surface: #332512;
+}
+.horizon-genesis a {
+    --outline: var(--gold);
+    --surface: radial-gradient(ellipse, #573917, #2a1b0e);
+}
+.horizon-genesis a::after { inset: 4px 6px; }
+.horizons-map strong {
+    color: var(--ink);
+    font-size: clamp(.94rem, 2.2vw, 1.25rem);
+    overflow-wrap: anywhere;
+}
+.horizons-map span { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.horizons-map span:first-of-type { margin: .25rem 0; color: var(--gold); }
+@media (max-width: 580px) {
+    .horizons-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "genesis genesis"
+            "waggle hive"
+            "kernel nectar"
+            "chronosphere commons"
+            "rea alvea";
+    }
+    .horizon-genesis { width: 70%; justify-self: center; }
+    .top { flex-wrap: wrap; }
+}

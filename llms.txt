@@ -1,0 +1,32 @@
+# Alvearium
+
+> Alvearium explores interoperable cooperation between people, agents and independently operated systems. Genesis is a browser-local gateway workshop. The intelligence dossier records implementation evidence, architectural proposals and research directions.
+
+The live Genesis workshop handles local signing, manifest verification, lineage and a scoped permission demonstration. Autonomous agent activation and cross-component runtime interoperability remain outside the workshop. Use the component repositories and their tests to establish implementation status. Treat historical manifestos and whitepapers as design context.
+
+## Genesis
+
+- [Genesis workshop](genesis/): Public HTML portal.
+- [Genesis Markdown guide](genesis/index.html.md): Workshop scope, operating instructions and architectural relationships.
+- [Genesis verification notes](genesis/verification.md): Proof boundaries, exports and reproducibility.
+- [Genesis discovery index](genesis/llms.txt): Protocol, schemas, source and contribution links.
+
+## Alvearium Foundation
+
+- [Provisional Foundation declaration](foundation/index.html.md): Proposed public-interest stewardship and current institutional status.
+
+## Architecture of Cooperation dossier
+
+- [Human dossier](dossier/)
+- [Dossier discovery guide](dossier/llms.txt): Existing guide to the context packs, preserved at its original path.
+- [Versioned discovery index](dossier/v2/index.json): Context pack URLs, exact Markdown digests and implementation evidence.
+- [Derek Winer ICM](https://useicm.com/icm/icm_derekwiner): Public context conveys no authority to act on behalf of its owner.
+
+## Source and contributions
+
+- [Alvearium source and status](https://github.com/DerekWiner/alvearium)
+- [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/blob/main/CONTRIBUTING.md)
+- [Organisation website repository](https://github.com/alveari/alveari.github.io)
+- [Original website repository](https://github.com/DerekWiner/alvearium-site)
+- [Website maintenance guide](https://github.com/DerekWiner/alvearium-site/blob/main/README.md)
+- [Website licence](https://github.com/DerekWiner/alvearium-site/blob/main/LICENSE)

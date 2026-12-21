@@ -3,14 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://alveari.github.io/genesis/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alvearium">
+  <meta property="og:url" content="https://alveari.github.io/genesis/">
+  <meta property="og:title" content="Alvearium Genesis">
+  <meta property="og:description" content="Intelligence has no single origin. Create a Hive and verify its lineage in your browser.">
+  <meta property="og:image" content="https://alveari.github.io/assets/alvearium-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Alvearium Genesis. The words Intelligence has no single origin beside nested amber hexagons.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alvearium Genesis">
+  <meta name="twitter:description" content="Intelligence has no single origin. Create a Hive and verify its lineage in your browser.">
+  <meta name="twitter:image" content="https://alveari.github.io/assets/alvearium-social.png">
+  <meta name="twitter:image:alt" content="Alvearium Genesis. The words Intelligence has no single origin beside nested amber hexagons.">
   <meta name="description" content="Create an independent Hive, sign a Genesis gateway manifest and explore verifiable lineage in your browser.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#11100e">
-  <meta name="twitter:card" content="summary">
-  <meta property="og:title" content="Alvearium Genesis">
-  <meta property="og:description" content="Intelligence has no single origin. Spawn your Hive.">
+
+
+
   <title>Alvearium Genesis</title>
+  <link rel="alternate" href="index.html.md" type="text/markdown" title="Genesis guide">
+  <link rel="describedby" href="llms.txt" type="text/plain">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="portal.mjs"></script>
 </head>
@@ -20,6 +37,7 @@
     <nav aria-label="Main">
       <a href="#protocol">Protocol</a>
       <a href="#verify">Verify</a>
+      <a href="#horizons">Horizons</a>
     </nav>
   </header>
   <main class="shell">
@@ -120,6 +138,30 @@
         <a class="button" href="https://github.com/DerekWiner/alvearium-commons">Alvearium Commons ↗</a>
       </div>
     </section>
+    <section id="horizons" class="horizons" aria-labelledby="horizons-title">
+      <div class="horizons-intro">
+        <h2 id="horizons-title">Beyond Genesis</h2>
+        <p>Genesis demonstrates browser-local identity, signed lineage and scoped permissions. Autonomous agent activation is outside the workshop.</p>
+        <p>Each component is optional and replaceable. Interoperability through documented interfaces is the design goal.</p>
+      </div>
+      <ul class="horizons-map" role="list" aria-label="Alvearium architectural components">
+        <li class="horizon-genesis"><a href="https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_PROTOCOL.md"><strong>Genesis</strong><span>Local prototype</span><span>Identity &amp; lineage</span></a></li>
+        <li class="horizon-waggle"><a href="https://github.com/DerekWiner/waggle.sol"><strong>Waggle</strong><span>Proposal</span><span>Interaction</span></a></li>
+        <li class="horizon-hive"><a href="https://github.com/DerekWiner/hive.bnb"><strong>Hive</strong><span>Proposal</span><span>Governance</span></a></li>
+        <li class="horizon-kernel"><a href="https://github.com/DerekWiner/kernel69"><strong>Kernel69</strong><span>Experimental scripts</span><span>Trust &amp; validation</span></a></li>
+        <li class="horizon-nectar"><a href="https://github.com/DerekWiner/nectar"><strong>Nectar</strong><span>Specification</span><span>Contribution &amp; value</span></a></li>
+        <li class="horizon-chronosphere"><a href="https://github.com/DerekWiner/alvearium/blob/main/pages/Whitepaper_chronosphere.md"><strong>Chronosphere</strong><span>Research</span><span>Temporal memory</span></a></li>
+        <li class="horizon-commons"><a href="https://github.com/DerekWiner/alvearium-commons"><strong>Commons</strong><span>Context adapter</span><span>Research interoperability</span></a></li>
+        <li class="horizon-rea"><a href="https://github.com/DerekWiner/rea"><strong>REA</strong><span>Working tools</span><span>Evidence &amp; investigation</span></a></li>
+        <li class="horizon-alvea"><a href="https://github.com/DerekWiner/alvea-net"><strong>Alvea.net</strong><span>Proposal</span><span>Resource stewardship</span></a></li>
+      </ul>
+      <div class="actions">
+        <a class="button" href="https://github.com/DerekWiner/alvearium/blob/main/docs/spawn.md">Explore the Alvearium Spawn prototype ↗</a>
+        <a class="button" href="index.html.md">Read the Markdown guide</a>
+        <a class="button" href="verification.md">Technical proofs and limitations</a>
+        <a class="button" href="llms.txt">Machine discovery index</a>
+      </div>
+    </section>
   </main>
   <dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-warning">
     <h2 id="erase-title">Erase this Hive?</h2>
@@ -135,6 +177,6 @@
       <button id="confirm-erase" class="primary" type="button">Erase Hive</button>
     </div>
   </dialog>
-  <footer class="shell footer"><a href="../">Alvearium</a><a href="https://github.com/DerekWiner/alvearium-site">Website source ↗</a></footer>
+  <footer class="shell footer"><a href="../">Alvearium</a><a href="../foundation/">Foundation</a><a href="https://github.com/alveari/alveari.github.io">Website source ↗</a></footer>
 </body>
 </html>

@@ -16,7 +16,17 @@ Do not describe identity verification, production sandboxing, payment processing
 
 ## Deployment
 
-This repository is configured for GitHub Pages. Check the repository's Pages settings and any configured domain before changing deployment structure.
+The organisation site's canonical origin is `https://alveari.github.io/`.
+Serve the root of `main` in the public `alveari/alveari.github.io` repository
+using GitHub Pages. The staged `.nojekyll` marker preserves the static HTML
+and Markdown discovery files. Relative links also work from a local HTTP
+preview. Edition 2 dossier publication metadata retains the original release
+URL and evidence.
+
+The original [website repository](https://github.com/DerekWiner/alvearium-site)
+is the history source. When creating the organisation site, carry forward its
+existing Git commits. Exclude local downloads, credentials and private backups
+from Git and from the Pages publishing source.
 
 ## Maintenance
 
