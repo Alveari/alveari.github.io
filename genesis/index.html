@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create an independent Hive, sign a Genesis gateway manifest and explore verifiable lineage in your browser.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#11100e">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="Alvearium Genesis">
+  <meta property="og:description" content="Intelligence has no single origin. Spawn your Hive.">
+  <title>Alvearium Genesis</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="portal.mjs"></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>Alvearium</a>
+    <nav aria-label="Main">
+      <a href="#protocol">Protocol</a>
+      <a href="#verify">Verify</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Alvearium / Genesis</p>
+        <h1 id="hero-title">Intelligence has <em>no single origin.</em></h1>
+        <p class="intro">Create an independent Hive gateway. Keep your own keys, trace where your Hive came from, and give new Hives a place to begin.</p>
+        <div class="actions">
+          <a class="button primary" href="#spawn">Spawn your Hive <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#protocol">Explore the Protocol</a>
+        </div>
+        <p class="footnote"><span class="dot"></span> Browser prototype · No account or wallet required</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <canvas width="640" height="560" id="honeycomb"></canvas>
+      </div>
+    </section>
+    <section class="workbench" id="spawn" aria-labelledby="spawn-title">
+      <div>
+        <p class="eyebrow">Genesis workshop</p>
+        <h2 id="spawn-title">Begin a lineage.</h2>
+        <p>Start an independent Hive without founder approval, or spawn a descendant from a Hive you control. Each Hive gets its own signing key.</p>
+        <p>A gateway package contains a signed descriptor and lineage evidence. The workshop creates files you can carry between devices.</p>
+      </div>
+      <div class="panel">
+        <noscript><p>Enable JavaScript to use the local Genesis workshop.</p></noscript>
+        <form id="create">
+          <label for="name">Hive name</label>
+          <input id="name" required maxlength="200" placeholder="e.g. Orchard Hive">
+          <label for="parent">Origin</label>
+          <select id="parent"><option value="">Independent gateway</option></select>
+          <button class="primary" id="create-button" disabled>Create Hive</button>
+        </form>
+        <p id="workshop-status" class="feedback" role="status"></p>
+        <section id="results" hidden aria-labelledby="hive-title">
+          <h3 id="hive-title">Your Hives</h3>
+          <label for="active">Select Hive</label>
+          <select id="active"></select>
+          <p id="hive-id" class="fingerprint"></p>
+          <ol id="lineage"></ol>
+          <div class="actions">
+            <button id="download" type="button">Download public package</button>
+            <button id="backup" type="button">Export private backup</button>
+          </div>
+          <p class="footnote">Keys live in this tab. Export a private backup to restore a Hive later. The backup is unencrypted. Store it securely and share only the public package.</p>
+          <div id="demo" hidden>
+            <h3>Scoped permission demo</h3>
+            <p>Try reading the parent’s local status as this child. The parent can grant only that action for 15 minutes in this demo.</p>
+            <div class="actions">
+              <button id="read-status" type="button">Try reading status</button>
+              <button id="grant" type="button">Grant status access</button>
+            </div>
+            <p id="grant-status" role="status"></p>
+          </div>
+        </section>
+        <details>
+          <summary>Restore a Hive from files</summary>
+          <form id="restore">
+            <label for="restore-package">Public package</label>
+            <input type="file" id="restore-package" accept=".json,application/json" required>
+            <label for="restore-key">Matching private backup</label>
+            <input type="file" id="restore-key" accept=".json,application/json" required>
+            <button id="restore-button" disabled>Restore locally</button>
+          </form>
+        </details>
+      </div>
+    </section>
+    <section class="workbench" id="verify" aria-labelledby="verify-title">
+      <div>
+        <p class="eyebrow">Public verification</p>
+        <h2 id="verify-title">Follow the lineage.</h2>
+        <p>Open a shared public package to check manifest signatures and parent attestations back to the root. Files are read locally.</p>
+      </div>
+      <div class="panel">
+        <form id="verify-form">
+          <label for="public-package">Public gateway package</label>
+          <input type="file" id="public-package" accept=".json,application/json" required>
+          <button id="verify-button" disabled>Verify package</button>
+        </form>
+        <p id="verify-status" class="feedback" role="status"></p>
+        <ol id="verified-lineage"></ol>
+      </div>
+    </section>
+    <section id="protocol" class="protocol" aria-labelledby="protocol-title">
+      <p class="eyebrow">The protocol</p>
+      <h2 id="protocol-title">Cooperation between independent Hives.</h2>
+      <div class="principles">
+        <article><h3>Sovereignty</h3><p>A local key controls signing for a Hive identity. The manifest makes no legal ownership claim.</p></article>
+        <article><h3>Recursive lineage</h3><p>A parent attests to a child manifest. Each child can start its own branch. Ancestry carries no inherited permission.</p></article>
+        <article><h3>Scoped authority</h3><p>A separate grant supplies authority for a specific action. The workshop demonstrates a local read-only grant.</p></article>
+      </div>
+      <p class="protocol-note">The portal uses the provisional Genesis 0.1.0 manifest schema and an experimental browser proof format. Gateway hosting, peer discovery, and network cooperation are protocol work. Solana, BNB and NFT-backed permissions are possible future adapters.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_PROTOCOL.md">Read the Genesis specification ↗</a>
+        <a class="button" href="https://github.com/DerekWiner/alvearium">Alvearium source ↗</a>
+        <a class="button" href="https://github.com/DerekWiner/alvearium-commons">Alvearium Commons ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="../">Alvearium</a><a href="https://github.com/DerekWiner/alvearium-site">Website source ↗</a></footer>
+</body>
+</html>
