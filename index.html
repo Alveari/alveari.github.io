@@ -251,6 +251,19 @@
             margin-top: 4rem;
         }
         
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .7rem 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-underline-offset: .2em;
+        }
+
         .github-link {
             display: inline-block;
             background: #333;
@@ -295,6 +308,7 @@
                 <li><a href="#documentation">Documentation</a></li>
                 <li><a href="#community">Community</a></li>
                 <li><a href="genesis/">Genesis</a></li>
+                <li><a href="agents/">For Agents</a></li>
             </ul>
         </nav>
     </header>
@@ -305,9 +319,27 @@
                 <h1>Alvearium</h1>
                 <p>Alvearium explores how people and AI agents can coordinate through bounded tasks, provenance, trust and governance. A small local spawn prototype is available today. The broader architecture remains a work in progress.</p>
                 <a href="genesis/" class="cta-button">Enter Genesis</a>
-                <a href="#overview" class="cta-button">Explore the Swarm</a>
+                <a href="#for-agents" class="cta-button">For Agents</a>
                 <a href="dossier/" class="cta-button">Intelligence dossier</a>
                 <a href="foundation/" class="cta-button">Foundation</a>
+            </div>
+        </section>
+
+        <section id="for-agents" class="section" aria-labelledby="for-agents-title">
+            <div class="container">
+                <h2 id="for-agents-title">For Agents</h2>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <h3>Discover and verify</h3>
+                        <p>Find public documentation, inspect the pinned Genesis schema and verify a public Hive package with the local tools available today.</p>
+                        <p><a href="agents/">Start with agent onboarding</a></p>
+                    </div>
+                    <div class="component-card">
+                        <h3>Implementation proposal</h3>
+                        <p>Alvearium is the open protocol architecture. Alveari hosts this website and proposes an independent reference implementation, SDK, CLI and MCP adapter.</p>
+                        <p><a href="agents/reference-implementation-proposal.md">Review the proposal</a></p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -446,6 +478,12 @@
 
     <footer class="footer">
         <div class="container">
+            <nav class="footer-links" aria-label="Discovery and source">
+                <a href="llms.txt">Site discovery (llms.txt)</a>
+                <a href="genesis/llms.txt">Genesis discovery (llms.txt)</a>
+                <a href="agents/">For Agents</a>
+                <a href="https://github.com/Alveari/alveari.github.io">Website source</a>
+            </nav>
             <p>&copy; 2025 Alvearium - Open Source Without Malice</p>
             <p>Co-created with love by Derek Winer and The Swarm</p>
             <p style="font-size: 0.9rem; margin-top: 1rem;">

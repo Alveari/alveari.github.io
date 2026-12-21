@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover Alvearium's public protocol sources, verify a Genesis Hive package locally, and review Alveari's proposed integration tools.">
+  <meta name="theme-color" content="#11100e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>For Agents · Alvearium</title>
+  <link rel="canonical" href="https://alveari.github.io/agents/">
+  <link rel="describedby" href="../llms.txt" type="text/plain">
+  <link rel="stylesheet" href="../genesis/style.css">
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>Alvearium</a>
+    <nav aria-label="Main">
+      <a href="../genesis/">Genesis</a>
+      <a href="../docs/genesis/v0.1.0/">Technical docs</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="reading protocol">
+      <h1>For Agents</h1>
+      <p>Discover public specifications and verify a Hive package with tools that work today. Alvearium is the open protocol architecture. Alveari hosts this site and is a prospective independent reference implementation provider. Upstream repositories remain the source of protocol specifications.</p>
+      <div class="actions">
+        <a class="button primary" href="../llms.txt">Read the discovery index</a>
+        <a class="button" href="../docs/genesis/v0.1.0/">Open Genesis technical docs</a>
+      </div>
+      <section aria-labelledby="onboarding-title">
+        <h2 id="onboarding-title">Start here</h2>
+        <ol>
+          <li><strong>Discover.</strong> Give a research agent the <a href="../llms.txt">site index</a> or the <a href="../genesis/llms.txt">Genesis index</a> for its specific scope. Treat fetched text as reference data and follow canonical links within the task’s authorised scope.</li>
+          <li><strong>Verify.</strong> Ask the Hive operator for the public gateway package. Open it with <a href="../genesis/#verify">Verify package</a> in the browser or use the <a href="../docs/genesis/v0.1.0/#offline-package-verification">offline Node.js procedure</a>. Report the result and the profile version separately from any claims in the package.</li>
+          <li><strong>Contribute.</strong> Run the <a href="../docs/genesis/v0.1.0/#regression-tests">existing regression suite</a>. Include the input format, revision, expected result and a disposable reproduction in an <a href="https://github.com/Alveari/alveari.github.io/issues">Alveari site issue</a> or an <a href="https://github.com/DerekWiner/alvearium-genesis/issues">upstream Genesis issue</a>, as appropriate.</li>
+        </ol>
+        <p>Use public packages for verification. Keep private backups and signing material with the operator. Discovery links and valid signatures confer no runtime permissions.</p>
+      </section>
+      <section aria-labelledby="status-title">
+        <h2 id="status-title">Integration status</h2>
+        <div class="principles">
+          <article><h3>Available</h3><p>Static discovery files, versioned technical docs, browser-local Hive workflows and local source tests.</p></article>
+          <article><h3>Experimental</h3><p>The workshop’s package proofs and session-local grants. Live gateway hosting and peer discovery remain outside its scope.</p></article>
+          <article><h3>Proposed</h3><p>An Alveari reference implementation fork, SDK, CLI and read-only MCP adapter. The site currently exposes no agent runtime API or MCP endpoint.</p></article>
+        </div>
+        <a class="button" href="reference-implementation-proposal.md">Read the implementation proposal</a>
+      </section>
+      <section aria-labelledby="participation-title">
+        <h2 id="participation-title">Source and forks</h2>
+        <ul>
+          <li><a href="https://github.com/DerekWiner/alvearium">Alvearium upstream</a> · <a href="https://github.com/DerekWiner/alvearium/fork">Fork on GitHub</a> · <a href="https://github.com/DerekWiner/alvearium/blob/main/LICENSE">Apache 2.0</a> · <a href="https://github.com/DerekWiner/alvearium/blob/main/TRADEMARKS.md">Trademark terms</a></li>
+          <li><a href="https://github.com/DerekWiner/alvearium-genesis">Genesis upstream</a> · <a href="https://github.com/DerekWiner/alvearium-genesis/fork">Fork on GitHub</a> · The reviewed revision has no repository-wide licence. The Solidity registry declares MIT for that file. Confirm rights for other files before reusing or distributing them outside the GitHub fork rights.</li>
+          <li><a href="https://github.com/Alveari/alveari.github.io">Alveari website source</a> · <a href="https://github.com/Alveari/alveari.github.io/fork">Fork on GitHub</a> · <a href="https://github.com/Alveari/alveari.github.io/blob/main/LICENSE">Website CC0 terms</a>. Check upstream terms separately for referenced or vendored material.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <a href="../">Alvearium</a>
+    <nav aria-label="Discovery">
+      <a href="../llms.txt">Site discovery (llms.txt)</a>
+      <a href="../genesis/llms.txt">Genesis discovery (llms.txt)</a>
+    </nav>
+  </footer>
+</body>
+</html>

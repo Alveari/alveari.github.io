@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Versioned Genesis v0.1.0 manifest and package verification documentation with pinned upstream provenance.">
+  <meta name="theme-color" content="#11100e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Genesis v0.1.0 Technical Reference · Alveari</title>
+  <link rel="canonical" href="https://alveari.github.io/docs/genesis/v0.1.0/">
+  <link rel="describedby" href="../../../llms.txt" type="text/plain">
+  <link rel="stylesheet" href="../../../genesis/style.css">
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="../../../"><span class="mark" aria-hidden="true"></span>Alvearium</a>
+    <nav aria-label="Main"><a href="../../../agents/">For Agents</a><a href="../../../genesis/">Genesis</a></nav>
+  </header>
+  <main class="shell">
+    <div class="reading protocol">
+      <h1>Genesis v0.1.0</h1>
+      <p>This Alveari reference documents the <strong>provisional manifest schema v0.1.0</strong> and the experimental browser package profile <code>alvearium-genesis-portal-v1</code>. The upstream architectural protocol has its own version, <strong>v0.2.0-draft</strong>.</p>
+      <div class="actions">
+        <a class="button primary" href="../../../genesis/#verify">Verify a public package</a>
+        <a class="button" href="reference.md">Read the technical reference (Markdown)</a>
+      </div>
+      <section aria-labelledby="methods-title">
+        <h2 id="methods-title">Verification</h2>
+        <p>Use the public package and its root-to-leaf chain. The workshop checks the manifest schema and formats, derives identities from public keys, verifies detached signatures and checks each parent attestation. The verifier reports consistency with the supplied keys. Identity ownership and wider trust require separate evidence.</p>
+        <ul>
+          <li><a href="#offline-package-verification">Verify a public package locally with Node.js</a>.</li>
+          <li><a href="#regression-tests">Reproduce the nine regression tests</a>.</li>
+          <li><a href="#security-and-maturity">Review limits, key custody and local permission scope</a>.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="offline-package-verification">
+        <h2 id="offline-package-verification">Offline package verification</h2>
+        <p>Run this from a checkout of Alveari’s website at <code>e6e6e80ed0f0afaf72cfe137cb3d8114e63a5986</code> with Node.js 22 or newer. Replace the argument with the operator-selected public JSON file. Successful verification prints its leaf gateway ID, package profile and chain length. Rejected input produces a nonzero exit.</p>
+        <pre><code>node --input-type=module - ./hive-public.json &lt;&lt;&#x27;JS&#x27;
+import { open, readFile } from &quot;node:fs/promises&quot;;
+import { maxFileBytes, parseFile, verifyBundle } from &quot;./genesis/profile.mjs&quot;;
+
+const file = await open(process.argv[2], &quot;r&quot;);
+const chunks = [];
+try {
+    const info = await file.stat();
+    if (!info.isFile() || info.size &gt; maxFileBytes) {
+        throw new Error(&quot;Select a regular public package file up to 256 KiB.&quot;);
+    }
+    for await (const chunk of file.createReadStream({
+        start: 0, end: maxFileBytes, autoClose: false
+    })) {
+        chunks.push(chunk);
+    }
+} finally {
+    await file.close();
+}
+const bytes = Buffer.concat(chunks);
+if (bytes.length &gt; maxFileBytes) throw new Error(&quot;Package exceeds 256 KiB.&quot;);
+const bundle = parseFile(new TextDecoder(&quot;utf-8&quot;, { fatal: true }).decode(bytes));
+const schema = JSON.parse(await readFile(&quot;./genesis/gateway-manifest.schema.json&quot;, &quot;utf8&quot;));
+const { record } = await verifyBundle(bundle, schema);
+console.log(JSON.stringify({
+    profile: bundle.profile,
+    gateway: record.manifest.id,
+    lineageRecords: bundle.chain.length
+}));
+JS</code></pre>
+      </section>
+      <section aria-labelledby="regression-tests">
+        <h2 id="regression-tests">Regression tests</h2>
+        <p>Run <code>node --test tests/genesis.test.mjs</code> from the same checkout. The nine tests cover canonical input, schema validation, signatures and lineage, backup restoration, grant scope and expiry, and local erasure.</p>
+      </section>
+      <section aria-labelledby="security-and-maturity">
+        <h2 id="security-and-maturity">Security and maturity</h2>
+        <p>Use public packages up to 256 KiB and 32 lineage records. Keep unencrypted private backups with the Hive operator. The browser’s status-read grant is local to the session and expires after 15 minutes. Local erasure leaves remote copies untouched.</p>
+        <p>Alveari’s website serves static discovery and an experimental local workshop. Live gateway hosting, peer discovery, network-wide permissions and the <a href="../../../agents/reference-implementation-proposal.md">proposed integrations</a> remain future work.</p>
+      </section>
+      <section aria-labelledby="provenance-title">
+        <h2 id="provenance-title">Pinned sources</h2>
+        <p>The upstream snapshot is <code>ca1466f18323546cd4fad6c674b01d48f82e23f7</code>. The implementation and test links refer to the Alveari launch commit. The current upstream repository remains authoritative for subsequent drafts.</p>
+        <ul>
+          <li><a href="https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/GENESIS_PROTOCOL.md">Upstream protocol draft</a></li>
+          <li><a href="https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/GATEWAY_MANIFEST_SPEC.md">Upstream manifest specification</a></li>
+          <li><a href="https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/schemas/gateway-manifest.schema.json">Upstream schema</a> · <a href="../../../genesis/gateway-manifest.schema.json">Schema used by the workshop</a></li>
+          <li><a href="https://github.com/Alveari/alveari.github.io/blob/e6e6e80ed0f0afaf72cfe137cb3d8114e63a5986/genesis/profile.mjs">Browser profile source</a> · <a href="https://github.com/Alveari/alveari.github.io/blob/e6e6e80ed0f0afaf72cfe137cb3d8114e63a5986/tests/genesis.test.mjs">Regression tests</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <a href="../../../">Alvearium</a>
+    <nav aria-label="Discovery">
+      <a href="../../../llms.txt">Site discovery (llms.txt)</a>
+      <a href="../../../genesis/llms.txt">Genesis discovery (llms.txt)</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -2,20 +2,31 @@
 
 > Genesis is an experimental browser workshop for creating independent gateway identities, signing and verifying manifests, tracing recursive lineage and demonstrating scoped local permissions.
 
-Autonomous agent activation, live gateway hosting, peer discovery and network-wide permission enforcement are outside the workshop. Signing keys stay under the user's control. Public gateway packages contain verification material and signed records. Private backups belong in private storage. The portal uses the provisional Genesis 0.1.0 manifest schema and a separate experimental proof profile.
+Start with the versioned reference and the pinned upstream specification. Ask the operator for a public gateway package, verify it locally and record the leaf gateway ID and profile. Schema validation describes structure. Signature and lineage verification bind supplied records to public keys. Discovery and verification confer no authority over the Hive.
+
+The workshop implements the provisional v0.1.0 manifest contract and the experimental `alvearium-genesis-portal-v1` package profile. The upstream architecture document is v0.2.0-draft. Private backups are unencrypted and belong with the operator. Gateway hosting, peer discovery, autonomous agent activation and network-wide enforcement remain future work.
+
+## Agent onboarding and checks
+
+- [For Agents](../agents/): Public research, verification and contribution pathways.
+- [Versioned technical reference](../docs/genesis/v0.1.0/): Supported versions, canonical sources and provenance.
+- [Offline verification procedure](../docs/genesis/v0.1.0/#offline-package-verification): Verify an operator-selected public package with the current source and Node.js.
+- [Regression procedure](../docs/genesis/v0.1.0/#regression-tests): Run all nine existing checks.
+- [Security and maturity](../docs/genesis/v0.1.0/#security-and-maturity): Package limits, key custody and verification boundaries.
+- [Reference implementation proposal](../agents/reference-implementation-proposal.md): Future fork, SDK, CLI and MCP work. No agent service endpoint is available today.
 
 ## Workshop and protocol
 
 - [Genesis workshop](./)
 - [Genesis verification notes](verification.md): Proof boundaries, tests and reproducibility.
 - [Genesis Markdown guide](index.html.md): Local workflow, limitations, architecture and licensing.
-- [Genesis protocol draft](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_PROTOCOL.md)
-- [Gateway Manifest Specification](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GATEWAY_MANIFEST_SPEC.md)
-- [Upstream Gateway Manifest JSON Schema](https://github.com/DerekWiner/alvearium-genesis/blob/main/schemas/gateway-manifest.schema.json)
+- [Genesis protocol draft](https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/GENESIS_PROTOCOL.md)
+- [Gateway Manifest Specification](https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/GATEWAY_MANIFEST_SPEC.md)
+- [Upstream Gateway Manifest JSON Schema](https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/schemas/gateway-manifest.schema.json)
 - [Schema used by this workshop](gateway-manifest.schema.json)
-- [Genesis architecture review](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/ALVEARIUM_INTEGRATION_REVIEW.md)
-- [Genesis conformance plan](https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_CONFORMANCE_PLAN.md)
-- [Website implementation and browser proof profile](https://github.com/DerekWiner/alvearium-site/blob/main/README.md)
+- [Genesis architecture review](https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/ALVEARIUM_INTEGRATION_REVIEW.md)
+- [Genesis conformance plan](https://github.com/DerekWiner/alvearium-genesis/blob/ca1466f18323546cd4fad6c674b01d48f82e23f7/docs/GENESIS_CONFORMANCE_PLAN.md)
+- [Website implementation and browser proof profile](https://github.com/Alveari/alveari.github.io/blob/e6e6e80ed0f0afaf72cfe137cb3d8114e63a5986/genesis/profile.mjs)
 
 ## Architectural horizons
 
@@ -34,10 +45,11 @@ Autonomous agent activation, live gateway hosting, peer discovery and network-wi
 ## Source and contributions
 
 - [Genesis source](https://github.com/DerekWiner/alvearium-genesis)
+- [Fork Genesis on GitHub](https://github.com/DerekWiner/alvearium-genesis/fork): At the pinned revision there is no repository-wide licence. Confirm file-level rights before using or distributing material beyond GitHub’s fork permission.
 - [Genesis protocol discussions and issues](https://github.com/DerekWiner/alvearium-genesis/issues)
 - [Organisation website source](https://github.com/alveari/alveari.github.io)
 - [Original website source](https://github.com/DerekWiner/alvearium-site)
-- [Website issue tracker](https://github.com/DerekWiner/alvearium-site/issues)
+- [Website issue tracker](https://github.com/Alveari/alveari.github.io/issues)
 - [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/blob/main/CONTRIBUTING.md)
 - [Provisional Foundation declaration](../foundation/index.html.md)
 - [Site-wide discovery index](../llms.txt)
