@@ -42,3 +42,6 @@ For onboarding, read the Genesis versioned reference, choose the public package 
 - [Fork the Alveari website](https://github.com/Alveari/alveari.github.io/fork): The repository carries CC0 terms for site material. Check upstream terms for referenced or vendored files.
 - [Website maintenance guide](https://github.com/Alveari/alveari.github.io/blob/main/README.md)
 - [Website licence](https://github.com/Alveari/alveari.github.io/blob/main/LICENSE)
+
+
+The Genesis portal also publishes AAA discovery with `action_root: none`. Its authority modifier is a local synthetic demonstration; no autonomous agent actions are available.

@@ -76,3 +76,12 @@ Use the [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/b
 for wider architecture contributions. The [Genesis discovery index](llms.txt)
 and [site-wide index](../llms.txt) link to the source material and dossier.
 The [verification notes](verification.md) describe exactly what each local proof establishes.
+
+
+## Authority and discovery scaffold
+
+The optional Authority modifier creates a browser-local, P-256 signed envelope with a purpose, audience, subject, resource/action labels, expiry, delegation depth, parent commitment and SHA-256 integrity commitment. Its signature uses a separate domain context from Genesis manifest and lineage signatures. PCP/Legatus Ed25519 proof formats and trust models are not interchangeable. Local revocation is a simulation only.
+
+The AAA 0.2 discovery descriptors at `/.well-known/agents.json` and `/.well-known/ai-instructions.json` advertise `action_root: none`, an empty endpoint list and disabled autonomous execution. The context disclosure, approval gate and reproducibility receipt are data-only contract shells. They do not activate an agent or authorize execution.
+
+See the [source pins, interface map and roadmap](interop/README.md) and [offline conformance manifest](interop/conformance.json).

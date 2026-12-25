@@ -2,11 +2,14 @@ import {
     createGateway, verifyBundle, exportKey, restoreKey, parseFile,
     maxFileBytes, maxDepth, issueGrant, readStatus
 } from "./profile.mjs";
-import { eraseHive } from "./workshop.mjs";
+import { eraseHive, eraseAuthorityForHive } from "./workshop.mjs";
+import { issueAuthorityEnvelope, verifyAuthorityChain, simulateRevocation } from "./authority.mjs";
 
 const element = id => document.getElementById(id);
 const hives = new Map();
 const grants = new Map();
+const authorityRecords = new Map();
+const authorityRevocations = new Set();
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
@@ -51,7 +54,31 @@ function saveHive(hive) {
     }
     hives.set(manifest.id, hive);
     element("active").value = manifest.id;
+    renderAuthorityOptions();
     renderHive();
+}
+
+function renderAuthorityOptions() {
+    for (const id of ["authority-issuer", "authority-subject"]) {
+        const select = element(id);
+        const previous = select.value;
+        select.replaceChildren(...[...hives].map(([gateway, hive]) => {
+            const option = new Option((latest(hive).displayName || "Hive") + " · " + gateway.slice(11, 19), gateway);
+            return option;
+        }));
+        if (hives.has(previous)) select.value = previous;
+    }
+    const parentSelect = element("authority-parent");
+    const parentValue = parentSelect.value;
+    parentSelect.replaceChildren(new Option("No parent grant (root issuer)", ""), ...[...authorityRecords].map(([id, record]) =>
+        new Option(record.label, id)));
+    if (authorityRecords.has(parentValue)) parentSelect.value = parentValue;
+    const recordSelect = element("authority-record");
+    const recordValue = recordSelect.value;
+    recordSelect.replaceChildren(...(authorityRecords.size
+        ? [...authorityRecords].map(([id, record]) => new Option(record.label, id))
+        : [new Option("No authority envelopes", "")]));
+    if (authorityRecords.has(recordValue)) recordSelect.value = recordValue;
 }
 
 async function readFile(input) {
@@ -125,10 +152,12 @@ eraseDialog.addEventListener("close", () => {
 });
 element("confirm-erase").addEventListener("click", () => {
     const id = eraseDialog.dataset.hiveId;
+    eraseAuthorityForHive(authorityRecords, authorityRevocations, id);
     if (!eraseHive(hives, grants, id)) {
         eraseDialog.close();
         return;
     }
+    renderAuthorityOptions();
     for (const selector of ["active", "parent"]) {
         const field = element(selector);
         const option = Array.from(field.options).find(option => option.value === id);
@@ -157,6 +186,73 @@ task("read-status", "click", "read-status", "grant-status", async () => {
     const grant = grants.get(latest(child).id);
     if (!grant) throw new Error("Access denied. This child needs an explicit grant from its parent.");
     return await readStatus(grant, hives.get(chainOf(child).at(-2).manifest.id).bundle, child, schema);
+});
+
+element("authority-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = element("authority-status");
+    const button = element("authority-issue");
+    button.disabled = true;
+    status.textContent = "Validating local authority…";
+    try {
+        const issuer = hives.get(element("authority-issuer").value);
+        const subject = hives.get(element("authority-subject").value);
+        if (!issuer || !subject) throw new Error("Create or restore both issuing and subject Hives first.");
+        if (latest(issuer).id === latest(subject).id) throw new Error("Issuer and subject must be different Hives.");
+        const parentId = element("authority-parent").value;
+        const parentEntry = parentId ? authorityRecords.get(parentId) : null;
+        if (parentId && !parentEntry) throw new Error("The selected parent grant is unavailable.");
+        const now = new Date();
+        const expiresAt = new Date(now.getTime() + Number(element("authority-expiry").value) * 60_000).toISOString();
+        const depth = Number(element("authority-depth").value);
+        const envelope = await issueAuthorityEnvelope({
+            issuer, subjectId: latest(subject).id, purpose: element("authority-purpose").value,
+            resources: [element("authority-resource").value], actions: [element("authority-action").value],
+            issuedAt: now.toISOString(), notBefore: now.toISOString(), expiresAt,
+            delegationAllowed: depth > 0, delegationDepth: depth,
+            parentEnvelope: parentEntry ? { envelope: parentEntry.envelope, subjectHive: parentEntry.subjectHive } : null,
+            parentIssuer: parentEntry?.issuerHive ?? null, schema, now: now.getTime(), revoked: authorityRevocations
+        });
+        if (hives.get(latest(issuer).id) !== issuer || hives.get(latest(subject).id) !== subject) {
+            throw new Error("A participating Hive was erased during signing; no local record was retained.");
+        }
+        const commitment = envelope.commitment;
+        authorityRecords.set(commitment, {
+            envelope, issuerHive: issuer, subjectHive: subject, issuerId: latest(issuer).id,
+            subjectId: latest(subject).id,
+            parentCommitment: parentEntry?.envelope.commitment ?? null,
+            label: (latest(issuer).displayName || "Hive") + " → " + (latest(subject).displayName || "Hive") + " · " + commitment.slice(-8)
+        });
+        renderAuthorityOptions();
+        element("authority-record").value = commitment;
+        status.textContent = "Envelope signed. Purpose, scope, expiry, delegation bounds and SHA-256 commitment recorded locally. No action was executed.";
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; }
+});
+
+element("authority-verify").addEventListener("click", async () => {
+    const record = authorityRecords.get(element("authority-record").value);
+    const status = element("authority-status");
+    if (!record) { status.textContent = "Select a local authority envelope."; return; }
+    try {
+        const result = await verifyAuthorityChain(record.envelope, record.issuerHive, {
+            schema, revoked: authorityRevocations,
+            resolveParent: commitment => {
+                const parent = authorityRecords.get(commitment);
+                return parent ? { envelope: parent.envelope, issuer: parent.issuerHive } : null;
+            }
+        });
+        status.textContent = "Signature and SHA-256 commitment verified. Purpose: " + result.claims.purpose + ". Expires: " + result.claims.expiresAt + ". No action was executed.";
+    } catch (error) { status.textContent = error.message; }
+});
+
+element("authority-revoke").addEventListener("click", () => {
+    const record = authorityRecords.get(element("authority-record").value);
+    const status = element("authority-status");
+    if (!record) { status.textContent = "Select a local authority envelope."; return; }
+    const entry = simulateRevocation(record.envelope);
+    authorityRevocations.add(entry.commitment);
+    status.textContent = "Local revocation simulated at " + entry.revokedAt + ". It is not a network revocation.";
 });
 
 function drawHive() {
@@ -202,6 +298,7 @@ try {
     const response = await fetch("./gateway-manifest.schema.json");
     if (!response.ok) throw new Error("The Genesis schema could not be loaded.");
     schema = await response.json();
+    renderAuthorityOptions();
     for (const id of ["create-button", "verify-button", "restore-button"]) element(id).disabled = false;
 } catch (error) {
     element("workshop-status").textContent = error.message;

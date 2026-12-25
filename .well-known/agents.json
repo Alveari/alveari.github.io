@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.2.0",
+  "protocol": "AAA/0.2",
+  "status": "experimental-discovery-only",
+  "live": false,
+  "service_name": "Alvearium Genesis Workshop",
+  "agent_card": {
+    "name": "Alvearium Genesis Workshop",
+    "capabilities": ["read-public-documentation", "verify-user-selected-genesis-package", "create-browser-local-genesis-package"],
+    "endpoints": {
+      "discovery": "/.well-known/ai-instructions.json",
+      "action_root": "none"
+    }
+  },
+  "endpoints": [],
+  "notes": "Discovery metadata only. No callable agent actions, autonomous execution, remote context access, or authority are exposed. User-selected file verification and local workshop operations remain browser interactions.",
+  "last_updated": "2026-12-26"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "AAA/0.2",
+  "version": "0.2.0",
+  "status": "experimental-discovery-only",
+  "live": false,
+  "last_updated": "2026-12-26",
+  "policy": {
+    "allow_autonomous_execution": false,
+    "read_freely": false,
+    "require_human_approval_for": ["any future action execution", "context disclosure", "external tool use", "network permission changes"]
+  },
+  "discovery": {
+    "actions": "/.well-known/agents.json",
+    "context": "/genesis/index.html.md",
+    "full_text": "/genesis/llms.txt",
+    "markdown_twin": "Append .md to the Genesis page URL for the clean Markdown companion."
+  },
+  "safety": {
+    "prohibit_direct_input_to": ["private signing keys", "private Hive backups", "credentials", "secrets"],
+    "require_human_confirmation_for": ["future authority changes", "future execution", "future external disclosure"]
+  },
+  "notes": "No settings actions or out-of-settings actions are declared. action_root is none in agents.json. This descriptor does not grant authority and does not activate an agent."
+}
