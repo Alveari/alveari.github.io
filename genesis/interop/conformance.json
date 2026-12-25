@@ -1,0 +1,16 @@
+{
+  "profile": "alv-interop-conformance-v0.1",
+  "status": "experimental-local-suite",
+  "deterministic": true,
+  "network_required": false,
+  "production_actions": false,
+  "cases": [
+    { "id": "AUTH-POS-001", "category": "authority", "test": "authority envelope binds purpose, audience, subject, scope, expiry and SHA-256 commitment", "expected": "accept" },
+    { "id": "AUTH-NEG-001", "category": "authority", "test": "delegation preserves purpose and audience, narrows scope and expiry, and consumes depth", "expected": "reject widening, mismatch and excess depth" },
+    { "id": "AUTH-NEG-002", "category": "authority", "test": "expiry and simulated local revocation fail closed without changing Genesis lineage", "expected": "reject expired or revoked" },
+    { "id": "AUTH-NEG-003", "category": "authority", "test": "unknown fields, duplicate scope values and signature-profile substitutions reject", "expected": "reject malformed" },
+    { "id": "CTX-POS-001", "category": "context", "test": "context disclosure, approval and reproducibility receipt shells are deterministic and data-only", "expected": "accept synthetic shell" },
+    { "id": "AAA-POS-001", "category": "discovery", "test": "AAA discovery advertises none and contains no callable endpoints", "expected": "accept empty action surface" },
+    { "id": "ERASE-NEG-001", "category": "authority", "test": "erasing a Hive removes its authority records, revocations and descendant grant dependencies only", "expected": "remove selected and dependent local records" }
+  ]
+}

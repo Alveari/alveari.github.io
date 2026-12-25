@@ -53,3 +53,13 @@ The workshop implements the provisional v0.1.0 manifest contract and the experim
 - [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/blob/main/CONTRIBUTING.md)
 - [Provisional Foundation declaration](../foundation/index.html.md)
 - [Site-wide discovery index](../llms.txt)
+
+
+## Experimental authority scaffold
+
+- [Authority schema](authority.schema.json): separate local purpose-bound envelope; it does not change Genesis manifests.
+- [Interop source pins and roadmap](interop/README.md): reviewed upstream interfaces, license boundaries, Alvearium mapping and maturity.
+- [Offline conformance manifest](interop/conformance.json): deterministic synthetic cases.
+- [AAA discovery](../.well-known/agents.json): `action_root` is `none`; no callable production actions.
+
+Authority signing is an experimental P-256 portal profile with a distinct domain context, not PCP/Legatus Ed25519. Context, approval, coordination and receipts are shells only. No live agent activation, network revocation or external execution is present.

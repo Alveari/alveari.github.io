@@ -30,6 +30,8 @@
   <link rel="describedby" href="llms.txt" type="text/plain">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="portal.mjs"></script>
+  <link rel="alternate" type="application/json" href="/.well-known/agents.json" title="AAA agent discovery">
+  <link rel="alternate" type="application/json" href="/.well-known/ai-instructions.json" title="AAA agent instructions">
 </head>
 <body>
   <header class="shell top">
@@ -96,6 +98,37 @@
             <p id="grant-status" role="status"></p>
           </div>
         </section>
+        <section id="authority-demo" aria-labelledby="authority-title">
+            <h3 id="authority-title">Authority modifier · local simulation</h3>
+            <p>Signed permission envelopes stay separate from Genesis lineage. Scope is bound to a purpose, subject, audience and expiry. Delegation can only narrow a parent grant. No declared action is callable here.</p>
+            <form id="authority-form">
+              <label for="authority-issuer">Issuing Hive</label>
+              <select id="authority-issuer" required></select>
+              <label for="authority-subject">Subject Hive</label>
+              <select id="authority-subject" required></select>
+              <label for="authority-purpose">Purpose</label>
+              <input id="authority-purpose" required maxlength="240" value="Review a synthetic gateway status">
+              <label for="authority-resource">Resource identifier</label>
+              <input id="authority-resource" required value="synthetic://gateway/status">
+              <label for="authority-action">Action label (descriptive only)</label>
+              <input id="authority-action" required value="read-synthetic-status">
+              <label for="authority-expiry">Expiry in minutes</label>
+              <input id="authority-expiry" type="number" min="1" max="60" value="15" required>
+              <label for="authority-depth">Remaining delegation depth</label>
+              <input id="authority-depth" type="number" min="0" max="3" value="0" required>
+              <label for="authority-parent">Parent grant for constrained delegation</label>
+              <select id="authority-parent"><option value="">No parent grant (root issuer)</option></select>
+              <button class="primary" id="authority-issue" type="submit">Issue local authority envelope</button>
+            </form>
+            <label for="authority-record">Local authority records</label>
+            <select id="authority-record"><option value="">No authority envelopes</option></select>
+            <div class="actions">
+              <button id="authority-verify" type="button">Verify envelope</button>
+              <button id="authority-revoke" class="erase" type="button">Simulate local revocation</button>
+            </div>
+            <p id="authority-status" role="status"></p>
+            <p class="footnote">The revocation set exists only in this tab. SHA-256 is an integrity commitment, not a network revocation service. Envelope signatures use the portal’s P-256 profile with a distinct authority domain context; Genesis manifest signatures and PCP/Legatus proofs are not interchangeable.</p>
+          </section>
         <details>
           <summary>Restore a Hive from files</summary>
           <form id="restore">
@@ -130,13 +163,25 @@
       <div class="principles">
         <article><h3>Sovereignty</h3><p>A local key controls signing for a Hive identity. The manifest makes no legal ownership claim.</p></article>
         <article><h3>Recursive lineage</h3><p>A parent attests to a child manifest. Each child can start its own branch. Ancestry carries no inherited permission.</p></article>
-        <article><h3>Scoped authority</h3><p>A separate grant supplies authority for a specific action. The workshop demonstrates a local read-only grant.</p></article>
+        <article><h3>Scoped authority</h3><p>A separate authority envelope binds purpose and scope. The workshop demonstrates a local simulation; no action is callable.</p></article>
       </div>
       <p class="protocol-note">The portal uses the provisional Genesis 0.1.0 manifest schema and an experimental browser proof format. Gateway hosting, peer discovery, and network cooperation are protocol work. Solana, BNB and NFT-backed permissions are possible future adapters.</p>
       <div class="actions">
         <a class="button" href="https://github.com/DerekWiner/alvearium-genesis/blob/main/docs/GENESIS_PROTOCOL.md">Read the Genesis specification ↗</a>
         <a class="button" href="https://github.com/DerekWiner/alvearium">Alvearium source ↗</a>
         <a class="button" href="https://github.com/DerekWiner/alvearium-commons">Alvearium Commons ↗</a>
+      </div>
+    </section>
+<section class="protocol" id="interop" aria-labelledby="interop-title">
+      <p class="eyebrow">Authority and coordination</p>
+      <h2 id="interop-title">A scaffold for bounded cooperation.</h2>
+      <p class="protocol-note">AAA metadata describes this public portal with <code>action_root: none</code>. The local contract shells cover digest-only context disclosure, a human approval gate, and reproducibility receipts. They contain no live agent activation, context service or execution adapter.</p>
+      <div class="actions">
+        <a class="button" href="authority.schema.json">Authority envelope schema ↗</a>
+        <a class="button" href="context-disclosure.schema.json">Context disclosure shell ↗</a>
+        <a class="button" href="approval-gate.schema.json">Approval gate shell ↗</a>
+        <a class="button" href="reproducibility-receipt.schema.json">Reproducibility receipt ↗</a>
+        <a class="button" href="interop/README.md">Interop source pins and roadmap ↗</a>
       </div>
     </section>
     <section id="horizons" class="horizons" aria-labelledby="horizons-title">
@@ -182,6 +227,7 @@
   <footer class="shell footer">
     <a href="../">Alvearium</a>
     <nav aria-label="Discovery and source">
+      <a href="/.well-known/agents.json">AAA discovery</a>
       <a href="llms.txt">Genesis discovery (llms.txt)</a>
       <a href="../llms.txt">Site discovery (llms.txt)</a>
       <a href="../foundation/">Foundation</a>

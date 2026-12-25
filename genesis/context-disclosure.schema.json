@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/context-disclosure.schema.json",
+  "title": "Alvearium scoped context disclosure shell",
+  "description": "Digest-only synthetic disclosure record. It carries no context payload or access authority.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "purpose", "audience", "items", "approvalRequired", "commitment"],
+  "properties": {
+    "profile": { "const": "alv-context-disclosure-v0.1" },
+    "purpose": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
+    "items": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["digest", "classification", "disclosed"], "properties": { "digest": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }, "classification": { "enum": ["public", "synthetic-private", "secret"] }, "disclosed": { "type": "boolean" } } } },
+    "approvalRequired": { "const": true },
+    "commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }
+  }
+}

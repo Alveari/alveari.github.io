@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/approval-gate.schema.json",
+  "title": "Alvearium approval gate shell",
+  "description": "A recorded gate state only. No identity provider or execution path is attached.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "requestCommitment", "state", "approverClass", "recordedAt"],
+  "properties": {
+    "profile": { "const": "alv-approval-gate-v0.1" },
+    "requestCommitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+    "state": { "enum": ["pending", "approved-simulated", "rejected-simulated"] },
+    "approverClass": { "const": "human-review-required" },
+    "recordedAt": { "type": "string", "format": "date-time" }
+  }
+}

@@ -75,6 +75,17 @@ async function checkSignature(key, context, value, signature) {
     requireThat(await crypto.subtle.verify(algorithm, key, decode(signature), encoder.encode(canonical([profile, context, value]))), "Invalid " + context + " signature.");
 }
 
+// Authority workshop envelopes use a distinct signing context. This keeps their
+// signatures domain-separated from Genesis manifest, lineage, and local grants.
+export async function signAuthorityValue(key, value) {
+    return sign(key, "authority-envelope-v1", value);
+}
+
+export async function verifyAuthorityValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "authority-envelope-v1", value, signature);
+    return true;
+}
+
 // Schema is the pinned upstream draft. These keywords cover that schema. Unknown keywords fail closed.
 function matches(value, schema) {
     return Object.entries(schema).every(([keyword, rule]) => {

@@ -184,3 +184,7 @@ details form { margin-top: .75rem; }
     .horizon-genesis { width: 70%; justify-self: center; }
     .top { flex-wrap: wrap; }
 }
+
+#authority-demo { margin-top: 1.3rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
+#authority-demo form { margin: 1rem 0; }
+#authority-demo .actions { margin: .7rem 0; }
