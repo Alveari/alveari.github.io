@@ -4,12 +4,20 @@ import {
 } from "./profile.mjs";
 import { eraseHive, eraseAuthorityForHive } from "./workshop.mjs";
 import { issueAuthorityEnvelope, verifyAuthorityChain, simulateRevocation } from "./authority.mjs";
+import { trustRootLocally, issueAdvancedSettings, verifyAdvancedSettingsChain, eraseAdvancedSettingsForHive } from "./settings.mjs";
+import { proposeQueenBeePlan, validateQueenBeePlan, createQueenBeeFamily, queenRoles } from "./queen-bee.mjs";
+import { importProtocolRecord, exportProtocolRecord, advancedSettingsToPcpProposal } from "./interop/adapters.mjs";
 
 const element = id => document.getElementById(id);
 const hives = new Map();
 const grants = new Map();
 const authorityRecords = new Map();
 const authorityRevocations = new Set();
+const trustedRoots = new Map();
+const settingsRecords = new Map();
+const settingsRevocations = new Set();
+const queenMetadata = new Map();
+const protocolRecords = new Map();
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
@@ -32,6 +40,8 @@ function renderHive() {
     const hive = current();
     element("results").hidden = !hive;
     element("grant-status").textContent = "";
+    element("advanced-settings").hidden = hives.size === 0;
+    element("queen-bee").hidden = hives.size === 0;
     if (!hive) {
         element("hive-id").textContent = "";
         element("lineage").replaceChildren();
@@ -40,6 +50,7 @@ function renderHive() {
     }
     const manifest = latest(hive);
     element("hive-id").textContent = manifest.id;
+    element("hive-role").textContent = queenMetadata.get(manifest.id)?.role ?? "";
     renderLineage("lineage", chainOf(hive));
     const parentId = chainOf(hive).at(-2)?.manifest.id;
     element("demo").hidden = !hives.has(parentId);
@@ -79,6 +90,26 @@ function renderAuthorityOptions() {
         ? [...authorityRecords].map(([id, record]) => new Option(record.label, id))
         : [new Option("No authority envelopes", "")]));
     if (authorityRecords.has(recordValue)) recordSelect.value = recordValue;
+    for (const id of ["settings-root", "settings-issuer", "settings-subject", "queen-root"]) {
+        const select = element(id);
+        const previous = select.value;
+        select.replaceChildren(...[...hives].map(([gateway, hive]) => new Option(
+            (latest(hive).displayName || "Hive") + " · " + gateway.slice(11, 19), gateway)));
+        if (hives.has(previous)) select.value = previous;
+    }
+    const parentSettings = element("settings-parent"), priorParent = parentSettings.value;
+    parentSettings.replaceChildren(new Option("Root-issued settings", ""), ...[...settingsRecords].map(([id, record]) => new Option(record.label, id)));
+    if (settingsRecords.has(priorParent)) parentSettings.value = priorParent;
+    const settingsSelect = element("settings-record"), priorSettings = settingsSelect.value;
+    settingsSelect.replaceChildren(...(settingsRecords.size
+        ? [...settingsRecords].map(([id, record]) => new Option(record.label, id))
+        : [new Option("No settings records", "")]));
+    if (settingsRecords.has(priorSettings)) settingsSelect.value = priorSettings;
+    const bridgeSelect = element("bridge-record"), priorBridge = bridgeSelect.value;
+    bridgeSelect.replaceChildren(...(protocolRecords.size
+        ? [...protocolRecords].map(([id, record]) => new Option(record.label, id))
+        : [new Option("No imported records", "")]));
+    if (protocolRecords.has(priorBridge)) bridgeSelect.value = priorBridge;
 }
 
 async function readFile(input) {
@@ -153,6 +184,8 @@ eraseDialog.addEventListener("close", () => {
 element("confirm-erase").addEventListener("click", () => {
     const id = eraseDialog.dataset.hiveId;
     eraseAuthorityForHive(authorityRecords, authorityRevocations, id);
+    eraseAdvancedSettingsForHive(settingsRecords, settingsRevocations, trustedRoots, id);
+    queenMetadata.delete(id);
     if (!eraseHive(hives, grants, id)) {
         eraseDialog.close();
         return;
@@ -253,6 +286,205 @@ element("authority-revoke").addEventListener("click", () => {
     const entry = simulateRevocation(record.envelope);
     authorityRevocations.add(entry.commitment);
     status.textContent = "Local revocation simulated at " + entry.revokedAt + ". It is not a network revocation.";
+});
+
+element("settings-trust").addEventListener("click", async () => {
+    const status = element("settings-trust-status");
+    const hive = hives.get(element("settings-root").value);
+    if (!hive) { status.textContent = "Create or restore a Hive before trusting it."; return; }
+    try {
+        const anchor = await trustRootLocally(hive, schema, { humanConfirmed: true });
+        trustedRoots.set(anchor.gateway, anchor);
+        status.textContent = "This Hive is now an explicit local trust anchor for this tab. No other Hive or network trusts it.";
+    } catch (error) { status.textContent = error.message; }
+});
+
+function parseLines(id) {
+    const lines = element(id).value.split(/\r?\n/u).map(value => value.trim()).filter(Boolean);
+    return [...new Set(lines)];
+}
+
+element("settings-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = element("settings-issue"), status = element("settings-status");
+    button.disabled = true;
+    status.textContent = "Checking trusted root and attenuation limits…";
+    try {
+        const issuer = hives.get(element("settings-issuer").value);
+        const subject = hives.get(element("settings-subject").value);
+        if (!issuer || !subject) throw new Error("Select both an issuer Hive and an independent subject Hive.");
+        const parentId = element("settings-parent").value;
+        const parentRecord = parentId ? settingsRecords.get(parentId) : null;
+        if (parentId && !parentRecord) throw new Error("The selected parent settings are unavailable.");
+        const anchor = parentRecord ? trustedRoots.get(parentRecord.rootId) : trustedRoots.get(latest(issuer).id);
+        if (!anchor) throw new Error("Explicitly trust the root first, or select settings rooted in a trusted Hive.");
+        const now = new Date();
+        const parent = parentRecord ? {
+            settings: parentRecord.settings, subjectHive: parentRecord.subjectHive,
+            resolveParent: commitment => {
+                const record = settingsRecords.get(commitment);
+                return record ? { settings: record.settings, issuer: record.issuerHive } : null;
+            }
+        } : null;
+        const settings = await issueAdvancedSettings({
+            issuer, subjectHive: subject, subjectId: latest(subject).id, trustedRoot: anchor,
+            purpose: element("settings-purpose").value,
+            scope: { resources: parseLines("settings-resources"), actions: parseLines("settings-actions") },
+            budget: { invocations: Number(element("settings-budget-calls").value),
+                contextBytes: Number(element("settings-budget-context").value), receiptRecords: Number(element("settings-budget-receipts").value) },
+            context: { public: element("settings-context-public").checked,
+                syntheticPrivate: element("settings-context-synthetic").checked, secret: false },
+            delegationDepth: Number(element("settings-depth").value),
+            approvalRequired: element("settings-approval").checked,
+            issuedAt: now.toISOString(), expiresAt: new Date(now.getTime() + Number(element("settings-expiry").value) * 60_000).toISOString(),
+            parent, parentIssuer: parentRecord?.issuerHive ?? null, schema, now: now.getTime(), revoked: settingsRevocations
+        });
+        if (hives.get(latest(issuer).id) !== issuer || hives.get(latest(subject).id) !== subject) {
+            throw new Error("A participating Hive was erased during signing; no settings record was retained.");
+        }
+        const commitment = settings.commitment;
+        settingsRecords.set(commitment, {
+            settings, issuerHive: issuer, subjectHive: subject, issuerId: latest(issuer).id,
+            subjectId: latest(subject).id, rootId: anchor.gateway,
+            parentCommitment: settings.claims.parentCommitment,
+            label: (latest(issuer).displayName || "Hive") + " → " + (latest(subject).displayName || "Hive") + " · " + commitment.slice(-8)
+        });
+        renderAuthorityOptions();
+        element("settings-record").value = commitment;
+        status.textContent = "Settings signed and attenuated. Budgets and approvals are configuration only; no action was executed.";
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; }
+});
+
+element("settings-verify").addEventListener("click", async () => {
+    const record = settingsRecords.get(element("settings-record").value), status = element("settings-status");
+    if (!record) { status.textContent = "Select local settings to verify."; return; }
+    try {
+        const result = await verifyAdvancedSettingsChain(record.settings, record.issuerHive, {
+            schema, trustedRoot: trustedRoots.get(record.rootId), subjectHive: record.subjectHive, revoked: settingsRevocations,
+            resolveParent: commitment => {
+                const parent = settingsRecords.get(commitment);
+                return parent ? { settings: parent.settings, issuer: parent.issuerHive, subjectHive: parent.subjectHive } : null;
+            }
+        });
+        status.textContent = "Settings chain verified from the explicitly trusted root. Purpose: " + result.claims.purpose + ". No execution authority was exercised.";
+    } catch (error) { status.textContent = error.message; }
+});
+
+element("settings-revoke").addEventListener("click", () => {
+    const record = settingsRecords.get(element("settings-record").value), status = element("settings-status");
+    if (!record) { status.textContent = "Select local settings to revoke."; return; }
+    settingsRevocations.add(record.settings.commitment);
+    status.textContent = "Local revocation simulated. Descendant settings that depend on this record fail verification.";
+});
+
+element("settings-pcp-projection").addEventListener("click", () => {
+    const record = settingsRecords.get(element("settings-record").value), status = element("settings-status");
+    if (!record) { status.textContent = "Select Advanced Settings first."; return; }
+    download(advancedSettingsToPcpProposal(record.settings), "pcp-grant-projection-UNSIGNED.json");
+    status.textContent = "Downloaded a non-authoritative PCP field projection. PCP identifiers, verifier and Ed25519 signer remain required.";
+});
+
+element("bridge-protocol").addEventListener("change", () => {
+    const versions = { aaa: "AAA/0.2", pcp: "pcp/0.1", "context-layer": "context-layer/0.2-draft", legatus: "legatus/0.1" };
+    element("bridge-version").value = versions[element("bridge-protocol").value];
+});
+element("protocol-bridge-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = element("bridge-status");
+    try {
+        const record = await readFile("bridge-file");
+        const envelope = await importProtocolRecord(element("bridge-protocol").value,
+            element("bridge-version").value, record);
+        const label = element("bridge-protocol").selectedOptions[0].textContent + " · " + envelope.commitment.slice(-8);
+        protocolRecords.set(envelope.commitment, { envelope, label });
+        renderAuthorityOptions();
+        element("bridge-record").value = envelope.commitment;
+        status.textContent = "Record wrapped locally with SHA-256 integrity commitment; source signature remains unverified and unchanged.";
+    } catch (error) { status.textContent = error.message; }
+});
+element("bridge-export").addEventListener("click", async () => {
+    const entry = protocolRecords.get(element("bridge-record").value), status = element("bridge-status");
+    if (!entry) { status.textContent = "Select an imported protocol record."; return; }
+    try {
+        const output = await exportProtocolRecord(entry.envelope, entry.envelope.protocol, entry.envelope.protocolVersion);
+        download(output, entry.envelope.protocol + "-record-unchanged.json");
+        status.textContent = "Original protocol record exported unchanged. This does not assert signature validity or permission.";
+    } catch (error) { status.textContent = error.message; }
+});
+
+let queenPlan;
+function renderQueenPlan() {
+    const container = element("queen-plan");
+    if (!queenPlan) { container.replaceChildren(); return; }
+    const cards = queenPlan.offspring.map(offspring => {
+        const card = document.createElement("fieldset");
+        const legend = document.createElement("legend"); legend.textContent = offspring.draftId;
+        const nameLabel = document.createElement("label"); nameLabel.textContent = "Editable Hive identity";
+        const name = document.createElement("input"); name.value = offspring.displayName; name.maxLength = 200; name.required = true;
+        name.dataset.offspringName = offspring.draftId;
+        const roleLabel = document.createElement("label"); roleLabel.textContent = "Specialist role";
+        const role = document.createElement("select"); role.dataset.offspringRole = offspring.draftId;
+        for (const value of queenRoles) role.add(new Option(value, value));
+        role.value = offspring.role;
+        const coopLabel = document.createElement("label"); coopLabel.textContent = "Cooperation links (select one or more)";
+        const coop = document.createElement("select"); coop.multiple = true; coop.dataset.offspringCoop = offspring.draftId;
+        coop.size = Math.min(4, queenPlan.offspring.length + 1);
+        coop.add(new Option("Queen root", queenPlan.queen));
+        for (const other of queenPlan.offspring) if (other.draftId !== offspring.draftId) coop.add(new Option(other.displayName, other.draftId));
+        for (const selected of offspring.cooperatesWith) {
+            const option = [...coop.options].find(item => item.value === selected); if (option) option.selected = true;
+        }
+        const dependencyLabel = document.createElement("label");
+        dependencyLabel.textContent = "Execution prerequisites (acyclic; descriptive only)";
+        const dependencies = document.createElement("select"); dependencies.multiple = true;
+        dependencies.dataset.offspringDependencies = offspring.draftId;
+        dependencies.size = Math.min(4, queenPlan.offspring.length);
+        for (const other of queenPlan.offspring) if (other.draftId !== offspring.draftId)
+            dependencies.add(new Option(other.displayName, other.draftId));
+        for (const selected of offspring.executionDependencies) {
+            const option = [...dependencies.options].find(item => item.value === selected); if (option) option.selected = true;
+        }
+        card.append(legend, nameLabel, name, roleLabel, role, coopLabel, coop, dependencyLabel, dependencies);
+        return card;
+    });
+    const create = document.createElement("button");
+    create.type = "button"; create.className = "primary"; create.textContent = "Create independent Hive identities locally";
+    create.addEventListener("click", async () => {
+        const status = element("queen-status"); create.disabled = true;
+        try {
+            for (const item of queenPlan.offspring) {
+                item.displayName = container.querySelector(`[data-offspring-name="${item.draftId}"]`).value;
+                item.role = container.querySelector(`[data-offspring-role="${item.draftId}"]`).value;
+                const chooser = container.querySelector(`[data-offspring-coop="${item.draftId}"]`);
+                item.cooperatesWith = [...chooser.selectedOptions].map(option => option.value);
+                const dependencyChooser = container.querySelector(`[data-offspring-dependencies="${item.draftId}"]`);
+                item.executionDependencies = [...dependencyChooser.selectedOptions].map(option => option.value);
+            }
+            validateQueenBeePlan(queenPlan);
+            const queen = hives.get(queenPlan.queen);
+            if (!queen) throw new Error("Queen root was erased; create a new local preview.");
+            const family = await createQueenBeeFamily(queen, queenPlan, schema);
+            for (const item of family) {
+                const id = latest(item.hive).id;
+                queenMetadata.set(id, { role: item.role, cooperatesWith: item.cooperatesWith });
+                saveHive(item.hive);
+            }
+            status.textContent = `Created ${family.length} independently signed local Hives. No model or agent was activated.`;
+        } catch (error) { status.textContent = error.message; }
+        finally { create.disabled = false; }
+    });
+    container.replaceChildren(...cards, create);
+}
+
+element("queen-form").addEventListener("submit", event => {
+    event.preventDefault();
+    try {
+        queenPlan = proposeQueenBeePlan({ queen: element("queen-root").value,
+            label: element("queen-label").value, offspringCount: Number(element("queen-count").value) });
+        renderQueenPlan();
+        element("queen-status").textContent = "Synthetic plan ready. Reciprocal cooperation is allowed; descriptive execution prerequisites must remain acyclic. Edit identities, roles and relationships before local Hive creation.";
+    } catch (error) { element("queen-status").textContent = error.message; }
 });
 
 function drawHive() {

@@ -86,6 +86,15 @@ export async function verifyAuthorityValue(publicKey, value, signature) {
     return true;
 }
 
+export async function signSettingsValue(key, value) {
+    return sign(key, "advanced-settings-v1", value);
+}
+
+export async function verifySettingsValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "advanced-settings-v1", value, signature);
+    return true;
+}
+
 // Schema is the pinned upstream draft. These keywords cover that schema. Unknown keywords fail closed.
 function matches(value, schema) {
     return Object.entries(schema).every(([keyword, rule]) => {
