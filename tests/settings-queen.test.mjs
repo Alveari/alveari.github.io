@@ -104,7 +104,7 @@ test("recursive Settings delegation attenuates scope, budgets, context, expiry a
         resolveParent, seen: new Set([third.commitment]) }), /cycle/);
 });
 
-test("Queen Bee previews are bounded, editable, independently keyed, and reject cooperation cycles", async () => {
+test("Queen Bee previews allow reciprocal cooperation while rejecting execution dependency cycles", async () => {
     const queen = await freshHive("Queen");
     const queenId = queen.bundle.chain.at(-1).manifest.id;
     const plan = proposeQueenBeePlan({ queen: queenId, label: "Orchard", offspringCount: 3 });
@@ -119,14 +119,22 @@ test("Queen Bee previews are bounded, editable, independently keyed, and reject 
     assert.ok(family.every(item => item.hive.bundle.chain.at(-1).manifest.lineage[0].gateway === queenId));
     const knownIds = new Set([queenId, ...ids]);
     assert.ok(family.every(item => item.cooperatesWith.every(id => knownIds.has(id))));
+    assert.ok(family.every(item => Array.isArray(item.executionDependencies)));
     for (const item of family) await verifyBundle(item.hive.bundle, schema);
     const next = await freshHive("Descendant", family[0].hive);
     assert.equal(next.bundle.chain.length, 3);
 
+    const reciprocal = structuredClone(plan);
+    reciprocal.offspring[0].cooperatesWith = [reciprocal.offspring[1].draftId];
+    reciprocal.offspring[1].cooperatesWith = [reciprocal.offspring[0].draftId];
+    assert.equal(validateQueenBeePlan(reciprocal), true);
     const cyclic = structuredClone(plan);
-    cyclic.offspring[0].cooperatesWith = [cyclic.offspring[1].draftId];
-    cyclic.offspring[1].cooperatesWith = [cyclic.offspring[0].draftId];
-    assert.throws(() => validateQueenBeePlan(cyclic), /cycle/);
+    cyclic.offspring[0].executionDependencies = [cyclic.offspring[1].draftId];
+    cyclic.offspring[1].executionDependencies = [cyclic.offspring[0].draftId];
+    assert.throws(() => validateQueenBeePlan(cyclic), /execution dependency graph contains a cycle/);
+    const selfDependent = structuredClone(plan);
+    selfDependent.offspring[0].executionDependencies = [selfDependent.offspring[0].draftId];
+    assert.throws(() => validateQueenBeePlan(selfDependent), /back to itself/);
     assert.throws(() => validateQueenBeePlan(proposeQueenBeePlan({ queen: queenId, offspringCount: 4 })), /one to three/);
     const escalated = structuredClone(plan);
     escalated.offspring[2].role = "root-authority";

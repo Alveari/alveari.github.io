@@ -435,7 +435,17 @@ function renderQueenPlan() {
         for (const selected of offspring.cooperatesWith) {
             const option = [...coop.options].find(item => item.value === selected); if (option) option.selected = true;
         }
-        card.append(legend, nameLabel, name, roleLabel, role, coopLabel, coop);
+        const dependencyLabel = document.createElement("label");
+        dependencyLabel.textContent = "Execution prerequisites (acyclic; descriptive only)";
+        const dependencies = document.createElement("select"); dependencies.multiple = true;
+        dependencies.dataset.offspringDependencies = offspring.draftId;
+        dependencies.size = Math.min(4, queenPlan.offspring.length);
+        for (const other of queenPlan.offspring) if (other.draftId !== offspring.draftId)
+            dependencies.add(new Option(other.displayName, other.draftId));
+        for (const selected of offspring.executionDependencies) {
+            const option = [...dependencies.options].find(item => item.value === selected); if (option) option.selected = true;
+        }
+        card.append(legend, nameLabel, name, roleLabel, role, coopLabel, coop, dependencyLabel, dependencies);
         return card;
     });
     const create = document.createElement("button");
@@ -448,6 +458,8 @@ function renderQueenPlan() {
                 item.role = container.querySelector(`[data-offspring-role="${item.draftId}"]`).value;
                 const chooser = container.querySelector(`[data-offspring-coop="${item.draftId}"]`);
                 item.cooperatesWith = [...chooser.selectedOptions].map(option => option.value);
+                const dependencyChooser = container.querySelector(`[data-offspring-dependencies="${item.draftId}"]`);
+                item.executionDependencies = [...dependencyChooser.selectedOptions].map(option => option.value);
             }
             validateQueenBeePlan(queenPlan);
             const queen = hives.get(queenPlan.queen);
@@ -471,7 +483,7 @@ element("queen-form").addEventListener("submit", event => {
         queenPlan = proposeQueenBeePlan({ queen: element("queen-root").value,
             label: element("queen-label").value, offspringCount: Number(element("queen-count").value) });
         renderQueenPlan();
-        element("queen-status").textContent = "Synthetic plan ready. Edit names, roles and cooperation links before local identity creation.";
+        element("queen-status").textContent = "Synthetic plan ready. Reciprocal cooperation is allowed; descriptive execution prerequisites must remain acyclic. Edit identities, roles and relationships before local Hive creation.";
     } catch (error) { element("queen-status").textContent = error.message; }
 });
 

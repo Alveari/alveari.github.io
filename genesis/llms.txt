@@ -67,6 +67,6 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 ## Advanced Settings and Queen Bee
 
 - Advanced Settings require an explicit local human trust-root selection and attenuate budgets, scopes, context ceilings, expiry, delegation depth and approval requirements across generations.
-- Queen Bee is a deterministic synthetic family planner. It makes no model request and caps each preview at three independently keyed offspring Hives.
+- Queen Bee is a deterministic synthetic family planner. It makes no model request and caps each preview at three independently keyed offspring Hives. Reciprocal cooperation is allowed; descriptive execution prerequisites are checked as a separate acyclic graph and are not executed.
 - The portable protocol bridge preserves foreign JSON and signature bytes. It does not convert signatures or treat unverified PCP, Context Layer or Legatus records as authority.
 - Current executable tests include the pinned AAA strict-pair suite. PCP, Context Layer and Legatus conformance suites have not run locally because their dependencies are unavailable in the isolated environment.

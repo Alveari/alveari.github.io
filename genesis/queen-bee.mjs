@@ -16,7 +16,7 @@ export function proposeQueenBeePlan({ queen, label, offspringCount = 3 }) {
         profile: "alv-queen-bee-plan-v0.1", mode: "synthetic-local-preview", queen,
         offspring: Array.from({ length: offspringCount }, (_, index) => ({
             draftId: `offspring-${index + 1}`, displayName: `${base} ${index + 1}`,
-            role: queenRoles[index % queenRoles.length], cooperatesWith: [queen]
+            role: queenRoles[index % queenRoles.length], cooperatesWith: [queen], executionDependencies: []
         }))
     };
 }
@@ -37,16 +37,22 @@ export function validateQueenBeePlan(plan) {
         requireThat(queenRoles.includes(child.role), "Unknown specialist role.");
         requireThat(Array.isArray(child.cooperatesWith) && new Set(child.cooperatesWith).size === child.cooperatesWith.length,
             "Cooperation links must be unique.");
+        requireThat(Array.isArray(child.executionDependencies) && new Set(child.executionDependencies).size === child.executionDependencies.length,
+            "Execution dependencies must be unique.");
     }
-    const graph = new Map(plan.offspring.map(child => [child.draftId, child.cooperatesWith]));
+    const graph = new Map(plan.offspring.map(child => [child.draftId, child.executionDependencies]));
     for (const child of plan.offspring) {
         for (const target of child.cooperatesWith) {
             requireThat(ids.has(target) && target !== child.draftId, "Cooperation link points outside this plan or back to itself.");
         }
+        for (const target of child.executionDependencies) {
+            requireThat(ids.has(target) && target !== plan.queen && target !== child.draftId,
+                "Execution dependency points outside this plan, to its root, or back to itself.");
+        }
     }
     const visiting = new Set(), visited = new Set();
     function visit(id) {
-        if (visiting.has(id)) throw new Error("Queen Bee cooperation graph contains a cycle.");
+        if (visiting.has(id)) throw new Error("Queen Bee execution dependency graph contains a cycle.");
         if (visited.has(id) || id === plan.queen) return;
         visiting.add(id);
         for (const next of graph.get(id) ?? []) visit(next);
@@ -73,6 +79,8 @@ export async function createQueenBeeFamily(queenHive, plan, schema) {
     return results.map(item => ({
         hive: item.hive, role: item.role,
         cooperatesWith: plan.offspring.find(child => child.draftId === item.draftId).cooperatesWith
-            .map(id => id === queenId ? queenId : actualIds.get(id))
+            .map(id => id === queenId ? queenId : actualIds.get(id)),
+        executionDependencies: plan.offspring.find(child => child.draftId === item.draftId).executionDependencies
+            .map(id => actualIds.get(id))
     }));
 }
