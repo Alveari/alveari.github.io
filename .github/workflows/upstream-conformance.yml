@@ -1,0 +1,79 @@
+name: Pinned upstream conformance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-conformance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pcp:
+    name: PCP pinned reference suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sierracatalina/PCP
+          ref: cc84982fb57c9a8f4d3a90a023fde10747a2662b
+          path: upstream/PCP
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned PCP verifier dependencies
+        working-directory: upstream/PCP
+        run: python -m pip install 'cryptography==46.0.4' 'jsonschema==4.26.0' && python -m pip install -e .
+      - name: Run upstream unit and schema tests
+        working-directory: upstream/PCP
+        run: python -m unittest discover -s tests -v
+      - name: Run upstream manifest conformance vectors
+        working-directory: upstream/PCP
+        run: python scripts/run_conformance.py
+
+  context-layer:
+    name: Context Layer pinned reference conformance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sierracatalina/context-layer
+          ref: fdb374535bfeb44d8bb610a3dfea71cd00b27f9c
+          path: upstream/context-layer
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+      - name: Install lockfile-pinned Context Layer dependencies
+        working-directory: upstream/context-layer
+        run: npm ci
+      - name: Run upstream v0.2.0-draft.1 conformance kit
+        working-directory: upstream/context-layer
+        run: npm run test:conformance
+
+  legatus:
+    name: Legatus pinned reference suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sierracatalina/legatus
+          ref: 5991f154e9ef7dc44e33e76df51094e4aee908a8
+          path: upstream/legatus
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned Legatus verifier dependencies
+        working-directory: upstream/legatus
+        run: python -m pip install 'cryptography==46.0.4' 'rfc8785==0.1.4' 'jsonschema==4.26.0'
+      - name: Run upstream unit and conformance suites
+        working-directory: upstream/legatus
+        run: python -m unittest discover -s tests -v && python -m conformance.run && python -m conformance.trace && python scripts/check_pcp_schemas.py
