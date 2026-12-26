@@ -81,6 +81,7 @@
           <label for="active">Select Hive</label>
           <select id="active"></select>
           <p id="hive-id" class="fingerprint"></p>
+          <p id="hive-role" class="footnote"></p>
           <ol id="lineage"></ol>
           <div class="actions">
             <button id="download" type="button">Download public package</button>
@@ -128,6 +129,88 @@
             </div>
             <p id="authority-status" role="status"></p>
             <p class="footnote">The revocation set exists only in this tab. SHA-256 is an integrity commitment, not a network revocation service. Envelope signatures use the portal’s P-256 profile with a distinct authority domain context; Genesis manifest signatures and PCP/Legatus proofs are not interchangeable.</p>
+          </section>
+          <section id="advanced-settings" aria-labelledby="advanced-settings-title">
+            <h3 id="advanced-settings-title">Advanced Settings · explicit local root</h3>
+            <p>Select and explicitly trust a local Hive before it can issue settings. These are signed configuration limits only; no executor consumes them.</p>
+            <label for="settings-root">Trusted root candidate</label>
+            <select id="settings-root" required></select>
+            <button id="settings-trust" type="button">Trust selected root in this tab</button>
+            <p id="settings-trust-status" role="status"></p>
+            <form id="settings-form">
+              <label for="settings-issuer">Issuing Hive</label>
+              <select id="settings-issuer" required></select>
+              <label for="settings-subject">Subject Hive</label>
+              <select id="settings-subject" required></select>
+              <label for="settings-parent">Parent settings for delegation</label>
+              <select id="settings-parent"><option value="">Root-issued settings</option></select>
+              <label for="settings-purpose">Purpose</label>
+              <input id="settings-purpose" required maxlength="240" value="Bounded synthetic cooperation">
+              <label for="settings-resources">Allowed resources (one per line)</label>
+              <textarea id="settings-resources" required>synthetic://gateway/status
+synthetic://context/summary</textarea>
+              <label for="settings-actions">Action labels (one per line; descriptive only)</label>
+              <textarea id="settings-actions" required>read-status
+summarize-context</textarea>
+              <label for="settings-budget-calls">Invocation budget</label>
+              <input id="settings-budget-calls" type="number" min="0" max="1000" value="10" required>
+              <label for="settings-budget-context">Context byte budget</label>
+              <input id="settings-budget-context" type="number" min="0" max="1048576" value="4096" required>
+              <label for="settings-budget-receipts">Receipt budget</label>
+              <input id="settings-budget-receipts" type="number" min="0" max="1000" value="10" required>
+              <fieldset>
+                <legend>Context disclosure ceilings</legend>
+                <label><input id="settings-context-public" type="checkbox" checked> Public context</label>
+                <label><input id="settings-context-synthetic" type="checkbox"> Synthetic private context</label>
+                <p class="footnote">Secret context remains disabled in this prototype.</p>
+              </fieldset>
+              <label for="settings-depth">Maximum delegated generations (0–3)</label>
+              <input id="settings-depth" type="number" min="0" max="3" value="2" required>
+              <label><input id="settings-approval" type="checkbox" checked> Require human approval</label>
+              <label for="settings-expiry">Expiry in minutes</label>
+              <input id="settings-expiry" type="number" min="1" max="60" value="30" required>
+              <button class="primary" id="settings-issue" type="submit">Issue Advanced Settings</button>
+            </form>
+            <label for="settings-record">Signed settings records</label>
+            <select id="settings-record"><option value="">No settings records</option></select>
+            <div class="actions">
+              <button id="settings-verify" type="button">Verify settings chain</button>
+              <button id="settings-revoke" class="erase" type="button">Simulate local revocation</button>
+              <button id="settings-pcp-projection" type="button">Download unsigned PCP projection</button>
+            </div>
+            <p id="settings-status" role="status"></p>
+          </section>
+          <section id="protocol-bridge" aria-labelledby="protocol-bridge-title">
+            <h3 id="protocol-bridge-title">Portable protocol record bridge</h3>
+            <p>Import and export preserves the selected protocol document and signature bytes exactly. A round trip is not verification or authority translation.</p>
+            <form id="protocol-bridge-form">
+              <label for="bridge-protocol">Protocol</label>
+              <select id="bridge-protocol"><option value="aaa">AAA discovery pair</option><option value="pcp">PCP</option><option value="context-layer">Context Layer</option><option value="legatus">Legatus</option></select>
+              <label for="bridge-version">Version identifier</label>
+              <input id="bridge-version" value="AAA/0.2" required>
+              <label for="bridge-file">Local JSON record</label>
+              <input id="bridge-file" type="file" accept=".json,application/json" required>
+              <button class="primary" type="submit">Wrap record with integrity commitment</button>
+            </form>
+            <label for="bridge-record">Imported records</label>
+            <select id="bridge-record"><option value="">No imported records</option></select>
+            <div class="actions"><button id="bridge-export" type="button">Export unchanged record</button></div>
+            <p id="bridge-status" role="status"></p>
+          </section>
+          <section id="queen-bee" aria-labelledby="queen-title">
+            <h3 id="queen-title">Queen Bee · synthetic family preview</h3>
+            <p>This deterministic local preview stands in for AI-assisted planning. It does not call a model or activate agents. Edit each offspring identity and specialist role before creating independent browser-local Hive keys.</p>
+            <form id="queen-form">
+              <label for="queen-root">Queen root Hive</label>
+              <select id="queen-root" required></select>
+              <label for="queen-label">Family label</label>
+              <input id="queen-label" value="Orchard" required maxlength="120">
+              <label for="queen-count">Offspring count (maximum 3)</label>
+              <input id="queen-count" type="number" min="1" max="3" value="3" required>
+              <button id="queen-preview-button" type="submit">Preview synthetic family</button>
+            </form>
+            <div id="queen-plan" aria-live="polite"></div>
+            <p id="queen-status" role="status"></p>
           </section>
         <details>
           <summary>Restore a Hive from files</summary>

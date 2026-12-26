@@ -85,3 +85,11 @@ The optional Authority modifier creates a browser-local, P-256 signed envelope w
 The AAA 0.2 discovery descriptors at `/.well-known/agents.json` and `/.well-known/ai-instructions.json` advertise `action_root: none`, an empty endpoint list and disabled autonomous execution. The context disclosure, approval gate and reproducibility receipt are data-only contract shells. They do not activate an agent or authorize execution.
 
 See the [source pins, interface map and roadmap](interop/README.md) and [offline conformance manifest](interop/conformance.json).
+
+## Advanced Settings and Queen Bee prototype
+
+Advanced Settings require a person to choose a local Hive as a trusted root in the current tab. They sign explicit purpose, scope, budgets, context ceilings, delegation depth, expiry and approval requirements. Delegated settings must narrow the parent limits. This configuration has no execution consumer.
+
+Queen Bee makes a deterministic synthetic family preview. The operator can edit each offspring name, specialist role and cooperation links, then create up to three independently keyed child Hives per preview. Each child retains a Genesis-signed lineage to its selected parent. This is not model inference or agent activation.
+
+The opaque protocol bridge can round-trip an upstream JSON document without changing its signature bytes. It marks records unverified until a named upstream verifier is run. PCP, Context Layer and Legatus upstream conformance remain outstanding; their dependencies are not installed in the local environment.
