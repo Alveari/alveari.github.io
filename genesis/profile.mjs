@@ -95,6 +95,16 @@ export async function verifySettingsValue(publicKey, value, signature) {
     return true;
 }
 
+// Decision receipts have a separate signature domain from settings and Genesis packages.
+export async function signDecisionReceiptValue(key, value) {
+    return sign(key, "authority-decision-receipt-v1", value);
+}
+
+export async function verifyDecisionReceiptValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "authority-decision-receipt-v1", value, signature);
+    return true;
+}
+
 // Schema is the pinned upstream draft. These keywords cover that schema. Unknown keywords fail closed.
 function matches(value, schema) {
     return Object.entries(schema).every(([keyword, rule]) => {

@@ -1,0 +1,28 @@
+{
+  "profile": "alv-interop-003-offline-matrix-v0.1",
+  "deterministic_inputs": true,
+  "network_required": false,
+  "external_execution": false,
+  "private_keys_persisted": false,
+  "clock": "2026-12-28T00:00:00.000Z",
+  "keys": "Fresh ephemeral P-256 test identities per test; exact byte outputs vary, acceptance results and rejection reasons are stable.",
+  "node_command": "node --test tests/genesis.test.mjs tests/interop.test.mjs tests/settings-queen.test.mjs tests/upstream-aaa.test.mjs tests/adapters.test.mjs tests/authority-engine.test.mjs tests/protocol-adapters.test.mjs tests/recursive-family.test.mjs genesis/interop/upstream/aaa/reference/validate-pair.test.mjs",
+  "browser_command": "npx playwright test --config tests/browser/playwright.config.mjs",
+  "layers": [
+    { "name": "Genesis package and existing permissions", "suite": "tests/genesis.test.mjs", "independent": true, "positive": ["independent root", "recursive signed lineage", "matching backup restore"], "negative": ["malformed manifest", "lineage substitution", "wrong backup"] },
+    { "name": "Authority and discovery scaffold", "suite": "tests/interop.test.mjs", "independent": true, "positive": ["signed purpose and scope", "bounded delegation", "safe discovery"], "negative": ["expiry", "revocation", "signature substitution", "erasure dependency cleanup"] },
+    { "name": "Advanced Settings", "suite": "tests/settings-queen.test.mjs", "independent": true, "positive": ["human-confirmed root", "package-bound subject"], "negative": ["untrusted root", "tampered subject", "wrong trust-anchor digest"] },
+    { "name": "Recursive delegation", "suite": "tests/settings-queen.test.mjs", "independent": true, "positive": ["three-generation attenuation", "inherited approval and context limits"], "negative": ["scope widening", "budget widening", "expiry extension", "cycle", "ancestor revocation"] },
+    { "name": "Authority evaluation and receipts", "suite": "tests/authority-engine.test.mjs", "independent": true, "positive": ["approved allowed action", "signed allow and deny receipts", "CLI receipt verification"], "negative": ["missing approval", "identity mismatch", "scope mismatch", "unverified context", "secret context", "budget exhaustion", "expiry", "revocation"] },
+    { "name": "PCP adapter boundary", "suite": "tests/protocol-adapters.test.mjs", "independent": true, "positive": ["explicit identity, purpose and budget mapping", "native signer and verifier callback"], "negative": ["missing mapping", "invalid native signature shape", "rejected verifier"] },
+    { "name": "Context Layer adapter boundary", "suite": "tests/protocol-adapters.test.mjs", "independent": true, "positive": ["payload-free request", "verified bundle reduced to digest-only disclosure"], "negative": ["schema reject", "native verifier reject", "unknown classification"] },
+    { "name": "Legatus adapter boundary", "suite": "tests/protocol-adapters.test.mjs", "independent": true, "positive": ["native coordination envelope", "explicit PCP principal mapping"], "negative": ["schema reject", "native verifier reject", "no implied authority"] },
+    { "name": "Recursive Queen Bee", "suite": "tests/recursive-family.test.mjs", "independent": true, "positive": ["three generations", "unique identities", "reciprocal cooperation", "specialist roles"], "negative": ["more than three generations", "more than three offspring per Hive", "external relationship", "dependency cycle"] },
+    { "name": "Combined browser workshop", "suite": "tests/browser/workshop.spec.mjs", "independent": false, "positive": ["Genesis plus Settings", "Genesis plus Queen Bee"], "negative": ["delegated scope widening", "circular execution prerequisites"] }
+  ],
+  "upstream_ci": [
+    { "protocol": "PCP", "pin": "cc84982fb57c9a8f4d3a90a023fde10747a2662b", "tests": ["upstream unit and schema", "manifest vectors", "Alvearium fixture against pinned PCP schema"] },
+    { "protocol": "Context Layer", "pin": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c", "tests": ["v0.2.0-draft.1 conformance", "Alvearium request fixture against pinned schema"] },
+    { "protocol": "Legatus", "pin": "5991f154e9ef7dc44e33e76df51094e4aee908a8", "tests": ["upstream unit, conformance, trace and PCP schema pin", "Alvearium envelope fixture against pinned schema"] }
+  ]
+}

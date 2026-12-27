@@ -135,7 +135,7 @@ export async function verifyAdvancedSettingsChain(settings, issuer, { schema, tr
     const parentCommitment = child.claims.parentCommitment;
     if (parentCommitment === null) {
         requireThat(child.claims.issuerGateway === trustedRoot.gateway, "Root settings were not issued by the trusted root.");
-        return child;
+        return { ...child, chain: [child] };
     }
     requireThat(typeof resolveParent === "function", "Delegated settings require their parent chain.");
     const parentRecord = await resolveParent(parentCommitment);
@@ -154,7 +154,7 @@ export async function verifyAdvancedSettingsChain(settings, issuer, { schema, tr
         && Object.keys(cc.budget).every(key => cc.budget[key] <= pc.budget[key])
         && (!cc.context.public || pc.context.public) && (!cc.context.syntheticPrivate || pc.context.syntheticPrivate)
         && (!pc.approvalRequired || cc.approvalRequired), "Delegated settings exceed parent authority.");
-    return child;
+    return { ...child, chain: [...parent.chain, child] };
 }
 
 export function eraseAdvancedSettingsForHive(records, revocations, roots, id) {

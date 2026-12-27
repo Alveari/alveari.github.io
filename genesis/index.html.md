@@ -92,4 +92,10 @@ Advanced Settings require a person to choose a local Hive as a trusted root in t
 
 Queen Bee makes a deterministic synthetic family preview. The operator can edit each offspring name, specialist role, reciprocal cooperation links and descriptive execution prerequisites, then create up to three independently keyed child Hives per preview. Each child retains a Genesis-signed lineage to its selected parent. Cooperation links may be reciprocal; execution prerequisites must be acyclic. The prerequisites are not run by this workshop. This is not model inference or agent activation.
 
-The opaque protocol bridge can round-trip an upstream JSON document without changing its signature bytes. It marks records unverified until a named upstream verifier is run. PCP, Context Layer and Legatus upstream conformance remain outstanding; their dependencies are not installed in the local environment.
+The opaque record bridge can round-trip upstream JSON without changing source signature bytes and marks records unverified until a named upstream verifier is run. Pinned upstream suites run in isolated GitHub Actions because their dependencies are unavailable in the restricted local environment. Those independent upstream runs do not establish Alvearium adapter conformance.
+
+## Offline authority SDK prototype
+
+The versioned SDK adds a default-deny authority evaluation engine that checks Genesis identity and lineage, trusted-root settings, scoped action/resource, digest-verified context, cumulative local budget, human approval callback and revocation. It does not execute actions. Allow and deny receipts carry signed, verifiable decision evidence. The CLI verifies public receipts without a private key.
+
+PCP, Context Layer and Legatus adapters call explicit native signers, verifiers and identity maps. They preserve protocol-specific trust boundaries. The upstream CI schema fixtures and independent protocol test suites provide reproducible evidence, but they do not establish complete end-to-end adapter conformance. The recursive Queen Bee simulator is capped at three generations and three children per Hive; reciprocal cooperation is allowed while descriptive execution prerequisites remain acyclic.

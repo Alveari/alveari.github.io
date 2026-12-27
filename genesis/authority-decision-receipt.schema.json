@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/authority-decision-receipt.schema.json",
+  "title": "Alvearium signed authority decision receipt",
+  "description": "Signed local decision evidence; contains no action result and does not prove execution.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "commitment", "claims", "signature"],
+  "properties": {
+    "profile": { "const": "alv-authority-decision-receipt-v0.1" },
+    "commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+    "claims": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "evaluatorGateway", "proposalCommitment", "authorityCommitment", "actorGateway", "evaluatedAction", "decision", "reason", "budget", "approvalStatus", "issuedAt", "evidenceCommitments"],
+      "properties": {
+        "profile": { "const": "alv-authority-decision-receipt-v0.1" },
+        "evaluatorGateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "proposalCommitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "authorityCommitment": { "oneOf": [{ "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }, { "type": "null" }] },
+        "actorGateway": { "oneOf": [{ "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }, { "type": "null" }] },
+        "evaluatedAction": { "type": "object", "additionalProperties": false, "required": ["action", "resource", "purpose", "audience"], "properties": {
+          "action": { "type": ["string", "null"] }, "resource": { "type": ["string", "null"] },
+          "purpose": { "type": ["string", "null"] }, "audience": { "type": ["string", "null"] }
+        } },
+        "decision": { "enum": ["allow", "deny"] },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "budget": { "type": "object", "additionalProperties": false, "required": ["requested", "authorityChain"], "properties": {
+          "requested": { "$ref": "#/$defs/budgetUse" },
+          "authorityChain": { "type": "array", "maxItems": 32, "items": { "type": "object", "additionalProperties": false,
+            "required": ["authorityCommitment", "before", "limit", "requested"], "properties": {
+              "authorityCommitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+              "before": { "$ref": "#/$defs/budgetUse" }, "limit": { "$ref": "#/$defs/budgetUse" },
+              "requested": { "$ref": "#/$defs/budgetUse" }
+            } } }
+        } },
+        "approvalStatus": { "enum": ["not-checked", "required-but-unverified", "required-and-verified", "not-required-by-signed-settings"] },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "evidenceCommitments": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" } }
+      }
+    },
+    "signature": {
+      "type": "object", "additionalProperties": false, "required": ["method", "format", "value"],
+      "properties": {
+        "method": { "const": "portal-p256-spki-sha256-v1" },
+        "format": { "const": "ecdsa-p256-sha256-raw-rs-base64url" },
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" }
+      }
+    }
+  },
+  "$defs": {
+    "budgetUse": { "type": "object", "additionalProperties": false,
+      "required": ["invocations", "contextBytes", "receiptRecords"],
+      "properties": { "invocations": { "type": "integer", "minimum": 0 },
+        "contextBytes": { "type": "integer", "minimum": 0 },
+        "receiptRecords": { "type": "integer", "minimum": 0 } }
+    }
+  }
+}

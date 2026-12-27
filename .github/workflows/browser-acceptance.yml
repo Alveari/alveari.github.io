@@ -1,0 +1,37 @@
+name: Genesis browser acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+      - name: Install pinned browser test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.66.1
+      - name: Install Chromium and system libraries
+        run: npx playwright install --with-deps chromium
+      - name: Exercise isolated and combined workshop scenarios
+        run: npx playwright test --config tests/browser/playwright.config.mjs
+      - name: Preserve browser traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genesis-browser-acceptance-traces
+          path: tests/browser/test-results/
+          if-no-files-found: ignore
