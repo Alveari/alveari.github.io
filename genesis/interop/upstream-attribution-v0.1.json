@@ -1,0 +1,14 @@
+{
+  "profile": "alv-upstream-interop-attribution-v0.1",
+  "version": 1,
+  "classification": "implementation-and-rights-boundary-record",
+  "protocols": [
+    { "name": "Agent Aware Starter / AAA", "upstream": "https://github.com/sierracatalina/agent-aware-starter", "commit": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed", "license": "MIT for isolated schemas/reference validator; MIT OR Apache-2.0 for listed pair validator/examples", "alveariumRole": "copied unchanged AAA subset under its original notices; action_root none", "maturity": "offline schema and validator subset tested" },
+    { "name": "PCP", "upstream": "https://github.com/sierracatalina/PCP", "commit": "cc84982fb57c9a8f4d3a90a023fde10747a2662b", "license": "MIT", "alveariumRole": "separate adapter to native PCP records and callbacks", "maturity": "mapping tests and pinned upstream CI; no production issuer or full end-to-end conformance claim" },
+    { "name": "Context Layer", "upstream": "https://github.com/sierracatalina/context-layer", "commit": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c", "license": "Apache-2.0 for executable schemas, vectors and implementation; CC-BY-4.0 for prose", "alveariumRole": "separate scoped-context adapter", "maturity": "mapping tests and pinned upstream CI; no remote retrieval" },
+    { "name": "Legatus", "upstream": "https://github.com/sierracatalina/legatus", "commit": "5991f154e9ef7dc44e33e76df51094e4aee908a8", "license": "MIT", "alveariumRole": "separate coordination-envelope adapter; native moves preserved", "maturity": "mapping tests and pinned upstream CI; no live move execution" },
+    { "name": "Hive.bnb", "upstream": "https://github.com/DerekWiner/hive.bnb", "commit": "66d3a8652ecad49f90fc5664962f1a8111ed309d", "license": "custom Open Source Without Malice terms; GitHub metadata NOASSERTION", "alveariumRole": "architectural source reference only; no code or prose copied", "maturity": "upstream architecture proposal; independent reuse rights require review" }
+  ],
+  "signatureBoundary": "Genesis portal P-256, PCP proofs and Legatus native Ed25519 formats remain distinct. No signature is relabelled or converted by this attribution record.",
+  "notice": "Attribution and repository pins do not grant rights beyond applicable upstream terms. Verify source-specific notices before redistributing any copied material."
+}

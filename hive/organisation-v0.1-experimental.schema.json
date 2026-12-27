@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/hive/organisation-v0.1-experimental.schema.json",
+  "title": "Alvearium Hive organisational primitive (experimental)",
+  "description": "Chain-agnostic declarative organisation model. It grants no authority and has no mandatory ledger, token, treasury, or runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "version", "hiveId", "identity", "genomes", "members", "relationships", "provenance"],
+  "properties": {
+    "profile": { "const": "alv-hive-organisation-v0.1-experimental" },
+    "version": { "const": 1 },
+    "hiveId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{1,127}$" },
+    "identity": { "type": "object", "additionalProperties": false, "required": ["profile", "reference"], "properties": {
+      "profile": { "enum": ["genesis-gateway-id-v0.1", "external-identity-reference-v0.1"] },
+      "reference": { "type": "string", "minLength": 1, "maxLength": 512 }
+    } },
+    "genomes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" } },
+    "members": { "type": "array", "maxItems": 100000, "items": { "type": "object", "additionalProperties": false,
+      "required": ["identity", "roles"], "properties": { "identity": { "type": "string", "minLength": 1, "maxLength": 512 }, "roles": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 120 } } } } },
+    "relationships": { "type": "array", "maxItems": 200000, "items": { "type": "object", "additionalProperties": false,
+      "required": ["kind", "from", "to"], "properties": { "kind": { "enum": ["parent-organisation", "affiliation", "cooperation", "execution-dependency"] }, "from": { "type": "string" }, "to": { "type": "string" } } } },
+    "adapters": { "type": "array", "maxItems": 64, "items": { "type": "object", "additionalProperties": false,
+      "required": ["namespace", "profile", "status"], "properties": { "namespace": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:" }, "profile": { "type": "string" }, "status": { "enum": ["proposed", "experimental", "implemented"] }, "reference": { "type": "string", "format": "uri" } } } },
+    "provenance": { "type": "object", "additionalProperties": false, "required": ["source", "version", "createdAt"], "properties": { "source": { "type": "string" }, "version": { "type": "string" }, "createdAt": { "type": "string", "format": "date-time" } } }
+  }
+}
