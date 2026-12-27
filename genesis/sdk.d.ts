@@ -66,3 +66,57 @@ export function exportProposalAsContextRequest(proposal: ProposedAction, adapter
 export function importContextBundleAsDisclosure(bundle: unknown, adapters: Record<string, (...args: any[]) => unknown>): Promise<Record<string, unknown>>;
 export function exportCoordinationIntent(intent: Record<string, unknown>, adapters: Record<string, (...args: any[]) => unknown>): Promise<Record<string, unknown>>;
 export function importLegatusEnvelope(envelope: unknown, adapters: Record<string, (...args: any[]) => unknown>): Promise<Record<string, unknown>>;
+
+export type GenesisFoundingPathway = "independent" | "descendant" | "genome-template" | "adopted" | "collectively-founded";
+export interface OriginAttestor { bundle: unknown; key: CryptoKey; }
+export interface OriginStatement {
+    profile: "alv-genesis-origin-v0.1-experimental";
+    version: 1;
+    gateway: GatewayId;
+    pathway: GenesisFoundingPathway;
+    declaredAt: string;
+    cryptographicParents: Array<{ gateway: GatewayId; manifestCommitment: GatewayId }>;
+    organisationalAffiliations: Array<{ organisation: string; relationship: string }>;
+    genomeTemplateCommitment: GatewayId | null;
+    adoptionEvidence: { adopterGateway: GatewayId; evidenceCommitment: GatewayId } | null;
+    collectiveFounders: GatewayId[];
+    consentThreshold: number;
+    provenance: Array<Record<string, unknown>>;
+    commitment: GatewayId;
+    signatures: Array<{ signerGateway: GatewayId; method: string; format: string; value: string }>;
+}
+export function createOriginStatement(input: {
+    gatewayBundle: unknown; pathway: GenesisFoundingPathway; signers: OriginAttestor[]; schema: unknown;
+    organisationalAffiliations?: OriginStatement["organisationalAffiliations"];
+    genomeTemplateCommitment?: GatewayId | null;
+    adoptionEvidence?: OriginStatement["adoptionEvidence"];
+    collectiveFounders?: GatewayId[]; consentThreshold?: number; provenance?: OriginStatement["provenance"];
+    declaredAt?: string;
+}): Promise<{ statement: OriginStatement; status: "experimental"; authorityGranted: false }>;
+export function verifyOriginStatement(statement: OriginStatement, gatewayBundle: unknown, attestorBundles: Array<{ bundle: unknown }>, schema: unknown): Promise<Record<string, unknown>>;
+
+export interface GenomePolicy {
+    id: string;
+    scope: "governance" | "authority-ceiling" | "memory" | "cooperation" | "organisational";
+    constraints: Record<string, unknown>;
+    consent: { mode: "founder" | "unanimous" | "quorum" | "designated-stewards"; threshold: number; eligiblePrincipals: GatewayId[] };
+    provenance: { source: string; version: string; effectiveAt: string; evidenceCommitments?: GatewayId[] };
+}
+export interface GenomeDocument {
+    profile: "alv-genome-v0.1";
+    version: 1;
+    genomeId: string;
+    revision: number;
+    parentCommitments: GatewayId[];
+    createdAt: string;
+    policies: GenomePolicy[];
+    extensions: Record<string, { critical: boolean; value: unknown }>;
+    amendment: Record<string, unknown> | null;
+    commitment: GatewayId;
+    signatures: Array<{ signerGateway: GatewayId; method: string; format: string; value: string }>;
+}
+export function createGenome(input: { genomeId: string; revision?: number; parentCommitments?: GatewayId[]; policies: GenomePolicy[]; extensions?: GenomeDocument["extensions"]; amendment?: GenomeDocument["amendment"]; signers: OriginAttestor[]; schema: unknown; knownExtensions?: Set<string>; createdAt?: string }): Promise<GenomeDocument>;
+export function verifyGenome(genome: GenomeDocument, signerBundles: Array<{ bundle: unknown }>, schema: unknown, options?: { knownExtensions?: Set<string>; consentBundles?: Array<{ bundle: unknown }> }): Promise<Record<string, unknown>>;
+export function proposeGenomeAmendment(genome: GenomeDocument, policies: GenomePolicy[], options: { eligiblePrincipals: GatewayId[]; consentThreshold: number; proposedAt?: string }): Promise<Record<string, unknown>>;
+export function signGenomeConsent(proposal: Record<string, unknown>, signer: OriginAttestor, schema: unknown): Promise<{ principal: GatewayId; signature: Record<string, string> }>;
+export function applyGenomeAmendment(input: { genome: GenomeDocument; priorSignerBundles: Array<{ bundle: unknown }>; priorConsentBundles?: Array<{ bundle: unknown }>; proposal: Record<string, unknown>; consents: Array<Record<string, unknown>>; consentBundles: Array<{ bundle: unknown }>; signers: OriginAttestor[]; schema: unknown }): Promise<GenomeDocument>;

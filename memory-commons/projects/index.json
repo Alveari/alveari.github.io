@@ -1,0 +1,24 @@
+{
+  "profile": "alv-memory-project-index-v1",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "classification": "public",
+  "projectId": "alvearium",
+  "status": "The Workshop and Hive Relay remain independent draft PR checkpoints. The architecture sprint begins from the verified Hive Relay head; no merge or deployment is performed.",
+  "checkpoints": [
+    {"label": "ALV-MEMORY-001 base", "commitment": "e31bf3373c7339f6eb4b2b1d07a41d9f95d9c73d", "reference": "https://github.com/Alveari/alveari.github.io/pull/4"},
+    {"label": "ALV-WORKSHOP-004 draft", "commitment": "5106018bbd560255f24d33829eee85639b37a0d2", "reference": "https://github.com/Alveari/alveari.github.io/pull/5"},
+    {"label": "ALV-GOVERNANCE-001 draft", "commitment": "6ac5ba565c466fb8c38e9cd02dcb1dd95fd0f980", "reference": "https://github.com/Alveari/alveari.github.io/pull/6"},
+    {"label": "Original Hive.bnb reviewed revision", "commitment": "66d3a8652ecad49f90fc5664962f1a8111ed309d", "reference": "https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d"}
+  ],
+  "workstreams": [
+    {"id": "ALV-ORIGIN-001", "status": "in-progress", "scope": "Experimental founding-origin sidecars keep signed Genesis ancestry separate from organisational affiliation, adoption and collective founding.", "checkpoint": null},
+    {"id": "ALV-GENOME-001", "status": "in-progress", "scope": "Signed, versioned constitutional policies, provenance, extension rules and consented amendment records.", "checkpoint": null},
+    {"id": "ALV-HIVE-001", "status": "queued", "scope": "Reconcile the original Hive.bnb governance and memory intent with a chain-agnostic organisation primitive.", "checkpoint": null},
+    {"id": "ALV-INHERITANCE-001", "status": "queued", "scope": "Enforce inherited Genome limits in authority evaluation and recursive family planning without widening descendant authority.", "checkpoint": null},
+    {"id": "ALV-MODIFIERS-001", "status": "queued", "scope": "Composable governance policy configurations for independent agents, research, cooperatives, enterprises, DAOs and custom packs.", "checkpoint": null},
+    {"id": "ALV-INTEROP-004", "status": "queued", "scope": "Attributed Legatus, PCP and Context Layer adapter boundaries with preserved native signatures and conformance evidence.", "checkpoint": null},
+    {"id": "ALV-SITE-004", "status": "queued", "scope": "Research and developer portal refresh with preserved historic material and Genesis entry points.", "checkpoint": null},
+    {"id": "ALV-RESEARCH-001", "status": "queued", "scope": "Extensible research catalogue, module contribution specification and reproducible synthetic experiments.", "checkpoint": null}
+  ]
+}

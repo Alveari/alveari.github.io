@@ -7,6 +7,8 @@ import { issueAuthorityEnvelope, verifyAuthorityChain, simulateRevocation } from
 import { trustRootLocally, issueAdvancedSettings, verifyAdvancedSettingsChain, eraseAdvancedSettingsForHive } from "./settings.mjs";
 import { proposeQueenBeePlan, validateQueenBeePlan, createQueenBeeFamily, queenRoles } from "./queen-bee.mjs";
 import { importProtocolRecord, exportProtocolRecord, advancedSettingsToPcpProposal } from "./interop/adapters.mjs";
+import { createOriginStatement, verifyOriginStatement } from "./origin.mjs";
+import { createGenome, verifyGenome, proposeGenomeAmendment, signGenomeConsent, applyGenomeAmendment } from "./genome.mjs";
 
 const element = id => document.getElementById(id);
 const hives = new Map();
@@ -18,6 +20,11 @@ const settingsRecords = new Map();
 const settingsRevocations = new Set();
 const queenMetadata = new Map();
 const protocolRecords = new Map();
+const originRecords = new Map();
+const genomeRecords = new Map();
+let activeGenome = null;
+let genomeAmendment = null;
+const genomeConsents = new Map();
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
@@ -110,7 +117,105 @@ function renderAuthorityOptions() {
         ? [...protocolRecords].map(([id, record]) => new Option(record.label, id))
         : [new Option("No imported records", "")]));
     if (protocolRecords.has(priorBridge)) bridgeSelect.value = priorBridge;
+    for (const id of ["origin-subject", "origin-adopter", "genome-consenting-hive"]) {
+        const select = element(id), previous = select.value;
+        select.replaceChildren(...[...hives].map(([gateway, hive]) => new Option(
+            (latest(hive).displayName || "Hive") + " · " + gateway.slice(11, 19), gateway)));
+        if (hives.has(previous)) select.value = previous;
+    }
+    for (const id of ["origin-signers", "genome-signers", "genome-eligible"]) {
+        const select = element(id), previous = new Set([...select.selectedOptions].map(option => option.value));
+        select.replaceChildren(...[...hives].map(([gateway, hive]) => new Option(
+            (latest(hive).displayName || "Hive") + " · " + gateway.slice(11, 19), gateway)));
+        for (const option of select.options) option.selected = previous.has(option.value);
+    }
 }
+
+const selectedIds = id => [...element(id).selectedOptions].map(option => option.value);
+const hivesFor = ids => ids.map(id => {
+    const hive = hives.get(id);
+    if (!hive) throw new Error("Select a Hive identity that is available in this browser tab.");
+    return hive;
+});
+
+element("origin-issue").addEventListener("click", async () => {
+    try {
+        const gatewayBundle = hives.get(element("origin-subject").value);
+        if (!gatewayBundle) throw new Error("Select a local Hive identity.");
+        const pathway = element("origin-pathway").value;
+        const signers = hivesFor(selectedIds("origin-signers"));
+        const organisation = element("origin-affiliation").value.trim();
+        const adopter = element("origin-adopter").value;
+        const statement = await createOriginStatement({ gatewayBundle: gatewayBundle.bundle, pathway,
+            organisationalAffiliations: organisation ? [{ organisation, relationship: element("origin-relationship").value.trim() || "member" }] : [],
+            genomeTemplateCommitment: pathway === "genome-template" ? element("origin-genome-template").value.trim() : null,
+            adoptionEvidence: pathway === "adopted" ? { adopterGateway: adopter, evidenceCommitment: element("origin-adoption-evidence").value.trim() } : null,
+            collectiveFounders: pathway === "collectively-founded" ? signers.map(hive => latest(hive).id) : [],
+            consentThreshold: Number(element("origin-consent-threshold").value), provenance: [], signers, schema });
+        const attestorBundles = signers.map(bundle => ({ bundle: bundle.bundle }));
+        const verification = await verifyOriginStatement(statement.statement, gatewayBundle.bundle, attestorBundles, schema);
+        originRecords.set(statement.statement.commitment, statement.statement);
+        element("origin-output").textContent = JSON.stringify({ ...statement, verification }, null, 2);
+        element("origin-status").textContent = "Origin statement signed and cryptographically checked. Experimental founding semantics do not establish organisational authority.";
+    } catch (error) { element("origin-status").textContent = error.message; }
+});
+
+element("genome-create").addEventListener("click", async () => {
+    try {
+        const signers = hivesFor(selectedIds("genome-signers"));
+        const eligiblePrincipals = selectedIds("genome-eligible");
+        const policy = { id: element("genome-policy-id").value.trim(), scope: element("genome-policy-scope").value,
+            constraints: JSON.parse(element("genome-constraints").value),
+            consent: { mode: element("genome-consent-mode").value, threshold: Number(element("genome-policy-threshold").value), eligiblePrincipals },
+            provenance: { source: element("genome-policy-source").value.trim(), version: element("genome-policy-version").value.trim(), effectiveAt: new Date().toISOString(), evidenceCommitments: [] } };
+        activeGenome = await createGenome({ genomeId: element("genome-id").value.trim(), policies: [policy], signers, schema });
+        const verification = await verifyGenome(activeGenome, signers.map(bundle => ({ bundle: bundle.bundle })), schema);
+        genomeRecords.set(activeGenome.commitment, activeGenome);
+        genomeAmendment = null; genomeConsents.clear();
+        element("genome-output").textContent = JSON.stringify({ genome: activeGenome, verification }, null, 2);
+        element("genome-status").textContent = "Genome signed and verified. It declares constitutional constraints; it grants no executable authority.";
+    } catch (error) { element("genome-status").textContent = error.message; }
+});
+
+element("genome-propose-amendment").addEventListener("click", async () => {
+    try {
+        if (!activeGenome) throw new Error("Create or load a Genome in this tab first.");
+        const policies = structuredClone(activeGenome.policies);
+        policies[0].constraints = JSON.parse(element("genome-amend-constraints").value);
+        genomeAmendment = await proposeGenomeAmendment(activeGenome, policies, {
+            eligiblePrincipals: selectedIds("genome-eligible"), consentThreshold: Number(element("genome-policy-threshold").value) });
+        genomeConsents.clear();
+        element("genome-output").textContent = JSON.stringify({ amendmentProposal: genomeAmendment, consents: [] }, null, 2);
+        element("genome-status").textContent = "Amendment proposal committed. It takes effect only after the configured eligible signers consent and the new Genome is signed.";
+    } catch (error) { element("genome-status").textContent = error.message; }
+});
+
+element("genome-consent").addEventListener("click", async () => {
+    try {
+        if (!genomeAmendment) throw new Error("Propose a Genome amendment first.");
+        const signer = hives.get(element("genome-consenting-hive").value);
+        if (!signer) throw new Error("Select a local consenting Hive.");
+        const consent = await signGenomeConsent(genomeAmendment, signer, schema);
+        genomeConsents.set(consent.principal, consent);
+        element("genome-output").textContent = JSON.stringify({ amendmentProposal: genomeAmendment, consents: [...genomeConsents.values()] }, null, 2);
+        element("genome-status").textContent = `${genomeConsents.size} signed consent(s) recorded; no governance action was executed.`;
+    } catch (error) { element("genome-status").textContent = error.message; }
+});
+
+element("genome-apply-amendment").addEventListener("click", async () => {
+    try {
+        if (!activeGenome || !genomeAmendment) throw new Error("A verified Genome and amendment proposal are required.");
+        const consentBundles = hivesFor([...genomeConsents.keys()]).map(hive => ({ bundle: hive.bundle }));
+        const signers = hivesFor(selectedIds("genome-signers"));
+        activeGenome = await applyGenomeAmendment({ genome: activeGenome,
+            priorSignerBundles: hivesFor(activeGenome.signatures.map(item => item.signerGateway)).map(hive => ({ bundle: hive.bundle })),
+            proposal: genomeAmendment, consents: [...genomeConsents.values()], consentBundles, signers, schema });
+        const verification = await verifyGenome(activeGenome, signers.map(hive => ({ bundle: hive.bundle })), schema, { consentBundles });
+        genomeRecords.set(activeGenome.commitment, activeGenome);
+        element("genome-output").textContent = JSON.stringify({ genome: activeGenome, verification }, null, 2);
+        element("genome-status").textContent = "Amended Genome is signed and verified against its prior commitment and signed consent records.";
+    } catch (error) { element("genome-status").textContent = error.message; }
+});
 
 async function readFile(input) {
     const file = element(input).files[0];

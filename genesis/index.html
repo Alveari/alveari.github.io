@@ -292,6 +292,54 @@ summarize-context</textarea>
         <a class="button" href="llms.txt">Machine discovery index</a>
       </div>
     </section>
+    <section id="origin-genome" class="protocol" aria-labelledby="origin-genome-title">
+      <p class="eyebrow">Founding and constitution</p>
+      <h2 id="origin-genome-title">Choose how a Hive begins. Shape the Genome it inherits.</h2>
+      <p>A founding pathway describes an organisational story. Cryptographic lineage remains the signed parent chain in the Genesis package. Affiliation and inherited policy do not grant authority.</p>
+      <div class="principles">
+        <article><h3>Cryptographic lineage</h3><p>Verified parent signatures and manifest commitments remain the source of Genesis ancestry.</p><small><em>cryptographicParents · manifest.lineage</em></small></article>
+        <article><h3>Organisational affiliation</h3><p>A Hive may belong to a collective without becoming its cryptographic child or receiving its permissions.</p><small><em>organisationalAffiliations</em></small></article>
+        <article><h3>Genome</h3><p>A signed, versioned policy constitution can be inherited and amended through explicit consent.</p><small><em>genomeCommitment · policy.consent</em></small></article>
+      </div>
+      <div class="panel">
+        <h3>Founding pathway · experimental sidecar</h3>
+        <p>Genesis manifest v0.1.0 stays unchanged. Genome-template, adopted and collectively founded claims use an experimental sidecar and are not yet independently interoperable.</p>
+        <label for="origin-subject">Hive being described</label><select id="origin-subject"></select><small><em>gateway</em></small>
+        <label for="origin-pathway">Founding pathway</label><select id="origin-pathway"><option value="independent">Independent origin</option><option value="descendant">Descendant from a cryptographic parent</option><option value="genome-template">Founded from a Genome blueprint</option><option value="adopted">Adopted by an organisation</option><option value="collectively-founded">Collectively founded</option></select><small><em>pathway</em></small>
+        <label for="origin-affiliation">Organisational affiliation (optional)</label><input id="origin-affiliation" maxlength="240" placeholder="Research collective"><small><em>organisationalAffiliations[].organisation</em></small>
+        <label for="origin-relationship">Relationship label</label><input id="origin-relationship" maxlength="120" value="member"><small><em>organisationalAffiliations[].relationship</em></small>
+        <label for="origin-genome-template">Genome template commitment</label><input id="origin-genome-template" placeholder="urn:sha256:…"><small><em>genomeTemplateCommitment</em></small>
+        <label for="origin-adopter">Adopting Hive</label><select id="origin-adopter"></select><small><em>adoptionEvidence.adopterGateway</em></small>
+        <label for="origin-adoption-evidence">Adoption evidence commitment</label><input id="origin-adoption-evidence" placeholder="urn:sha256:…"><small><em>adoptionEvidence.evidenceCommitment</em></small>
+        <label for="origin-signers">Local attesting Hives</label><select id="origin-signers" multiple size="4"></select><small><em>signatures[].signerGateway</em></small>
+        <label for="origin-consent-threshold">Collective founding threshold</label><input id="origin-consent-threshold" type="number" min="1" max="100" value="1"><small><em>consentThreshold</em></small>
+        <button id="origin-issue" type="button">Sign and verify origin statement</button>
+        <p id="origin-status" role="status"></p><pre id="origin-output" aria-live="polite"></pre>
+      </div>
+      <div class="panel">
+        <h3>Genome constitution · signed local prototype</h3>
+        <label for="genome-id">Genome name</label><input id="genome-id" value="research-collective" maxlength="80"><small><em>genomeId</em></small>
+        <label for="genome-policy-id">Policy name</label><input id="genome-policy-id" value="bounded-cooperation" maxlength="80"><small><em>policies[].id</em></small>
+        <label for="genome-policy-scope">Policy scope</label><select id="genome-policy-scope"><option>governance</option><option>authority-ceiling</option><option>memory</option><option>cooperation</option><option>organisational</option></select><small><em>policies[].scope</em></small>
+        <label for="genome-constraints">Constitutional policy data (JSON)</label><textarea id="genome-constraints" rows="4">{"maxDelegationDepth":2,"approvalRequired":true}</textarea><small><em>policies[].constraints</em></small>
+        <label for="genome-consent-mode">Consent process</label><select id="genome-consent-mode"><option value="founder">Founder</option><option value="unanimous">Unanimous</option><option value="quorum">Quorum</option><option value="designated-stewards">Designated stewards</option></select><small><em>policies[].consent.mode</em></small>
+        <label for="genome-policy-threshold">Consent threshold</label><input id="genome-policy-threshold" type="number" min="1" max="100" value="1"><small><em>policies[].consent.threshold</em></small>
+        <label for="genome-eligible">Eligible policy stewards</label><select id="genome-eligible" multiple size="4"></select><small><em>policies[].consent.eligiblePrincipals</em></small>
+        <label for="genome-policy-source">Policy source reference</label><input id="genome-policy-source" value="urn:alvearium:synthetic-policy-fixture"><small><em>policies[].provenance.source</em></small>
+        <label for="genome-policy-version">Policy version</label><input id="genome-policy-version" value="draft-1"><small><em>policies[].provenance.version</em></small>
+        <label for="genome-signers">Genome signing Hives</label><select id="genome-signers" multiple size="4"></select><small><em>signatures[].signerGateway</em></small>
+        <button id="genome-create" type="button">Create and verify Genome</button>
+        <h4>Propose an amendment</h4>
+        <label for="genome-amend-constraints">Proposed policy constraints (JSON)</label><textarea id="genome-amend-constraints" rows="3">{"maxDelegationDepth":1,"approvalRequired":true}</textarea><small><em>amendment.proposalCommitment</em></small>
+        <button id="genome-propose-amendment" type="button">Commit amendment proposal</button>
+        <label for="genome-consenting-hive">Hive providing consent</label><select id="genome-consenting-hive"></select><small><em>amendment.consents[].principal</em></small>
+        <button id="genome-consent" type="button">Sign amendment consent</button>
+        <button id="genome-apply-amendment" type="button">Apply consented amendment</button>
+        <p id="genome-status" role="status"></p><pre id="genome-output" aria-live="polite"></pre>
+      </div>
+      <p class="protocol-note">These local P-256 signatures are separate from Genesis manifest signatures and do not provide a network consensus, adoption registry, legal status, permission grant, or runtime policy enforcement.</p>
+      <div class="actions"><a class="button" href="origin-v0.1-experimental.schema.json">Experimental origin schema ↗</a><a class="button" href="genome-v0.1.schema.json">Genome schema ↗</a></div>
+    </section>
   </main>
   <dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-warning">
     <h2 id="erase-title">Erase this Hive?</h2>
