@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   synthetic-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     strategy:
       fail-fast: false

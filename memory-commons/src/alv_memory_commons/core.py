@@ -139,7 +139,8 @@ def make_record(project, kind, visibility, title, body, data, author, review_aft
         "id": record_id or "mem-" + uuid.uuid4().hex,
         "project": project, "kind": kind, "visibility": visibility, "epistemic_status": epistemic_status, "title": title, "body": body,
         "data": data or {}, "author": author, "created_at": created_at or now, "updated_at": now,
-        "review_after": review_after, "status": "active", "tags": tags or [], "provenance": provenance or {}}
+        "review_after": review_after, "status": "active", "tags": tags or [],
+        "provenance": provenance if provenance is not None else {"origin": "local-agent-entry"}}
     return validate_record(record)
 
 
