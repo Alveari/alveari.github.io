@@ -36,6 +36,7 @@ test("external Legatus, PCP, Context Layer and AAA identity stays distinct from 
     const legatus = registry.protocols.find(protocol => protocol.name === "Legatus");
     assert.match(legatus.integrationMethod, /native/);
     assert.match(registry.protocols.find(protocol => protocol.name === "Hive").knownLimitations.join(" "), /authority/);
+    assert.match(registry.protocols.find(protocol => protocol.name === "Context Layer").upstreamRepositories[0].license, /Apache-2\.0/);
 });
 
 test("generated docs and Workshop data match the registry exactly", () => {
