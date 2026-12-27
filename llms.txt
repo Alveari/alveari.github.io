@@ -51,3 +51,10 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Hive Relay local prototype](waggle/hive-relay/): synthetic human-facing governance boundary, not a live Legatus executor.
 - [Hive Relay machine discovery](waggle/hive-relay/llms.txt): charter and policy profiles, journal CLI, and safety limits.
 - [Governance protocol boundary](waggle/hive-relay/governance-v0.1.md): native move names, journal integrity, and policy evidence semantics.
+
+## Hive and upstream protocol attribution
+
+- [Hive organisational primitive proposal](hive/index.md): chain-agnostic organisation, preserved Hive.bnb provenance, and explicit proposed/implemented boundaries.
+- [Hive experimental schema](hive/organisation-v0.1-experimental.schema.json): no authority, blockchain, token, treasury, or service dependency.
+- [Upstream interoperability register](genesis/interop/upstream-attribution-v0.1.json): exact AAA, PCP, Context Layer and Legatus pins, their licenses, adapter roles and distinct signature formats.
+- [Hive machine discovery](hive/llms.txt): schema, validator and synthetic test links.

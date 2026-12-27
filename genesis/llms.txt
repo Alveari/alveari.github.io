@@ -73,3 +73,9 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 - The recursive Queen Bee SDK simulator caps at three generations, three offspring per Hive and 39 total descendants. It keeps cooperative relationships independent from acyclic descriptive execution dependencies.
 - The portable protocol bridge preserves foreign JSON and signature bytes. It does not convert signatures or treat unverified PCP, Context Layer or Legatus records as authority.
 - Current executable tests include the pinned AAA strict-pair suite. PCP, Context Layer and Legatus conformance suites have not run locally because their dependencies are unavailable in the isolated environment.
+
+## Hive and explicit upstream attribution
+
+- [Hive organisational primitive proposal](../hive/index.md): chain-agnostic organisation model with preserved Hive.bnb source provenance.
+- [Hive schema](../hive/organisation-v0.1-experimental.schema.json): experimental member and relationship shape; not an authority grant.
+- [Pinned interoperability attribution](interop/upstream-attribution-v0.1.json): AAA, PCP, Context Layer, Legatus and Hive.bnb source pins, license boundaries and implementation maturity.
