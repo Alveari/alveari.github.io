@@ -45,3 +45,11 @@ For onboarding, read the Genesis versioned reference, choose the public package 
 
 
 The Genesis portal also publishes AAA discovery with `action_root: none`. Its authority modifier is a local synthetic demonstration; no autonomous agent actions are available.
+
+## Workshop evolution interfaces
+
+- [Workshop functional parity matrix](genesis/workshop-parity-v0.2.md): Existing UI, schemas, exports, CLI and SDK operations mapped to preserved implementations and regression suites.
+- [Workshop v0.2 experimental reference](genesis/workshop-v0.2-experimental.md): presentation levels, independent limits, lazy family inspection and synthetic Memory Commons view.
+- [Experimental bounded authority lifetime schema](genesis/authority-limits-v0.2-experimental.schema.json): until-revoked means explicit local revocation tracking with finite scope, budgets, delegation, approval and compute ceilings; it is not an executor.
+- [Declarative signed organisational blueprint schema](genesis/organisational-blueprint-v0.1.schema.json): root and Queen Bee organisation data, with arbitrary scripts forbidden.
+- [Browser Memory Commons fixture](genesis/memory-workshop.mjs): synthetic-only role and collection demonstration, separate from the local SQLite CLI/SDK.
