@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/proposed-action.schema.json",
+  "title": "Alvearium proposed action boundary input",
+  "description": "Data-only input to the local default-deny authority engine; this is not a callable operation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "id", "actorGateway", "action", "resource", "purpose", "audience", "contexts"],
+  "properties": {
+    "profile": { "const": "alv-proposed-action-v0.1" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "actorGateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+    "action": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "resource": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "audience": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "contexts": {
+      "type": "array", "maxItems": 64, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["commitment", "classification", "byteLength"],
+        "properties": {
+          "commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+          "classification": { "enum": ["public", "synthetic-private", "secret"] },
+          "byteLength": { "type": "integer", "minimum": 0, "maximum": 1048576 }
+        }
+      }
+    }
+  }
+}
