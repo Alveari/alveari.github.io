@@ -60,3 +60,13 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 
 - [Genome governance modifiers](genesis/modifiers-v0.1.md): policy presets are configurations, never legal compliance certifications.
 - [Genome authority inheritance](genesis/genome-authority.mjs): signed ancestor ceilings apply conjunctively before a local authority decision.
+
+## Public research and developer portal
+
+- [Research catalogue](research/catalogue.json): versioned modules, canonical sources, implementation maturity, licensing status, capabilities and limitations.
+- [Human research catalogue](research/): browse module entries and reproducible work.
+- [Research discovery guide](research/llms.txt): catalogue, contribution specification and experiment metadata.
+- [Agent onboarding](agents/llms.txt): no callable production actions; public documentation and independent verification steps.
+- [Module contribution specification](research/modules/CONTRIBUTING.md): provenance, license, security boundary, positive and negative tests.
+- [Reproducible synthetic experiment](research/experiments/genome-inheritance.json): Genome authority attenuation with a verified SHA-256 fixture commitment.
+- [Previous homepage](archive/homepage-before-research-portal.html): retained historic landing-page copy.

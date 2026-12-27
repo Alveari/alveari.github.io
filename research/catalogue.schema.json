@@ -1,0 +1,8 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://alveari.github.io/research/catalogue.schema.json",
+  "title":"Alvearium public research catalogue",
+  "type":"object","additionalProperties":false,
+  "required":["profile","version","updatedAt","classification","modules"],
+  "properties":{"profile":{"const":"alv-research-catalogue-v0.1"},"version":{"const":1},"updatedAt":{"type":"string","format":"date-time"},"classification":{"const":"public"},"modules":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","name","maturity","canonicalSource","implementation","licenseStatus","capabilities","limitations"],"properties":{"id":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]*$"},"name":{"type":"string"},"maturity":{"enum":["architecture-proposal","experimental-draft-pr","experimental-schema-draft-pr","browser-local-prototype","offline-synthetic-prototype","upstream-reference-implementation","upstream-research-and-implementation"]},"canonicalSource":{"type":"string","format":"uri"},"implementation":{"type":"string","format":"uri"},"licenseStatus":{"type":"string","minLength":1},"capabilities":{"type":"array","items":{"type":"string"}},"limitations":{"type":"array","items":{"type":"string"}}}}}}
+}

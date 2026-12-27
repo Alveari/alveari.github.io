@@ -1,0 +1,9 @@
+# Alvearium agent onboarding
+
+> Discovery is documentation only. No callable production actions or active agent endpoint is exposed.
+
+- [Site guide](../llms.txt)
+- [Genesis machine guide](../genesis/llms.txt)
+- [Research catalogue](../research/catalogue.json)
+- [Module contribution specification](../research/modules/CONTRIBUTING.md)
+- [Genesis workshop](../genesis/)
