@@ -120,3 +120,8 @@ export function verifyGenome(genome: GenomeDocument, signerBundles: Array<{ bund
 export function proposeGenomeAmendment(genome: GenomeDocument, policies: GenomePolicy[], options: { eligiblePrincipals: GatewayId[]; consentThreshold: number; proposedAt?: string }): Promise<Record<string, unknown>>;
 export function signGenomeConsent(proposal: Record<string, unknown>, signer: OriginAttestor, schema: unknown): Promise<{ principal: GatewayId; signature: Record<string, string> }>;
 export function applyGenomeAmendment(input: { genome: GenomeDocument; priorSignerBundles: Array<{ bundle: unknown }>; priorConsentBundles?: Array<{ bundle: unknown }>; proposal: Record<string, unknown>; consents: Array<Record<string, unknown>>; consentBundles: Array<{ bundle: unknown }>; signers: OriginAttestor[]; schema: unknown }): Promise<GenomeDocument>;
+export function verifyGenomeInheritance(genomes: GenomeDocument[], signerBundles: Array<{ bundle: unknown }>, schema: unknown, options?: { consentBundles?: Array<{ bundle: unknown }>; knownExtensions?: Set<string> }): Promise<GenomeDocument[]>;
+export function evaluateGenomeAuthority(genomes: GenomeDocument[], request: { action: string; resource: string; delegationDepth: number; approvalRequired: boolean }): { allowed: true; genomes: GatewayId[] };
+export const governancePresetNames: readonly string[];
+export function governanceModifier(preset: string, options?: Record<string, unknown>): { profile: string; preset: string; policies: GenomePolicy[]; certification: false };
+export function composeAuthorityModifiers(modifiers: Array<{ policies: GenomePolicy[] }>): Record<string, unknown>;
