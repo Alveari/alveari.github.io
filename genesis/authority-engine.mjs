@@ -15,6 +15,14 @@ function exact(value, keys) {
     return value && typeof value === "object" && !Array.isArray(value)
         && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 }
+function trustedAnchor(value) {
+    return exact(value, ["profile", "gateway", "manifestDigest", "acceptedAt", "confirmation"])
+        && value.profile === "alv-local-trust-anchor-v0.1" && value.confirmation === "human-local"
+        && /^urn:sha256:[0-9a-f]{64}$/.test(value.gateway)
+        && /^urn:sha256:[0-9a-f]{64}$/.test(value.manifestDigest)
+        && typeof value.acceptedAt === "string" && Number.isFinite(Date.parse(value.acceptedAt))
+        && new Date(value.acceptedAt).toISOString() === value.acceptedAt;
+}
 async function hash(value) {
     return "urn:sha256:" + Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(canonical(value)))),
         byte => byte.toString(16).padStart(2, "0")).join("");
@@ -59,7 +67,7 @@ export async function evaluateProposedAction({
     proposal, authority, trustedRoot, rootHive, schema, now = Date.now(), revoked = new Set(),
     usage = new Map(), approval, verifyApproval, verifyContext
 }) {
-    requireThat(rootHive?.key && trustedRoot?.profile === "alv-local-trust-anchor-v0.1",
+    requireThat(rootHive?.key && trustedAnchor(trustedRoot) && Date.parse(trustedRoot.acceptedAt) <= now,
         "trusted-receipt-root-required", "A locally trusted root signing key is required to issue decision receipts.");
     const root = await verifyBundle(rootHive.bundle, schema);
     requireThat(root.record.manifest.id === trustedRoot.gateway && root.record.digest === trustedRoot.manifestDigest,
@@ -192,7 +200,7 @@ export async function verifyDecisionReceipt(receipt, rootHive, trustedRoot, sche
         && Array.isArray(c.evidenceCommitments) && new Set(c.evidenceCommitments).size === c.evidenceCommitments.length
         && c.evidenceCommitments.every(value => /^urn:sha256:[0-9a-f]{64}$/.test(value)), "Malformed decision receipt claims.");
     const root = await verifyBundle(rootHive.bundle, schema);
-    requireThat(trustedRoot?.profile === "alv-local-trust-anchor-v0.1"
+    requireThat(trustedAnchor(trustedRoot) && Date.parse(trustedRoot.acceptedAt) <= Date.parse(c.issuedAt)
         && root.record.manifest.id === trustedRoot.gateway && root.record.digest === trustedRoot.manifestDigest
         && receipt.claims?.evaluatorGateway === trustedRoot.gateway, "Decision receipt root is not trusted.");
     requireThat(receipt.commitment === await hash(receipt.claims), "Decision receipt commitment mismatch.");
@@ -213,7 +221,7 @@ export class AuthorityEvaluationEngine {
     #now;
 
     constructor({ schema, trustedRoot, rootHive, verifyApproval, verifyContext, now = () => Date.now() } = {}) {
-        requireThat(schema && rootHive?.key && trustedRoot?.profile === "alv-local-trust-anchor-v0.1"
+        requireThat(schema && rootHive?.key && trustedAnchor(trustedRoot)
             && typeof now === "function", "engine-configuration-required");
         this.#schema = schema;
         this.#trustedRoot = trustedRoot;

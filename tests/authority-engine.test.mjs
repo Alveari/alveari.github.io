@@ -53,6 +53,15 @@ test("authority engine denies missing identity, scope, and approval by default a
     assert.equal(scopeDenied.reason, "scope-denied");
 });
 
+test("authority evaluator requires an explicitly human-confirmed, time-valid trust anchor", async () => {
+    const f = await setup({ approvalRequired: false });
+    const forged = { ...f.trustedRoot, confirmation: "caller-asserted" };
+    await assert.rejects(evaluateProposedAction({ ...f, trustedRoot: forged,
+        proposal: proposalFor(f.subjectHive), now }), /trusted root signing key is required/);
+    await assert.rejects(evaluateProposedAction({ ...f, proposal: proposalFor(f.subjectHive), now: now - 1 }),
+        /trusted root signing key is required/);
+});
+
 test("authority engine checks context integrity and budget before allowing, then emits verifiable receipts", async () => {
     const f = await setup();
     const usage = new Map();
