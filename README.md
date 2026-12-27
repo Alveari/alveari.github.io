@@ -75,3 +75,8 @@ The Alveari-hosted portal presents the Alvearium protocol architecture, independ
 - [Research catalogue](https://alveari.github.io/research/)
 
 Historic manifestos, specifications, whitepapers and press releases remain at their existing paths. The previous homepage is preserved at `archive/homepage-before-research-portal.html`. See the [module contribution specification](research/modules/CONTRIBUTING.md) and the [versioned catalogue](research/catalogue.json) for provenance, maturity, licensing, reproducibility and limitation requirements.
+
+
+## Protocol provenance
+
+Repository-wide attribution requirements live in [AGENTS.md](AGENTS.md). `protocols/registry-v1.json` is canonical; its human-readable documentation, architecture map and Genesis Workshop attribution data are generated with `node scripts/generate-protocol-provenance.mjs`. Run the generator with `--check` to verify checked-in outputs. The registry records exact upstream pins, licenses, integration boundaries, native extensions, evidence and limitations.

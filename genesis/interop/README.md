@@ -2,6 +2,8 @@
 
 This folder records the offline discovery, authority and coordination boundary for the Genesis Workshop. It is an experimental browser profile, not a new canonical Genesis manifest version. The authority envelope is separate from gateway lineage and signatures.
 
+Canonical attribution and exact pins are now maintained in [`../../protocols/registry-v1.json`](../../protocols/registry-v1.json). The table below preserves the original audit narrative; reconcile changes in the canonical registry. `upstream-attribution-v0.1.json` is generated from that registry and must not be hand-edited.
+
 ## Upstream audit and pins
 
 Reviewed on 2026-12-26. The commit pins below identify the exact public source inspected. The pinned AAA validator/schema subset is copied unchanged under `upstream/aaa/` with its MIT license and scope notice so the browser descriptors can be tested offline. PCP, Context Layer and Legatus source are not vendored into the browser payload.

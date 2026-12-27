@@ -1,0 +1,437 @@
+{
+  "profile": "alv-workshop-protocol-attribution-v1",
+  "registryProfile": "alv-protocol-provenance-registry-v1",
+  "registryVersion": 1,
+  "protocols": [
+    {
+      "name": "Genesis",
+      "origin": "Alvearium-native protocol; upstream source is the separate Genesis repository",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium-genesis",
+          "pinnedVersion": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+          "license": "NOASSERTION; no SPDX license was reported for the repository; preserve file notices and do not infer blanket reuse permission"
+        }
+      ],
+      "license": "Upstream Genesis repository license is not declared in GitHub metadata at the reviewed source; the Alveari website repository's CC0 notice does not relicense upstream material.",
+      "pinnedVersion": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+      "integrationMethod": "Browser-local implementation of the pinned Gateway Manifest v0.1.0 profile, with an unchanged upstream schema reference and offline package verification.",
+      "implementationBoundaries": [
+        "No hosted gateway runtime",
+        "No autonomous activation",
+        "Current browser package depth is 32 records",
+        "Private backup remains user-controlled"
+      ],
+      "alveariumExtensions": [
+        "Local P-256 browser package and lineage profile",
+        "Scoped local permission workshop"
+      ],
+      "verificationStatus": "implemented-and-browser-tested",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/5",
+        "https://github.com/Alveari/alveari.github.io/pull/7"
+      ],
+      "knownLimitations": [
+        "Upstream license status requires dedicated review before reuse beyond the reviewed files and existing notices",
+        "Lineage is not organisational authority"
+      ]
+    },
+    {
+      "name": "Origin and Genome",
+      "origin": "Alvearium-native experimental extensions to Genesis identity and governance",
+      "creator": "Alvearium contributors; proposed in ALV-ORIGIN-001 and ALV-GENOME-001",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/Alveari/alveari.github.io",
+          "pinnedVersion": "2e4e115cf82d654d8144324e4eb2d25a274e5fb5",
+          "license": "CC0-1.0 for this website repository's material; no claim over third-party inputs"
+        }
+      ],
+      "license": "The website repository's existing CC0 notice applies to its material; Genesis source notices and rights remain independent.",
+      "pinnedVersion": "2e4e115cf82d654d8144324e4eb2d25a274e5fb5",
+      "integrationMethod": "Detached signed sidecars and a separate signed Genome profile; no Genesis manifest mutation.",
+      "implementationBoundaries": [
+        "P-256 signatures with distinct profile contexts",
+        "Founding semantics remain experimental",
+        "No network consensus or authority by possession"
+      ],
+      "alveariumExtensions": [
+        "Independent, descendant, Genome-template, adopted and collectively-founded origin statements",
+        "Consent-based Genome amendment prototype"
+      ],
+      "verificationStatus": "experimental-profile-and-browser-tests-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/7"
+      ],
+      "knownLimitations": [
+        "Experimental founding pathways do not establish legal status, organisational consensus, or runtime authority"
+      ]
+    },
+    {
+      "name": "Hive",
+      "origin": "Alvearium-native chain-agnostic organisational primitive proposal, informed by but distinct from Hive.bnb",
+      "creator": "Alvearium contributors; Hive.bnb remains authored upstream by Derek Winer",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/Alveari/alveari.github.io",
+          "pinnedVersion": "dededb4e2369e1525ff9faaa9729d8040aee3140",
+          "license": "CC0-1.0 for website material"
+        },
+        {
+          "url": "https://github.com/DerekWiner/hive.bnb",
+          "pinnedVersion": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+          "license": "Custom Open Source Without Malice terms; GitHub metadata NOASSERTION; no code or prose copied"
+        }
+      ],
+      "license": "See each source repository's own terms. Hive.bnb custom terms remain an unresolved reuse-rights boundary.",
+      "pinnedVersion": "dededb4e2369e1525ff9faaa9729d8040aee3140, 66d3a8652ecad49f90fc5664962f1a8111ed309d",
+      "integrationMethod": "Source-provenance review followed by an independent experimental organisation schema; no upstream code or prose import.",
+      "implementationBoundaries": [
+        "Schema validation is not signature verification",
+        "No chain, treasury, token, contract, consensus or live network required"
+      ],
+      "alveariumExtensions": [
+        "Separate member, role, affiliation, cooperation and execution-dependency relationships"
+      ],
+      "verificationStatus": "experimental-schema-and-graph-tests-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/9"
+      ],
+      "knownLimitations": [
+        "Upstream custom license must be reviewed before any reuse",
+        "The schema grants no authority"
+      ]
+    },
+    {
+      "name": "AAA / Agent Aware Starter",
+      "origin": "External protocol and reference implementation by Sierra Catalina",
+      "creator": "Sierra Catalina",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/sierracatalina/agent-aware-starter",
+          "pinnedVersion": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+          "license": "MIT for isolated schemas and reference validator; MIT OR Apache-2.0 for listed pair validator files and examples; see preserved LICENSING.md"
+        }
+      ],
+      "license": "Preserve the pinned upstream LICENSE and LICENSING.md. File-specific terms differ.",
+      "pinnedVersion": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+      "integrationMethod": "Pinned AAA schemas and validator subset retained under genesis/interop/upstream/aaa with source notices.",
+      "implementationBoundaries": [
+        "Discovery only",
+        "action_root is none",
+        "No callable production action"
+      ],
+      "alveariumExtensions": [
+        "Alvearium-specific descriptor contents only; AAA format and validator identity retained"
+      ],
+      "verificationStatus": "upstream-validator-tests-and-site-fixtures-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6",
+        "https://github.com/Alveari/alveari.github.io/pull/10"
+      ],
+      "knownLimitations": [
+        "Static discovery does not authenticate an agent or grant authority"
+      ]
+    },
+    {
+      "name": "PCP",
+      "origin": "External protocol and implementation by Sierra Catalina",
+      "creator": "Sierra Catalina",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/sierracatalina/PCP",
+          "pinnedVersion": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT at the pinned upstream revision; retain notices for any later copied files.",
+      "pinnedVersion": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+      "integrationMethod": "Narrow adapter maps explicit fields and requires native PCP signer and verifier callbacks.",
+      "implementationBoundaries": [
+        "No production PCP issuer",
+        "No conversion of P-256 into Ed25519",
+        "Callback-backed mapping is not full native conformance"
+      ],
+      "alveariumExtensions": [
+        "Genesis identity and local authority proposal mapping"
+      ],
+      "verificationStatus": "adapter-mapping-tests-and-pinned-upstream-ci-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6",
+        "https://github.com/Alveari/alveari.github.io/pull/10"
+      ],
+      "knownLimitations": [
+        "Native signer callback implementation has not been proven end-to-end"
+      ]
+    },
+    {
+      "name": "Context Layer",
+      "origin": "External protocol and implementation by Sierra Catalina",
+      "creator": "Sierra Catalina",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/sierracatalina/context-layer",
+          "pinnedVersion": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+          "license": "Apache-2.0 for executable schemas, vectors and implementation; CC-BY-4.0 for prose"
+        }
+      ],
+      "license": "Preserve upstream split license and notices.",
+      "pinnedVersion": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+      "integrationMethod": "Narrow adapter creates payload-free context requests and accepts digest-only disclosure metadata after an injected verifier.",
+      "implementationBoundaries": [
+        "No remote retrieval",
+        "No context payload is exported",
+        "Native signatures/trust are not substituted"
+      ],
+      "alveariumExtensions": [
+        "Mapping from Alvearium proposal and context commitment"
+      ],
+      "verificationStatus": "adapter-mapping-tests-and-pinned-upstream-ci-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6",
+        "https://github.com/Alveari/alveari.github.io/pull/10"
+      ],
+      "knownLimitations": [
+        "No remote policy evaluation or end-to-end context provider conformance"
+      ]
+    },
+    {
+      "name": "Legatus",
+      "origin": "External protocol and reference implementation by Sierra Catalina",
+      "creator": "Sierra Catalina",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/sierracatalina/legatus",
+          "pinnedVersion": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT at the pinned upstream revision; preserve original names and notices.",
+      "pinnedVersion": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+      "integrationMethod": "Narrow adapter carries coordination envelopes while native moves and verification callbacks retain Legatus identity.",
+      "implementationBoundaries": [
+        "Seven native moves are preserved",
+        "No native move is issued",
+        "Legatus coordination does not itself grant PCP authority"
+      ],
+      "alveariumExtensions": [
+        "Hive Relay local governance gate and durable synthetic journal"
+      ],
+      "verificationStatus": "adapter-mapping-tests-and-pinned-upstream-ci-passed",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6",
+        "https://github.com/Alveari/alveari.github.io/pull/10"
+      ],
+      "knownLimitations": [
+        "Not full production Legatus interoperability",
+        "PCP signatures and Alvearium P-256 remain separate"
+      ]
+    },
+    {
+      "name": "Alvearium architecture",
+      "origin": "Native Alvearium cooperation architecture",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium",
+          "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+          "license": "Apache-2.0; trademark terms remain separate"
+        }
+      ],
+      "license": "Apache-2.0 at the pinned revision; preserve trademark terms and third-party notices.",
+      "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+      "integrationMethod": "Canonical architecture source and relationship reference; site modules link to authoritative repositories.",
+      "implementationBoundaries": [
+        "Repository maturity varies by component",
+        "Architecture prose is not proof of operational runtime"
+      ],
+      "alveariumExtensions": [
+        "Modular composition and bounded cooperation architecture"
+      ],
+      "verificationStatus": "repository-reviewed; individual modules have separate evidence",
+      "verificationEvidence": [
+        "https://github.com/DerekWiner/alvearium/tree/356f2cce4e0ea6c4993f2107db45f6a3516744c6"
+      ],
+      "knownLimitations": [
+        "Do not generalize implementation maturity across all architecture components"
+      ]
+    },
+    {
+      "name": "Waggle",
+      "origin": "Adjacent Alvearium ecosystem project; source identity remains Waggle",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/waggle.sol",
+          "pinnedVersion": "738b98added405b35dc9f4789886866a16039510",
+          "license": "NOASSERTION in repository metadata; no blanket reuse grant is assumed"
+        }
+      ],
+      "license": "NOASSERTION at the pinned revision. References and adapters do not imply reuse permission.",
+      "pinnedVersion": "738b98added405b35dc9f4789886866a16039510",
+      "integrationMethod": "Hive Relay is an Alvearium-facing local extension and an explicitly attributed Legatus adapter; no Waggle upstream implementation is relabelled.",
+      "implementationBoundaries": [
+        "No live interaction endpoint",
+        "No action execution"
+      ],
+      "alveariumExtensions": [
+        "Local synthetic Hive Relay charter UI and journal"
+      ],
+      "verificationStatus": "local-extension-tests-passed; upstream license gap recorded",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6"
+      ],
+      "knownLimitations": [
+        "Waggle upstream terms require review before code reuse"
+      ]
+    },
+    {
+      "name": "Alvearium Commons",
+      "origin": "Adjacent open-source implementation project; not a substitute for its own protocol identity",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium-commons",
+          "pinnedVersion": "c368b01309e37e43cee784fa3610e67ef7ff2108",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT at the pinned revision; retain notices.",
+      "pinnedVersion": "c368b01309e37e43cee784fa3610e67ef7ff2108",
+      "integrationMethod": "Reference to existing ContextProvider and receipt interfaces; Workshop memory prototype remains separate and synthetic.",
+      "implementationBoundaries": [
+        "No remote memory retrieval in the Workshop",
+        "No private archive migration"
+      ],
+      "alveariumExtensions": [
+        "Memory Commons Workshop-facing synthetic interface in PR #5"
+      ],
+      "verificationStatus": "upstream repository and local prototype tests passed; adapter conformance not claimed",
+      "verificationEvidence": [
+        "https://github.com/DerekWiner/alvearium-commons/tree/c368b01309e37e43cee784fa3610e67ef7ff2108",
+        "https://github.com/Alveari/alveari.github.io/pull/5"
+      ],
+      "knownLimitations": [
+        "No production shared memory integration"
+      ]
+    },
+    {
+      "name": "REA",
+      "origin": "Adjacent resource/event/agent research and implementation projects",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/rea-core",
+          "pinnedVersion": "03ebef70fe8f84a98d04a8c7d9b146f38c794bd1",
+          "license": "MIT"
+        },
+        {
+          "url": "https://github.com/DerekWiner/rea-orchestrator",
+          "pinnedVersion": "1629ea583c933c282504a671c7504687702b08f2",
+          "license": "MIT"
+        }
+      ],
+      "license": "MIT at the pinned revisions; preserve repository notices.",
+      "pinnedVersion": "03ebef70fe8f84a98d04a8c7d9b146f38c794bd1, 1629ea583c933c282504a671c7504687702b08f2",
+      "integrationMethod": "Architecture mapping and possible future evidence references; no competing investigation schema is introduced.",
+      "implementationBoundaries": [
+        "No claim that local synthetic receipts prove external truth"
+      ],
+      "alveariumExtensions": [
+        "Future optional adapter contracts only"
+      ],
+      "verificationStatus": "source-reviewed; no REA adapter conformance claimed",
+      "verificationEvidence": [
+        "https://github.com/DerekWiner/rea-core/tree/03ebef70fe8f84a98d04a8c7d9b146f38c794bd1",
+        "https://github.com/DerekWiner/rea-orchestrator/tree/1629ea583c933c282504a671c7504687702b08f2"
+      ],
+      "knownLimitations": [
+        "Website mapping is not an operational REA integration"
+      ]
+    },
+    {
+      "name": "Kernel69",
+      "origin": "Alvearium architectural proposal documented in the canonical Alvearium repository",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium",
+          "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+          "license": "Apache-2.0"
+        }
+      ],
+      "license": "See the pinned Alvearium repository license and notices.",
+      "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+      "integrationMethod": "Architecture reference only; no algorithm is imported or activated by the portal.",
+      "implementationBoundaries": [
+        "No trust scoring",
+        "No autonomous spawning",
+        "No security certification"
+      ],
+      "alveariumExtensions": [],
+      "verificationStatus": "architecture-proposal-only",
+      "verificationEvidence": [
+        "https://alveari.github.io/architecture_specs_alvearium.html"
+      ],
+      "knownLimitations": [
+        "Historic claims in legacy documents may describe proposals rather than implemented behavior"
+      ]
+    },
+    {
+      "name": "Chronosphere",
+      "origin": "Alvearium architectural proposal documented in the canonical Alvearium repository",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium",
+          "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+          "license": "Apache-2.0"
+        }
+      ],
+      "license": "See the pinned Alvearium repository license and notices.",
+      "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+      "integrationMethod": "Optional causal/time reference; no distributed clock or memory runtime is imported.",
+      "implementationBoundaries": [
+        "No temporal consensus",
+        "No live causal service"
+      ],
+      "alveariumExtensions": [
+        "Opaque causal-reference slot in Hive Relay journal"
+      ],
+      "verificationStatus": "architecture-proposal; reference-slot tests only",
+      "verificationEvidence": [
+        "https://github.com/Alveari/alveari.github.io/pull/6"
+      ],
+      "knownLimitations": [
+        "A causal reference is not a Chronicle proof"
+      ]
+    },
+    {
+      "name": "Nectar",
+      "origin": "Alvearium architectural proposal documented in the canonical Alvearium repository",
+      "creator": "Derek Winer; subsequent contributors as recorded upstream",
+      "upstreamRepositories": [
+        {
+          "url": "https://github.com/DerekWiner/alvearium",
+          "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+          "license": "Apache-2.0"
+        }
+      ],
+      "license": "See the pinned Alvearium repository license and notices.",
+      "pinnedVersion": "356f2cce4e0ea6c4993f2107db45f6a3516744c6",
+      "integrationMethod": "Optional future economic/resource adapter reference only.",
+      "implementationBoundaries": [
+        "No token, chain, payment, treasury, or value-transfer operation"
+      ],
+      "alveariumExtensions": [],
+      "verificationStatus": "architecture-proposal-only",
+      "verificationEvidence": [
+        "https://alveari.github.io/nectar_economics.html"
+      ],
+      "knownLimitations": [
+        "Legacy economic documents are proposals, not operational finance functionality"
+      ]
+    }
+  ]
+}

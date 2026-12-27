@@ -19,3 +19,7 @@ Add an entry to `../catalogue.json` with a stable lowercase identifier, human na
 Use biological terminology only as approachable interface language; show the canonical technical field name alongside it. Keep identity, governance, memory, cooperation and execution permissions separate. Make custom identifiers extensible without weakening validation of known critical fields.
 
 Never include credentials, private Hive packages, private memory, raw private correspondence or unpublished session transcripts. No test should execute external actions, start services, spend funds or activate agents. Any future integration work requires its own explicit checkpoint and approval boundary.
+
+## Protocol provenance
+
+Before a module adapter or upstream component changes, update `protocols/registry-v1.json` with original name, creator, source repository, exact commit/version, license and notices, integration method, implementation boundary, Alvearium-specific extension, verification evidence and limitations. Run `node scripts/generate-protocol-provenance.mjs` and commit its generated outputs. Downstream extensions must retain the same attributions and must not rename an upstream implementation as Alvearium work. See the root [AGENTS.md](../../AGENTS.md).

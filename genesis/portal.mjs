@@ -25,6 +25,42 @@ const genomeRecords = new Map();
 let activeGenome = null;
 let genomeAmendment = null;
 const genomeConsents = new Map();
+
+async function renderProtocolAttribution() {
+    const list = element("protocol-attribution-list");
+    if (!list) return;
+    try {
+        const response = await fetch("./protocol-attribution.generated.json");
+        if (!response.ok) throw new Error("Registry file unavailable.");
+        const registry = await response.json();
+        list.replaceChildren();
+        for (const protocol of registry.protocols) {
+            const item = document.createElement("li");
+            const name = document.createElement("strong");
+            name.textContent = protocol.name;
+            item.append(name);
+            const source = document.createElement("a");
+            source.href = protocol.upstreamRepositories[0].url;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            source.textContent = " · source";
+            item.append(source);
+            const provenance = document.createElement("p");
+            const sources = protocol.upstreamRepositories.map(repository => `${repository.url} @ ${repository.pinnedVersion} (${repository.license})`).join("; ");
+            provenance.textContent = `Origin: ${protocol.origin}. Creator: ${protocol.creator}. Source pins and licenses: ${sources}. License notes: ${protocol.license}`;
+            item.append(provenance);
+            const boundary = document.createElement("p");
+            boundary.textContent = `Integration: ${protocol.integrationMethod} Verification: ${protocol.verificationStatus}. Limits: ${protocol.knownLimitations.join("; ")}`;
+            item.append(boundary);
+            list.append(item);
+        }
+    } catch {
+        list.replaceChildren();
+        const unavailable = document.createElement("li");
+        unavailable.textContent = "Protocol attribution is unavailable. Consult the linked canonical registry.";
+        list.append(unavailable);
+    }
+}
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
@@ -630,6 +666,7 @@ function drawHive() {
 }
 
 drawHive();
+void renderProtocolAttribution();
 try {
     if (!crypto.subtle) throw new Error("Open Genesis over HTTPS or localhost to use browser signing.");
     const response = await fetch("./gateway-manifest.schema.json");

@@ -70,3 +70,12 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Module contribution specification](research/modules/CONTRIBUTING.md): provenance, license, security boundary, positive and negative tests.
 - [Reproducible synthetic experiment](research/experiments/genome-inheritance.json): Genome authority attenuation with a verified SHA-256 fixture commitment.
 - [Previous homepage](archive/homepage-before-research-portal.html): retained historic landing-page copy.
+
+
+## Protocol provenance
+
+- [Canonical protocol registry](protocols/registry-v1.json): origins, creators, licenses, pinned versions, integration boundaries, extensions, verification and limitations.
+- [Generated protocol provenance reference](docs/protocol-provenance.generated.md): human-readable attribution generated from the registry.
+- [Generated architecture protocol map](architecture/protocol-map.generated.md): native primitives, external protocols, adapters and extensions.
+- [Agent-wide attribution instructions](AGENTS.md): standing provenance and downstream attribution requirements.
+- [Versioned development roadmap](ROADMAP.md): outstanding checkpoints and queued work.

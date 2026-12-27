@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://alveari.github.io/memory-commons/schema/work-order-state-v1.schema.json",
+  "title":"Public-safe Memory Commons work order state v1",
+  "type":"object","additionalProperties":false,
+  "required":["profile","version","classification","projectId","workOrderId","status","updatedAt","checkpoint","objective","acceptance","knownLimitations","resume"],
+  "properties":{
+    "profile":{"const":"alv-memory-project-state-v1"},"version":{"const":1},"classification":{"const":"public"},"projectId":{"const":"alvearium"},
+    "workOrderId":{"type":"string","pattern":"^ALV-[A-Z0-9-]+$"},"status":{"enum":["queued","in-progress","draft-pr","accepted","blocked"]},
+    "updatedAt":{"type":"string","format":"date-time"},"checkpoint":{"type":"object","additionalProperties":false,"required":["reference","commitment"],"properties":{"reference":{"type":"string","format":"uri"},"commitment":{"oneOf":[{"type":"string","pattern":"^[0-9a-f]{40}$"},{"type":"null"}]}}},
+    "objective":{"type":"string","minLength":1},"acceptance":{"type":"array","items":{"type":"string"}},"knownLimitations":{"type":"array","items":{"type":"string"}},"resume":{"type":"string","minLength":1}
+  }
+}
