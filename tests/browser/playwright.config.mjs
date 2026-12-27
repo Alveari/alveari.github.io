@@ -5,7 +5,7 @@ const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 
 export default defineConfig({
     testDir: ".",
-    testMatch: "workshop.spec.mjs",
+    testMatch: "**/*.spec.mjs",
     timeout: 30_000,
     expect: { timeout: 5_000 },
     workers: 1,
