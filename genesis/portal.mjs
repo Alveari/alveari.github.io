@@ -7,6 +7,10 @@ import { issueAuthorityEnvelope, verifyAuthorityChain, simulateRevocation } from
 import { trustRootLocally, issueAdvancedSettings, verifyAdvancedSettingsChain, eraseAdvancedSettingsForHive } from "./settings.mjs";
 import { proposeQueenBeePlan, validateQueenBeePlan, createQueenBeeFamily, queenRoles } from "./queen-bee.mjs";
 import { importProtocolRecord, exportProtocolRecord, advancedSettingsToPcpProposal } from "./interop/adapters.mjs";
+import { bindWorkshopPresentation } from "./workshop-presentation.mjs";
+import { issueAuthorityLimits, verifyAuthorityLimits, lifetimeFromPreset } from "./authority-limits.mjs";
+import { signOrganisationalBlueprint, verifyOrganisationalBlueprint, inspectBlueprint } from "./organisational-blueprint.mjs";
+import { verifyMemoryPrincipalBinding } from "./memory-workshop.mjs";
 
 const element = id => document.getElementById(id);
 const hives = new Map();
@@ -18,6 +22,9 @@ const settingsRecords = new Map();
 const settingsRevocations = new Set();
 const queenMetadata = new Map();
 const protocolRecords = new Map();
+const authorityLimitsRecords = new Map();
+const authorityLimitsRevocations = new Set();
+const blueprintRecords = new Map();
 const chainOf = hive => hive.bundle.chain;
 const current = () => hives.get(element("active").value);
 const latest = hive => chainOf(hive).at(-1).manifest;
@@ -90,7 +97,7 @@ function renderAuthorityOptions() {
         ? [...authorityRecords].map(([id, record]) => new Option(record.label, id))
         : [new Option("No authority envelopes", "")]));
     if (authorityRecords.has(recordValue)) recordSelect.value = recordValue;
-    for (const id of ["settings-root", "settings-issuer", "settings-subject", "queen-root"]) {
+    for (const id of ["settings-root", "settings-issuer", "settings-subject", "queen-root", "memory-identity"]) {
         const select = element(id);
         const previous = select.value;
         select.replaceChildren(...[...hives].map(([gateway, hive]) => new Option(
@@ -105,6 +112,17 @@ function renderAuthorityOptions() {
         ? [...settingsRecords].map(([id, record]) => new Option(record.label, id))
         : [new Option("No settings records", "")]));
     if (settingsRecords.has(priorSettings)) settingsSelect.value = priorSettings;
+    const memoryAuthoritySelect=element("memory-authority-record"),priorMemoryAuthority=memoryAuthoritySelect.value;
+    memoryAuthoritySelect.replaceChildren(...(settingsRecords.size?[...settingsRecords].map(([id,r])=>new Option(r.label,id)):[new Option("No signed settings records","")]));
+    if(settingsRecords.has(priorMemoryAuthority))memoryAuthoritySelect.value=priorMemoryAuthority;
+    const limitsSelect = element("authority-limits-record"), priorLimits = limitsSelect.value;
+    limitsSelect.replaceChildren(...(authorityLimitsRecords.size
+        ? [...authorityLimitsRecords].map(([id, record]) => new Option(record.label, id))
+        : [new Option("No experimental profiles", "")]));
+    if (authorityLimitsRecords.has(priorLimits)) limitsSelect.value = priorLimits;
+    const blueprintSelect=element("blueprint-record"),priorBlueprint=blueprintSelect.value;
+    blueprintSelect.replaceChildren(...(blueprintRecords.size?[...blueprintRecords].map(([id,r])=>new Option(r.label,id)):[new Option("No signed blueprints","")]));
+    if(blueprintRecords.has(priorBlueprint))blueprintSelect.value=priorBlueprint;
     const bridgeSelect = element("bridge-record"), priorBridge = bridgeSelect.value;
     bridgeSelect.replaceChildren(...(protocolRecords.size
         ? [...protocolRecords].map(([id, record]) => new Option(record.label, id))
@@ -185,6 +203,12 @@ element("confirm-erase").addEventListener("click", () => {
     const id = eraseDialog.dataset.hiveId;
     eraseAuthorityForHive(authorityRecords, authorityRevocations, id);
     eraseAdvancedSettingsForHive(settingsRecords, settingsRevocations, trustedRoots, id);
+    for (const [commitment, record] of authorityLimitsRecords) {
+        if (record.issuerId === id || record.subjectId === id) {
+            authorityLimitsRecords.delete(commitment);
+            authorityLimitsRevocations.delete(commitment);
+        }
+    }
     queenMetadata.delete(id);
     if (!eraseHive(hives, grants, id)) {
         eraseDialog.close();
@@ -202,6 +226,67 @@ element("confirm-erase").addEventListener("click", () => {
     renderHive();
     element("workshop-status").textContent = "Hive and its associated grants erased from this workshop.";
     element(current() ? "active" : "name").focus();
+});
+
+element("authority-limits-issue").addEventListener("click", async () => {
+    const status = element("authority-limits-status");
+    try {
+        const issuer = hives.get(element("settings-issuer").value), subject = hives.get(element("settings-subject").value);
+        if (!issuer || !subject) throw new Error("Select an issuer and subject Hive in Advanced Settings first.");
+        const issuerId = latest(issuer).id, subjectId = latest(subject).id;
+        if (!trustedRoots.has(issuerId)) throw new Error("Explicitly trust this issuer Hive in this tab before issuing the experimental limits profile.");
+        const now = new Date();
+        const envelope = await issueAuthorityLimits({
+            issuer, subject: subjectId, purpose: element("settings-purpose").value,
+            resources: parseLines("settings-resources"), actions: parseLines("settings-actions"),
+            budgets: { invocations:Number(element("settings-budget-calls").value), contextBytes:Number(element("settings-budget-context").value), receiptRecords:Number(element("settings-budget-receipts").value), computationalUnits:Number(element("experimental-compute-budget").value) },
+            delegationDepth:Number(element("experimental-delegation-depth").value), approvalThreshold:Number(element("settings-approval-threshold").value),
+            lifetime:lifetimeFromPreset(element("settings-lifetime").value, now.toISOString()), trustedRoot:trustedRoots.get(issuerId), schema, now:now.getTime()
+        });
+        envelope.commitment && authorityLimitsRecords.set(envelope.commitment,{ envelope, issuerHive:issuer, issuerId, subjectId, label:`${latest(issuer).displayName || "Hive"} → ${latest(subject).displayName || "Hive"} · ${envelope.commitment.slice(-8)}` });
+        renderAuthorityOptions(); element("authority-limits-record").value=envelope.commitment;
+        status.textContent=`Signed ${envelope.profile}. Scope, budgets, delegation depth and approval threshold remain bounded. No action was executed.`;
+        download(envelope,"experimental-authority-limits-"+envelope.commitment.slice(-12)+".json");
+    } catch(error) { status.textContent=error.message; }
+});
+
+element("authority-limits-verify").addEventListener("click", async () => {
+    const record=authorityLimitsRecords.get(element("authority-limits-record").value), status=element("authority-limits-status");
+    if(!record) { status.textContent="Select a local experimental authority profile."; return; }
+    try { const result=await verifyAuthorityLimits(record.envelope,record.issuerHive,{schema,trustedRoot:trustedRoots.get(record.issuerId),revoked:authorityLimitsRevocations}); status.textContent=`Experimental signature and integrity verified. ${result.untilRevoked ? "Lifetime: until local revocation." : "Fixed expiry: "+result.expiresAt}. No action was executed.`; }
+    catch(error) { status.textContent=error.message; }
+});
+element("authority-limits-revoke").addEventListener("click", () => {
+    const record=authorityLimitsRecords.get(element("authority-limits-record").value), status=element("authority-limits-status");
+    if(!record) { status.textContent="Select a local experimental authority profile."; return; }
+    authorityLimitsRevocations.add(record.envelope.commitment);
+    status.textContent="Revocation recorded in this tab only. It is not network-wide revocation.";
+});
+
+element("blueprint-kind").addEventListener("change",()=>{element("blueprint-offspring").value=element("blueprint-kind").value==="root"?"[]":"[{\"displayName\":\"Research Hive\",\"role\":\"verification-steward\",\"cooperatesWith\":[],\"executionDependencies\":[]}]";});
+element("blueprint-sign").addEventListener("click",async()=>{
+    const status=element("blueprint-status");
+    try{
+        const issuer=hives.get(element("settings-issuer").value);if(!issuer)throw new Error("Select an issuing Hive in Advanced Settings.");
+        const id=latest(issuer).id;if(!trustedRoots.has(id))throw new Error("Explicitly trust this issuing Hive in this tab first.");
+        const offspring=JSON.parse(element("blueprint-offspring").value);
+        const blueprint=await signOrganisationalBlueprint(issuer,{kind:element("blueprint-kind").value,label:element("blueprint-label").value,purpose:element("blueprint-purpose").value,
+            identityDepth:Number(element("blueprint-identity-depth").value),delegationDepth:Number(element("blueprint-delegation-depth").value),approvalThreshold:Number(element("blueprint-approval-threshold").value),branching:Number(element("blueprint-branching").value),resourceCeiling:Number(element("blueprint-resource-ceiling").value),offspring});
+        blueprintRecords.set(blueprint.commitment,{blueprint,issuerHive:issuer,label:blueprint.label+" · "+blueprint.commitment.slice(-8)});renderAuthorityOptions();element("blueprint-record").value=blueprint.commitment;
+        status.textContent="Declarative blueprint signed. It contains no executable script and does not create Hives.";download(blueprint,"alvearium-blueprint-"+blueprint.commitment.slice(-12)+".json");
+    }catch(error){status.textContent=error.message;}
+});
+element("blueprint-verify").addEventListener("click",async()=>{const record=blueprintRecords.get(element("blueprint-record").value),status=element("blueprint-status");if(!record){status.textContent="Select a signed local blueprint.";return;}try{const result=await verifyOrganisationalBlueprint(record.blueprint,record.issuerHive);status.textContent=`${result.kind} blueprint signature and commitment verified. No organisational change was executed.`;}catch(error){status.textContent=error.message;}});
+element("blueprint-apply").addEventListener("click",()=>{const record=blueprintRecords.get(element("blueprint-record").value),status=element("blueprint-status");if(!record){status.textContent="Select a signed local blueprint.";return;}try{const value=inspectBlueprint(record.blueprint);element("name").value=value.label;element("starting-preset").value="custom";element("settings-purpose").value=value.purpose;element("settings-depth").value=Math.min(3,value.limits.delegationDepth);element("experimental-delegation-depth").value=value.limits.delegationDepth;element("settings-approval-threshold").value=value.limits.approvalThreshold;element("family-generations").value=value.limits.identityDepth;element("family-branching").value=value.limits.branching;element("queen-label").value=value.label;element("queen-count").value=Math.max(1,Math.min(3,value.offspring.length||1));status.textContent="Blueprint values copied into editable controls. Review every field before creating anything.";}catch(error){status.textContent=error.message;}});
+element("blueprint-export").addEventListener("click",()=>{const record=blueprintRecords.get(element("blueprint-record").value);if(record)download(record.blueprint,"alvearium-blueprint-"+record.blueprint.commitment.slice(-12)+".json");else element("blueprint-status").textContent="Select a signed local blueprint.";});
+element("memory-bind").addEventListener("click",async()=>{
+    const status=element("memory-output"),record=settingsRecords.get(element("memory-authority-record").value),hive=hives.get(element("memory-identity").value);
+    try{
+        if(!record||!hive)throw new Error("Select a local Genesis Hive and signed Advanced Settings record.");
+        const binding=await verifyMemoryPrincipalBinding({principal:element("memory-principal").value,hive,settingsRecord:record,trustedRoot:trustedRoots.get(record.rootId),schema,
+            resolveParent:commitment=>{const parent=settingsRecords.get(commitment);return parent?{settings:parent.settings,issuer:parent.issuerHive,subjectHive:parent.subjectHive}:null;},humanAttested:element("memory-human-attestation").checked,revoked:settingsRevocations});
+        status.textContent=JSON.stringify(binding,null,2);
+    }catch(error){status.textContent=error.message;}
 });
 element("download").addEventListener("click", () => {
     const hive = current();
@@ -524,6 +609,8 @@ function drawHive() {
     }
 }
 
+bindWorkshopPresentation({ getHiveDepth: id => hives.has(id) ? chainOf(hives.get(id)).length - 1 : null });
+element("starting-preset").dispatchEvent(new Event("change"));
 drawHive();
 try {
     if (!crypto.subtle) throw new Error("Open Genesis over HTTPS or localhost to use browser signing.");

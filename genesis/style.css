@@ -193,3 +193,18 @@ details form { margin-top: .75rem; }
 #authority-demo { margin-top: 1.3rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
 #authority-demo form { margin: 1rem 0; }
 #authority-demo .actions { margin: .7rem 0; }
+
+.level-switch { display:flex; flex-wrap:wrap; gap:.5rem; }
+.level-switch button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+.field-canonical { margin:.15rem 0 .7rem; color:var(--muted); font-size:.78rem; }
+.field-canonical em { font-style:italic; }
+.technical-panel { margin-top:1.4rem; padding-top:1.15rem; border-top:1px solid var(--line); }
+.developer-panel { display:none; }
+body[data-workshop-view="simple"] .technical-panel { display:none; }
+body[data-workshop-view="advanced"] .developer-panel { display:none; }
+body[data-workshop-view="developer"] .technical-panel { display:block; }
+.experimental-lifetime { margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:.7rem; }
+#capability-results { display:grid; gap:.35rem; margin:.6rem 0 1rem; }
+#capability-results button { text-align:left; }
+#memory-workshop pre, #family-plan-output, #developer-diagnostics { max-height:20rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+#memory-workshop fieldset { display:grid; gap:.5rem; }
