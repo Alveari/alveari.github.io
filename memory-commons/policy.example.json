@@ -1,0 +1,10 @@
+{
+  "profile": "alv-memory-policy-v1",
+  "version": 1,
+  "principals": {
+    "owner": ["confidential-reader", "confidential-writer", "decision-writer", "memory-approver", "memory-steward", "memory-writer", "project-member", "public-reader"],
+    "codex": ["decision-writer", "memory-writer", "project-member", "public-reader"],
+    "hermes": ["decision-writer", "memory-writer", "project-member", "public-reader"],
+    "reviewer": ["project-member", "public-reader"]
+  }
+}
