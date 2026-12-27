@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hive Relay · Alvearium</title>
+  <link rel="stylesheet" href="relay.css">
+  <link rel="canonical" href="https://alveari.github.io/waggle/hive-relay/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Hive Relay machine discovery"><script type="module" src="relay-ui.mjs"></script>
+  <meta name="description" content="A local governance and coordination design surface for Waggle and native Legatus moves.">
+</head>
+<body>
+  <header><a href="../../">Alvearium</a><span>Waggle / Hive Relay</span><a href="../../llms.txt">Machine discovery</a></header>
+  <main>
+    <p class="eyebrow">Human coordination · local design prototype</p>
+    <h1>Hive Relay</h1>
+    <p class="lead">Constitutional decisions and policy evidence sit beside native Legatus coordination. Relay does not replace the seven native moves or translate their signatures.</p>
+    <div class="notice">Synthetic policy and vote records only. No live agent, external action, legal compliance verdict, or native Legatus transition is performed in this page.</div>
+    <section class="grid">
+      <article>
+        <h2>Organisational charter</h2>
+        <label for="preset">Constitutional starting point</label><select id="preset"><option value="founder-led">Founder-led</option><option value="corporate">Corporate</option><option value="cooperative">Cooperative</option><option value="dao">DAO</option><option value="public-institution">Public institution</option><option value="custom">Custom constitution</option></select>
+        <label for="charter-label">Charter label</label><input id="charter-label" value="Synthetic relay charter">
+        <label for="quorum">Quorum ratio</label><input id="quorum" type="number" min="0" max="1" step=".05">
+        <label for="threshold">Approval threshold</label><input id="threshold" type="number" min="1" max="100">
+        <label for="separation">Separated roles (one per line)</label><textarea id="separation"></textarea>
+        <label for="escalation">Escalation steps (one per line)</label><textarea id="escalation"></textarea>
+        <label for="recovery">Recovery policy label</label><input id="recovery">
+        <label for="eligible">Eligible members (one synthetic ID per line)</label><textarea id="eligible">member-a
+member-b
+member-c</textarea>
+        <label for="votes">Synthetic votes JSON</label><textarea id="votes">[{"principal":"member-a","choice":"approve"},{"principal":"member-b","choice":"approve"}]</textarea>
+        <button id="evaluate-votes">Evaluate governance quorum</button>
+        <pre id="vote-result" aria-live="polite"></pre>
+      </article>
+      <article>
+        <h2>Policy-pack composition</h2>
+        <p>Applicability and source references are visible inputs. Missing evidence or incompatible mandatory constraints fail closed. Results are not legal compliance advice or a compliance determination.</p>
+        <label for="jurisdiction">Synthetic jurisdiction label</label><input id="jurisdiction" value="demo-region">
+        <label for="industry">Synthetic industry label</label><input id="industry" value="research">
+        <label for="org-type">Organisation type</label><input id="org-type" value="cooperative">
+        <label for="pack-id">Policy pack ID</label><input id="pack-id" value="synthetic-privacy-pack">
+        <label for="pack-category">Pack category</label><select id="pack-category"><option>privacy</option><option>jurisdiction</option><option>industry</option><option>organisation</option><option>compliance</option></select>
+        <label for="pack-mandatory">Applicability weight</label><select id="pack-mandatory"><option value="true">Mandatory</option><option value="false">Advisory</option></select>
+        <label for="rule-id">Rule identifier</label><input id="rule-id" value="context.classification">
+        <label for="constraint">Constraint label</label><input id="constraint" value="synthetic-only">
+        <label for="evidence-id">Required evidence ID</label><input id="evidence-id" value="fixture.context-review">
+        <button id="add-pack">Add synthetic policy pack</button>
+        <label for="packs">Policy packs JSON</label><textarea id="packs" rows="8">[]</textarea>
+        <label for="evidence">Available evidence IDs (one per line)</label><textarea id="evidence"></textarea>
+        <button id="evaluate-policy">Evaluate applicability and conflicts</button>
+        <pre id="policy-result" aria-live="polite"></pre>
+      </article>
+      <article class="wide">
+        <h2>Native Legatus boundary</h2>
+        <p>The move name is carried unchanged. Governance votes and policy-pack evidence are separate inputs. This control only evaluates a boundary result; no Legatus operation is sent.</p>
+        <label for="native-move">Native Legatus move</label><select id="native-move"><option>delegate</option><option>handoff</option><option>approve</option><option>fail</option><option>retry</option><option>cancel</option><option>resume</option></select>
+        <label><input type="checkbox" id="governance-verified"> Synthetic demo callback accepts the governance result (no external signature is checked here)</label>
+        <button id="evaluate-move">Evaluate move boundary</button>
+        <pre id="move-result" aria-live="polite"></pre>
+      </article>
+      <article class="wide">
+        <h2>Durable local journal CLI</h2>
+        <p>Node CLI records a hash-chained journal with idempotency keys, compare-and-swap writer fencing, replay and restore verification. It records native move names without producing native signatures. Use a synthetic directory in this prototype.</p>
+        <pre>node bin/hive-relay.mjs init --file /tmp/hive-relay-synthetic.json
+node bin/hive-relay.mjs writer --file /tmp/hive-relay-synthetic.json --writer reviewer
+node bin/hive-relay.mjs replay --file /tmp/hive-relay-synthetic.json</pre>
+        <p><a href="charter-v0.1.schema.json">Charter schema</a> · <a href="policy-pack-v0.1.schema.json">Policy-pack schema</a> · <a href="governance-v0.1.md">Implementation and boundaries</a> · <a href="llms.txt">Hive Relay llms.txt</a></p>
+      </article>
+    </section>
+  </main>
+  <footer><a href="../../genesis/">Genesis workshop</a><a href="../../llms.txt">Site llms.txt</a><a href="llms.txt">Hive Relay llms.txt</a><span>Hive Relay is a Waggle coordination proposal and local prototype.</span></footer>
+</body></html>

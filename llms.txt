@@ -45,3 +45,9 @@ For onboarding, read the Genesis versioned reference, choose the public package 
 
 
 The Genesis portal also publishes AAA discovery with `action_root: none`. Its authority modifier is a local synthetic demonstration; no autonomous agent actions are available.
+
+## Hive Relay governance prototype
+
+- [Hive Relay local prototype](waggle/hive-relay/): synthetic human-facing governance boundary, not a live Legatus executor.
+- [Hive Relay machine discovery](waggle/hive-relay/llms.txt): charter and policy profiles, journal CLI, and safety limits.
+- [Governance protocol boundary](waggle/hive-relay/governance-v0.1.md): native move names, journal integrity, and policy evidence semantics.

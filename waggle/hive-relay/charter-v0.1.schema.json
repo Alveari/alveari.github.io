@@ -1,0 +1,10 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://alveari.github.io/waggle/hive-relay/charter-v0.1.schema.json",
+  "title":"Hive Relay composable organisational charter v0.1","type":"object","additionalProperties":false,
+  "required":["profile","version","id","preset","label","quorum","approvalThreshold","separationOfDuties","escalation","recovery","modifiers","policyPacks"],
+  "properties":{
+    "profile":{"const":"alv-hive-relay-charter-v0.1"},"version":{"const":1},"id":{"type":"string","minLength":1,"maxLength":80},"preset":{"enum":["founder-led","corporate","cooperative","dao","public-institution","custom"]},"label":{"type":"string","minLength":1,"maxLength":120},
+    "quorum":{"type":"number","minimum":0,"maximum":1},"approvalThreshold":{"type":"integer","minimum":1,"maximum":100},"separationOfDuties":{"type":"array","uniqueItems":true,"items":{"type":"string"}},"escalation":{"type":"array","items":{"type":"string"}},"recovery":{"type":"string","minLength":1},
+    "modifiers":{"type":"array","items":{"$ref":"#/$defs/modifier"}},"policyPacks":{"type":"array","items":{"type":"string"}}
+  },"$defs":{"modifier":{"type":"object","additionalProperties":false,"required":["profile","version","id","quorum","approvalThreshold","separationOfDuties","escalation","recovery"],"properties":{"profile":{"const":"alv-hive-relay-governance-modifier-v0.1"},"version":{"const":1},"id":{"type":"string","minLength":1},"quorum":{"type":"number","minimum":0,"maximum":1},"approvalThreshold":{"type":"integer","minimum":1,"maximum":100},"separationOfDuties":{"type":"array","uniqueItems":true,"items":{"type":"string"}},"escalation":{"type":"array","items":{"type":"string"}},"recovery":{"type":"string","minLength":1}}}}
+}
