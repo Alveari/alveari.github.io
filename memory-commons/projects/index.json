@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-28T00:00:00.000Z",
   "classification": "public",
   "projectId": "alvearium",
-  "status": "Origin and Genome are in draft PR #7. Inheritance and governance modifier work is being prepared separately as PR #8; Hive specifications and research portal remain independent checkpoints.",
+  "status": "Independent architecture drafts: Origin/Genome PR #7, inherited Genome authority/modifiers PR #8, chain-agnostic Hive and attribution PR #9, and research portal PR #10. No merge or production deployment is performed.",
   "checkpoints": [
     {
       "label": "ALV-MEMORY-001 base",
@@ -30,6 +30,16 @@
       "label": "ALV-ORIGIN-001 / ALV-GENOME-001 draft",
       "commitment": "2e4e115cf82d654d8144324e4eb2d25a274e5fb5",
       "reference": "https://github.com/Alveari/alveari.github.io/pull/7"
+    },
+    {
+      "label": "ALV-INHERITANCE-001 / ALV-MODIFIERS-001 draft",
+      "commitment": "02d5ce3692c94d3de6897c98b1319409cff162a1",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/8"
+    },
+    {
+      "label": "ALV-HIVE-001 / ALV-INTEROP-004 draft",
+      "commitment": "dededb4e2369e1525ff9faaa9729d8040aee3140",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/9"
     }
   ],
   "workstreams": [
@@ -47,9 +57,9 @@
     },
     {
       "id": "ALV-HIVE-001",
-      "status": "queued",
+      "status": "draft-pr-9",
       "scope": "Reconcile the original Hive.bnb governance and memory intent with a chain-agnostic organisation primitive.",
-      "checkpoint": null
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/9"
     },
     {
       "id": "ALV-INHERITANCE-001",
@@ -65,21 +75,21 @@
     },
     {
       "id": "ALV-INTEROP-004",
-      "status": "queued",
+      "status": "draft-pr-9",
       "scope": "Attributed Legatus, PCP and Context Layer adapter boundaries with preserved native signatures and conformance evidence.",
-      "checkpoint": null
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/9"
     },
     {
       "id": "ALV-SITE-004",
-      "status": "queued",
+      "status": "in-progress",
       "scope": "Research and developer portal refresh with preserved historic material and Genesis entry points.",
-      "checkpoint": null
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/10"
     },
     {
       "id": "ALV-RESEARCH-001",
-      "status": "queued",
+      "status": "in-progress",
       "scope": "Extensible research catalogue, module contribution specification and reproducible synthetic experiments.",
-      "checkpoint": null
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/10"
     }
   ]
 }

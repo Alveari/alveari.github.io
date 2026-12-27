@@ -1,0 +1,38 @@
+{
+  "profile": "alv-reproducible-experiment-v0.1",
+  "id": "genome-inheritance-attenuation",
+  "version": 1,
+  "classification": "synthetic-public-fixture",
+  "sourceCommit": "02d5ce3692c94d3de6897c98b1319409cff162a1",
+  "clock": "fixed-per-test-input",
+  "networkRequired": false,
+  "externalExecution": false,
+  "privateKeysPersisted": false,
+  "inputs": {
+    "ancestor": {
+      "actions": [
+        "read"
+      ],
+      "maxDelegationDepth": 1
+    },
+    "descendantProposal": {
+      "actions": [
+        "read",
+        "write"
+      ],
+      "maxDelegationDepth": 8
+    }
+  },
+  "expected": {
+    "readAtDepth1": "allow",
+    "writeAtDepth1": "deny",
+    "readAtDepth2": "deny"
+  },
+  "procedure": {
+    "command": "node --test tests/genome-authority.test.mjs",
+    "fixture": "research/experiments/genome-inheritance.json"
+  },
+  "implementation": "genesis/genome-authority.mjs",
+  "testPath": "tests/genome-authority.test.mjs",
+  "commitment": "sha256:bc419ea50c5df34b744579f5f5c28cb33ea7acba6db72037c110a6d4382be586"
+}
