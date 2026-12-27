@@ -1,0 +1,32 @@
+name: Hive Relay offline regression
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hive-relay-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run all JavaScript unit and security regressions
+        run: node --test tests/*.test.mjs
+      - name: Parse all JSON contracts
+        run: node -e 'const fs=require("node:fs");for(const p of process.argv.slice(1))JSON.parse(fs.readFileSync(p,"utf8"));console.log("JSON schemas parsed")' $(find genesis waggle -name '*.schema.json' -print)

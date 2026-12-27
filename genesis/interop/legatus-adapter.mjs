@@ -1,6 +1,7 @@
 export const legatusAdapterProfile = "alv-legatus-adapter-v0.1";
 export const legatusPinnedCommit = "5991f154e9ef7dc44e33e76df51094e4aee908a8";
-const moves = new Set(["delegate", "handoff", "approve", "fail", "retry", "cancel", "resume"]);
+export const legatusNativeMoves = Object.freeze(["delegate", "handoff", "approve", "fail", "retry", "cancel", "resume"]);
+const moves = new Set(legatusNativeMoves);
 const principalId = /^urn:pcp:principal:[A-Za-z0-9._~-]{1,220}$/u;
 const legatusId = /^[A-Za-z0-9._~-]{1,256}$/u;
 
