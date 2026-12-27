@@ -323,7 +323,7 @@ element("settings-form").addEventListener("submit", async event => {
             settings: parentRecord.settings, subjectHive: parentRecord.subjectHive,
             resolveParent: commitment => {
                 const record = settingsRecords.get(commitment);
-                return record ? { settings: record.settings, issuer: record.issuerHive } : null;
+                return record ? { settings: record.settings, issuer: record.issuerHive, subjectHive: record.subjectHive } : null;
             }
         } : null;
         const settings = await issueAdvancedSettings({
