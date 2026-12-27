@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 3021)
-Total output lines: 207
-
 import { test, expect } from "@playwright/test";
 
 async function openWorkshop(page) {
@@ -78,7 +75,72 @@ test("recursive delegation independently attenuates scope and rejects widening",
 
     await page.locator("#settings-resources").fill("synthetic://outside-parent-scope");
     await page.locator("#settings-issue").click();
-    await expect(page.locator("#se…1021 tokens truncated…e.locator("#memory-add").click();
+    await expect(page.locator("#settings-status")).toContainText("Delegated scope exceeds parent settings");
+});
+
+test("Queen Bee independently permits reciprocal cooperation and rejects a dependency cycle", async ({ page }) => {
+    await openWorkshop(page);
+    const root = await createHive(page, "Browser Queen");
+    await page.locator("#queen-root").selectOption(root);
+    await page.locator("#queen-count").fill("2");
+    await page.locator("#queen-form button[type=submit]").click();
+    await expect(page.locator("[data-offspring-coop=\"offspring-1\"]")).toBeVisible();
+    await page.locator("[data-offspring-coop=\"offspring-1\"]").selectOption("offspring-2");
+    await page.locator("[data-offspring-coop=\"offspring-2\"]").selectOption("offspring-1");
+    await page.locator("[data-offspring-dependencies=\"offspring-1\"]").selectOption("offspring-2");
+    await page.locator("[data-offspring-dependencies=\"offspring-2\"]").selectOption("offspring-1");
+    await page.locator("#queen-plan button[type=button]").click();
+    await expect(page.locator("#queen-status")).toContainText("execution dependency graph contains a cycle");
+    await page.locator("[data-offspring-dependencies=\"offspring-2\"]").selectOption([]);
+    await page.locator("#queen-plan button[type=button]").click();
+    await expect(page.locator("#queen-status")).toContainText("Created 2 independently signed local Hives");
+    await expect(page.locator("#active option")).toHaveCount(3);
+});
+
+test("combined workshop preserves identity, lineage and separated authority without running actions", async ({ page }) => {
+    await openWorkshop(page);
+    const { root, child } = await createRootAndChild(page);
+    await trustRoot(page, root);
+    await page.locator("#settings-issuer").selectOption(root);
+    await page.locator("#settings-subject").selectOption(child);
+    await page.locator("#settings-depth").fill("0");
+    await page.locator("#settings-issue").click();
+    await page.locator("#settings-verify").click();
+    await expect(page.locator("#settings-status")).toContainText("No execution authority was exercised");
+    await page.locator("#queen-root").selectOption(root);
+    await page.locator("#queen-count").fill("1");
+    await page.locator("#queen-form button[type=submit]").click();
+    await page.locator("#queen-plan button[type=button]").click();
+    await expect(page.locator("#queen-status")).toContainText("No model or agent was activated");
+    await expect(page.locator("#lineage li")).toHaveCount(2);
+});
+
+test("Simple, Advanced and Developer modes preserve the existing Workshop surfaces", async ({ page }) => {
+    await page.goto("/genesis/");
+    await expect(page.locator("#create-button")).toBeEnabled();
+    await expect(page.locator("#starting-preset")).toBeVisible();
+    await expect(page.locator("#authority-demo")).toBeHidden();
+    await page.locator("#starting-preset").selectOption("research-collective");
+    await expect(page.locator("#name")).toHaveValue("Research Collective Hive");
+    await expect(page.locator("#settings-actions")).toHaveValue(/verify/);
+    await page.locator('[data-workshop-view="advanced"]').click();
+    await expect(page.locator("#authority-demo")).toBeVisible();
+    await createHive(page,"View test root");
+    await expect(page.locator("#advanced-settings")).toBeVisible();
+    await page.locator('[data-workshop-view="developer"]').click();
+    await expect(page.locator("#protocol-bridge")).toBeVisible();
+    await expect(page.locator("#developer-surfaces-title")).toBeVisible();
+});
+
+test("Memory Commons Workshop is synthetic, role-scoped, searchable and tamper-evident", async ({ page }) => {
+    await openWorkshop(page);
+    await page.locator("#memory-query").fill("synthetic workshop");
+    await page.locator("#memory-search").click();
+    await expect(page.locator("#memory-output")).toContainText("m-state");
+    await page.locator("#memory-principal").selectOption("reviewer");
+    await page.locator("#memory-role").selectOption("project-member");
+    await page.locator("#memory-visibility").selectOption("confidential");
+    await page.locator("#memory-add").click();
     await expect(page.locator("#memory-output")).toContainText("confidential-writer");
     await page.locator("#memory-role").selectOption("confidential-writer");
     await page.locator("#memory-add").click();
