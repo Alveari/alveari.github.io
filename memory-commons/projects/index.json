@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-28T00:00:00.000Z",
   "classification": "public",
   "projectId": "alvearium",
-  "status": "ALV-PROVENANCE-001 establishes a standing attribution policy for all existing and future work orders. Draft checkpoints PR #1\u2013#10 remain preserved; PR #11 records the registry, generated Workshop/docs and roadmap continuity.",
+  "status": "ALV-PROVENANCE-001 is preserved at PR #11. ALV-INTEROP-OURO-001 adds a research-only checkpoint for Context Layer vault reuse and reciprocal interfaces; no implementation or private API assumptions.",
   "checkpoints": [
     {
       "label": "ALV-MEMORY-001 base",
@@ -155,6 +155,12 @@
       "status": "queued",
       "scope": "Commercial Hive Builder with free personal/local use and separately governed paid hosted organisational services.",
       "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    },
+    {
+      "id": "ALV-INTEROP-OURO-001",
+      "status": "draft-pr",
+      "scope": "Research Context Layer encrypted local-vault reuse and proposed interfaces linking portable personal context, Genesis, Memory Commons, governance, PCP, AAA, Legatus and a possible Ouroboros consumer; no implementation or private API assumptions.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/12"
     }
   ]
 }
