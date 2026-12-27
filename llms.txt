@@ -51,3 +51,9 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Hive Relay local prototype](waggle/hive-relay/): synthetic human-facing governance boundary, not a live Legatus executor.
 - [Hive Relay machine discovery](waggle/hive-relay/llms.txt): charter and policy profiles, journal CLI, and safety limits.
 - [Governance protocol boundary](waggle/hive-relay/governance-v0.1.md): native move names, journal integrity, and policy evidence semantics.
+
+## Evolutionary architecture sprint
+
+- [Public-safe Memory Commons project index](memory-commons/projects/index.json): versioned project status and draft checkpoints; no private session records.
+- [Origin and Genome reference](genesis/origin-genome-v0.1.md): experimental founding sidecars, signed constitutional policies and amendment boundaries.
+- [Original Hive.bnb specification](https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d): reviewed at an exact commit; retained as a separate upstream proposal.

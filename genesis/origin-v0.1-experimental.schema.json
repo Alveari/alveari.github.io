@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/origin-v0.1-experimental.schema.json",
+  "title": "Genesis founding-origin sidecar v0.1 experimental",
+  "description": "Additive, detached origin statement. Does not alter the Genesis v0.1.0 manifest or confer authority. Non-descendant pathways remain experimental until independent interoperability review.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "version", "gateway", "pathway", "declaredAt", "cryptographicParents", "organisationalAffiliations", "genomeTemplateCommitment", "adoptionEvidence", "collectiveFounders", "consentThreshold", "provenance", "signatures"],
+  "properties": {
+    "profile": {"const": "alv-genesis-origin-v0.1-experimental"}, "version": {"const": 1},
+    "gateway": {"$ref": "#/$defs/commitment"},
+    "pathway": {"enum": ["independent", "descendant", "genome-template", "adopted", "collectively-founded"]},
+    "declaredAt": {"type": "string", "format": "date-time"},
+    "cryptographicParents": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/parent"}},
+    "organisationalAffiliations": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/affiliation"}},
+    "genomeTemplateCommitment": {"oneOf": [{"$ref": "#/$defs/commitment"}, {"type": "null"}]},
+    "adoptionEvidence": {"oneOf": [{"$ref": "#/$defs/adoption"}, {"type": "null"}]},
+    "collectiveFounders": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/commitment"}},
+    "consentThreshold": {"type": "integer", "minimum": 1, "maximum": 100},
+    "provenance": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "signatures": {"type": "array", "items": {"$ref": "#/$defs/signature"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"pathway": {"const": "independent"}}}, "then": {"properties": {"cryptographicParents": {"maxItems": 0}, "genomeTemplateCommitment": {"type": "null"}, "adoptionEvidence": {"type": "null"}, "collectiveFounders": {"maxItems": 0}}}},
+    {"if": {"properties": {"pathway": {"const": "descendant"}}}, "then": {"properties": {"cryptographicParents": {"minItems": 1, "maxItems": 1}, "genomeTemplateCommitment": {"type": "null"}, "adoptionEvidence": {"type": "null"}, "collectiveFounders": {"maxItems": 0}}}},
+    {"if": {"properties": {"pathway": {"const": "genome-template"}}}, "then": {"properties": {"cryptographicParents": {"maxItems": 0}, "genomeTemplateCommitment": {"$ref": "#/$defs/commitment"}, "adoptionEvidence": {"type": "null"}, "collectiveFounders": {"maxItems": 0}}}},
+    {"if": {"properties": {"pathway": {"const": "adopted"}}}, "then": {"properties": {"cryptographicParents": {"maxItems": 0}, "genomeTemplateCommitment": {"type": "null"}, "adoptionEvidence": {"$ref": "#/$defs/adoption"}, "collectiveFounders": {"maxItems": 0}}}},
+    {"if": {"properties": {"pathway": {"const": "collectively-founded"}}}, "then": {"properties": {"cryptographicParents": {"maxItems": 0}, "genomeTemplateCommitment": {"type": "null"}, "adoptionEvidence": {"type": "null"}, "collectiveFounders": {"minItems": 2}}}}
+  ],
+  "$defs": {
+    "commitment": {"type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$"},
+    "parent": {"type": "object", "additionalProperties": false, "required": ["gateway", "manifestCommitment"], "properties": {"gateway": {"$ref": "#/$defs/commitment"}, "manifestCommitment": {"$ref": "#/$defs/commitment"}}},
+    "affiliation": {"type": "object", "additionalProperties": false, "required": ["organisation", "relationship"], "properties": {"organisation": {"type": "string", "minLength": 1, "maxLength": 240}, "relationship": {"type": "string", "minLength": 1, "maxLength": 120}}},
+    "adoption": {"type": "object", "additionalProperties": false, "required": ["adopterGateway", "evidenceCommitment"], "properties": {"adopterGateway": {"$ref": "#/$defs/commitment"}, "evidenceCommitment": {"$ref": "#/$defs/commitment"}}},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["kind", "reference", "commitment"], "properties": {"kind": {"type": "string", "minLength": 1}, "reference": {"type": "string", "minLength": 1, "maxLength": 512}, "commitment": {"$ref": "#/$defs/commitment"}}},
+    "signature": {"type": "object", "additionalProperties": false, "required": ["signerGateway", "method", "format", "value"], "properties": {"signerGateway": {"$ref": "#/$defs/commitment"}, "method": {"const": "portal-p256-spki-sha256-v1"}, "format": {"const": "ecdsa-p256-sha256-raw-rs-base64url"}, "value": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}}}
+  }
+}

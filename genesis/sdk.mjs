@@ -9,5 +9,7 @@ export { adapterProfile, importProtocolRecord, exportProtocolRecord, verifyProto
 export { exportSettingsAsPcpGrant, importPcpGrantAsSettingsProposal, pcpAdapterProfile } from "./interop/pcp-adapter.mjs";
 export { exportProposalAsContextRequest, importContextBundleAsDisclosure, contextLayerAdapterProfile } from "./interop/context-layer-adapter.mjs";
 export { exportCoordinationIntent, importLegatusEnvelope, legatusAdapterProfile } from "./interop/legatus-adapter.mjs";
+export { originProfile, createOriginStatement, verifyOriginStatement, validateOriginStatement } from "./origin.mjs";
+export { genomeProfile, createGenome, verifyGenome, validateGenome, proposeGenomeAmendment, signGenomeConsent, applyGenomeAmendment } from "./genome.mjs";
 
 export const sdkProfile = "alv-authority-sdk-v0.1";
