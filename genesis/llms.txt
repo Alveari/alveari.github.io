@@ -81,3 +81,10 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 - [Origin and Genome implementation boundaries](origin-genome-v0.1.md): verification steps, experimental founding semantics and non-authority limits.
 - [Origin and Genome SDK source](sdk.mjs): P-256 profiles with distinct contexts from Genesis manifest and lineage signatures.
 - [Origin and Genome offline tests](../tests/origin-genome.test.mjs): synthetic cases for parent binding, separation from affiliation, collective threshold, amendment consent and critical extensions.
+
+## Genome inheritance and governance modifiers (experimental)
+
+- [Governance modifiers](modifiers-v0.1.md): six declarative constitutional starting profiles; none certifies compliance.
+- [Genome authority evaluator](genome-authority.mjs): verifies ordered signed ancestor Genome DAGs and applies every authority ceiling conjunctively.
+- [Modifier SDK](sdk.mjs): exported policy construction and monotonic composition helpers.
+- [Inheritance and modifier tests](../tests/genome-authority.test.mjs): descendant widening, missing parent and fail-closed extension cases.

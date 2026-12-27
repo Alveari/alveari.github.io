@@ -57,3 +57,6 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Public-safe Memory Commons project index](memory-commons/projects/index.json): versioned project status and draft checkpoints; no private session records.
 - [Origin and Genome reference](genesis/origin-genome-v0.1.md): experimental founding sidecars, signed constitutional policies and amendment boundaries.
 - [Original Hive.bnb specification](https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d): reviewed at an exact commit; retained as a separate upstream proposal.
+
+- [Genome governance modifiers](genesis/modifiers-v0.1.md): policy presets are configurations, never legal compliance certifications.
+- [Genome authority inheritance](genesis/genome-authority.mjs): signed ancestor ceilings apply conjunctively before a local authority decision.

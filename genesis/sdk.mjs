@@ -11,5 +11,7 @@ export { exportProposalAsContextRequest, importContextBundleAsDisclosure, contex
 export { exportCoordinationIntent, importLegatusEnvelope, legatusAdapterProfile } from "./interop/legatus-adapter.mjs";
 export { originProfile, createOriginStatement, verifyOriginStatement, validateOriginStatement } from "./origin.mjs";
 export { genomeProfile, createGenome, verifyGenome, validateGenome, proposeGenomeAmendment, signGenomeConsent, applyGenomeAmendment } from "./genome.mjs";
+export { verifyGenomeInheritance, evaluateGenomeAuthority } from "./genome-authority.mjs";
+export { governancePresetNames, governanceModifier, composeAuthorityModifiers } from "./modifiers.mjs";
 
 export const sdkProfile = "alv-authority-sdk-v0.1";

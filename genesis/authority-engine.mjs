@@ -2,6 +2,7 @@ import {
     canonical, verifyBundle, signDecisionReceiptValue, verifyDecisionReceiptValue
 } from "./profile.mjs";
 import { verifyAdvancedSettingsChain } from "./settings.mjs";
+import { verifyGenomeInheritance, evaluateGenomeAuthority } from "./genome-authority.mjs";
 
 export const proposalProfile = "alv-proposed-action-v0.1";
 export const decisionReceiptProfile = "alv-authority-decision-receipt-v0.1";
@@ -95,6 +96,18 @@ export async function evaluateProposedAction({
             "purpose-audience-mismatch");
         requireThat(claims.scope.actions.includes(proposal.action) && claims.scope.resources.includes(proposal.resource),
             "scope-denied");
+
+        if (authority.genome) {
+            const verifiedGenomes = await verifyGenomeInheritance(authority.genome.genomes,
+                authority.genome.signerBundles, schema, {
+                    consentBundles: authority.genome.consentBundles ?? [],
+                    knownExtensions: authority.genome.knownExtensions ?? new Set()
+                });
+            evaluateGenomeAuthority(verifiedGenomes, {
+                action: proposal.action, resource: proposal.resource,
+                delegationDepth: claims.delegationDepth, approvalRequired: claims.approvalRequired
+            });
+        }
 
         let contextBytes = 0;
         for (const context of proposal.contexts) {

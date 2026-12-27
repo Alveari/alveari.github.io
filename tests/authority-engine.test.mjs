@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { createGateway } from "../genesis/profile.mjs";
 import { trustRootLocally, issueAdvancedSettings } from "../genesis/settings.mjs";
 import { AuthorityEvaluationEngine, evaluateProposedAction, verifyDecisionReceipt, proposalProfile } from "../genesis/authority-engine.mjs";
+import { createGenome } from "../genesis/genome.mjs";
 
 const schema = JSON.parse(await readFile(new URL("../genesis/gateway-manifest.schema.json", import.meta.url)));
 const fixed = "2026-12-28T00:00:00.000Z";
@@ -119,6 +120,25 @@ test("stateful engine retains bounded usage and propagates simulated parent revo
     assert.equal(engine.usageFor(f.authority.settings.commitment).invocations, 2);
     engine.revoke(f.authority.settings.commitment);
     assert.equal((await engine.evaluate({ ...proposal, id: "status-check-4" }, f.authority)).reason, "authority-revoked");
+});
+
+test("authority engine applies signed inherited Genome ceilings before issuing an allow receipt", async () => {
+    const f = await setup();
+    const rootId = f.rootHive.bundle.chain.at(-1).manifest.id;
+    const genome = await createGenome({ genomeId: "synthetic-authority-charter", signers: [{ bundle: f.rootHive.bundle, key: f.rootHive.key }], schema,
+        policies: [{ id: "action-ceiling", scope: "authority-ceiling",
+            constraints: { allowedActions: ["read-status"], maxDelegationDepth: 0, approvalRequired: true },
+            consent: { mode: "founder", threshold: 1, eligiblePrincipals: [rootId] },
+            provenance: { source: "urn:synthetic:authority-test", version: "1", effectiveAt: fixed } }] });
+    const authority = { ...f.authority, genome: { genomes: [genome], signerBundles: [{ bundle: f.rootHive.bundle }] } };
+    const approved = { profile: "synthetic-human-approval-v0.1", id: "genome-test-approval" };
+    const allowed = await evaluateProposedAction({ ...f, authority, proposal: proposalFor(f.subjectHive), now, approval: approved, verifyApproval: async () => true });
+    assert.equal(allowed.decision, "allow");
+    const tampered = structuredClone(genome);
+    tampered.policies[0].constraints.allowedActions = ["read-status", "write-status"];
+    const invalid = await evaluateProposedAction({ ...f, authority: { ...authority, genome: { ...authority.genome, genomes: [tampered] } }, proposal: proposalFor(f.subjectHive), now, approval: approved, verifyApproval: async () => true });
+    assert.equal(invalid.decision, "deny");
+    assert.match(invalid.reason, /invalid|integrity/);
 });
 
 test("delegated sibling grants share and cannot exceed an inherited ancestor budget", async () => {
