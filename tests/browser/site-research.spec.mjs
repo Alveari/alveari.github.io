@@ -14,6 +14,6 @@ test("small viewport keeps discovery and workshop navigation available without h
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Genesis workshop" }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "llms.txt" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "llms.txt" }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
