@@ -1,4 +1,7 @@
 import { defineConfig } from "@playwright/test";
+import { fileURLToPath } from "node:url";
+
+const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 
 export default defineConfig({
     testDir: ".",
@@ -11,6 +14,7 @@ export default defineConfig({
     use: { baseURL: "http://127.0.0.1:8765", browserName: "chromium", headless: true, trace: "retain-on-failure" },
     webServer: {
         command: "python3 -m http.server 8765 --bind 127.0.0.1",
+        cwd: repositoryRoot,
         url: "http://127.0.0.1:8765/genesis/",
         timeout: 15_000,
         reuseExistingServer: false
