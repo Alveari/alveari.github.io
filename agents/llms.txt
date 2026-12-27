@@ -7,3 +7,7 @@
 - [Research catalogue](../research/catalogue.json)
 - [Module contribution specification](../research/modules/CONTRIBUTING.md)
 - [Genesis workshop](../genesis/)
+
+- [Canonical protocol provenance registry](../protocols/registry-v1.json): preserve original protocol identity, authorship, licenses, exact pins and adapter boundaries.
+- [Generated attribution reference](../docs/protocol-provenance.generated.md)
+- [Standing repository provenance rules](../AGENTS.md)

@@ -1,0 +1,49 @@
+{
+  "profile": "alv-upstream-interop-attribution-v0.1",
+  "version": 1,
+  "classification": "implementation-and-rights-boundary-record",
+  "protocols": [
+    {
+      "name": "Agent Aware Starter / AAA",
+      "upstream": "https://github.com/sierracatalina/agent-aware-starter",
+      "commit": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+      "license": "MIT for isolated schemas and reference validator; MIT OR Apache-2.0 for listed pair validator files and examples; see preserved LICENSING.md",
+      "alveariumRole": "Pinned AAA schemas and validator subset retained under genesis/interop/upstream/aaa with source notices.",
+      "maturity": "upstream-validator-tests-and-site-fixtures-passed"
+    },
+    {
+      "name": "PCP",
+      "upstream": "https://github.com/sierracatalina/PCP",
+      "commit": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+      "license": "MIT",
+      "alveariumRole": "Narrow adapter maps explicit fields and requires native PCP signer and verifier callbacks.",
+      "maturity": "adapter-mapping-tests-and-pinned-upstream-ci-passed"
+    },
+    {
+      "name": "Context Layer",
+      "upstream": "https://github.com/sierracatalina/context-layer",
+      "commit": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+      "license": "Apache-2.0 for executable schemas, vectors and implementation; CC-BY-4.0 for prose",
+      "alveariumRole": "Narrow adapter creates payload-free context requests and accepts digest-only disclosure metadata after an injected verifier.",
+      "maturity": "adapter-mapping-tests-and-pinned-upstream-ci-passed"
+    },
+    {
+      "name": "Legatus",
+      "upstream": "https://github.com/sierracatalina/legatus",
+      "commit": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+      "license": "MIT",
+      "alveariumRole": "Narrow adapter carries coordination envelopes while native moves and verification callbacks retain Legatus identity.",
+      "maturity": "adapter-mapping-tests-and-pinned-upstream-ci-passed"
+    },
+    {
+      "name": "Hive.bnb",
+      "upstream": "https://github.com/DerekWiner/hive.bnb",
+      "commit": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+      "license": "Custom Open Source Without Malice terms; GitHub metadata NOASSERTION; no code or prose copied",
+      "alveariumRole": "Attributed architectural source reference only; independent Hive schema copies no upstream code or prose.",
+      "maturity": "Upstream architecture proposal; reuse rights remain subject to custom terms."
+    }
+  ],
+  "signatureBoundary": "The Genesis browser P-256 profile, PCP proofs and Legatus native Ed25519 records remain distinct. No signature is relabelled or converted.",
+  "notice": "Preserve source identity, authorship, license, notices and exact versions. References and adapters do not claim upstream authorship or grant additional reuse rights."
+}

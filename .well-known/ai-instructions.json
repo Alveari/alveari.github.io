@@ -19,5 +19,5 @@
     "prohibit_direct_input_to": ["private signing keys", "private Hive backups", "credentials", "secrets"],
     "require_human_confirmation_for": ["future authority changes", "future execution", "future external disclosure"]
   },
-  "notes": "No settings actions or out-of-settings actions are declared. action_root is none in agents.json. This descriptor does not grant authority and does not activate an agent."
+  "notes": "No settings actions or out-of-settings actions are declared. action_root is none in agents.json. The canonical protocol provenance registry is linked from /llms.txt and /agents/llms.txt. Preserve upstream identities, authorship, licenses and exact pins. This descriptor does not grant authority and does not activate an agent."
 }

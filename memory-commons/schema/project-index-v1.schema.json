@@ -3,13 +3,113 @@
   "$id": "https://alveari.github.io/memory-commons/schema/project-index-v1.schema.json",
   "title": "Public-safe Memory Commons project index v1",
   "description": "Versioned project checkpoints and contribution pathways. Excludes credentials, private correspondence and session transcripts.",
-  "type": "object", "additionalProperties": false,
-  "required": ["profile", "version", "updatedAt", "classification", "projectId", "status", "checkpoints", "workstreams"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "version",
+    "updatedAt",
+    "classification",
+    "projectId",
+    "status",
+    "checkpoints",
+    "workstreams"
+  ],
   "properties": {
-    "profile": {"const": "alv-memory-project-index-v1"}, "version": {"const": 1},
-    "updatedAt": {"type": "string", "format": "date-time"}, "classification": {"const": "public"},
-    "projectId": {"const": "alvearium"}, "status": {"type": "string", "minLength": 1, "maxLength": 512},
-    "checkpoints": {"type": "array", "maxItems": 100, "items": {"type": "object", "additionalProperties": false, "required": ["label", "commitment", "reference"], "properties": {"label": {"type": "string", "minLength": 1, "maxLength": 160}, "commitment": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "reference": {"type": "string", "format": "uri"}}}},
-    "workstreams": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"type": "object", "additionalProperties": false, "required": ["id", "status", "scope", "checkpoint"], "properties": {"id": {"type": "string", "pattern": "^ALV-[A-Z0-9-]+$"}, "status": {"enum": ["queued", "in-progress", "draft-pr", "accepted", "blocked"]}, "scope": {"type": "string", "minLength": 1, "maxLength": 512}, "checkpoint": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri"}]}}}}
+    "profile": {
+      "const": "alv-memory-project-index-v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "classification": {
+      "const": "public"
+    },
+    "projectId": {
+      "const": "alvearium"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "checkpoints": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "commitment",
+          "reference"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "commitment": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "reference": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "workstreams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "scope",
+          "checkpoint"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(ALV|WGL)-[A-Z0-9-]+$"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "in-progress",
+              "draft-pr",
+              "accepted",
+              "blocked"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "checkpoint": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          }
+        }
+      }
+    }
   }
 }

@@ -88,3 +88,11 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 - [Genome authority evaluator](genome-authority.mjs): verifies ordered signed ancestor Genome DAGs and applies every authority ceiling conjunctively.
 - [Modifier SDK](sdk.mjs): exported policy construction and monotonic composition helpers.
 - [Inheritance and modifier tests](../tests/genome-authority.test.mjs): descendant widening, missing parent and fail-closed extension cases.
+
+
+## Canonical protocol provenance
+
+- [Protocol provenance registry](../protocols/registry-v1.json): source identity, creator, license, pin, integration boundary, extensions and verification status.
+- [Generated Workshop attribution](protocol-attribution.generated.json): data rendered by the local Genesis Workshop.
+- [Generated protocol provenance reference](../docs/protocol-provenance.generated.md)
+- [Generated architecture protocol map](../architecture/protocol-map.generated.md)

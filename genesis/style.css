@@ -67,6 +67,10 @@ form { display: grid; gap: .65rem; }
 label { font-size: .88rem; font-weight: 650; }
 input, select { display: block; min-width: 0; width: 100%; color: var(--ink); background: #11100e; border: 1px solid #65563c; border-radius: 4px; padding: .65rem; font: inherit; min-height: 44px; }
 textarea { display: block; min-width: 0; width: 100%; min-height: 5rem; color: var(--ink); background: #11100e; border: 1px solid #65563c; border-radius: 4px; padding: .65rem; font: inherit; resize: vertical; }
+details summary { cursor: pointer; color: var(--gold); font-weight: 700; padding: .5rem 0; }
+#protocol-attribution-list { padding-left: 1.2rem; }
+#protocol-attribution-list li { margin: 1rem 0; border-bottom: 1px solid #29281f; padding-bottom: .7rem; }
+#protocol-attribution-list p { color: var(--muted); font-size: .88rem; margin: .35rem 0; overflow-wrap: anywhere; }
 input[type="checkbox"] { display: inline-block; width: auto; min-height: 0; accent-color: var(--gold); margin: 0 .45rem 0 0; }
 fieldset { min-width: 0; margin: .8rem 0; border: 1px solid var(--line); border-radius: 5px; padding: .8rem; }
 fieldset label { display: block; margin: .5rem 0; }
