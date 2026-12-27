@@ -1,0 +1,24 @@
+# Hive Relay
+
+Hive Relay is a local synthetic coordination design surface for Waggle. Its governance and policy gates are independent of native Legatus state transitions. No browser control performs a native transition or external action.
+
+## Contracts and schemas
+
+- [Charter profile schema](charter-v0.1.schema.json)
+- [Composed charter schema](effective-charter-v0.1.schema.json)
+- [Policy-pack profile schema](policy-pack-v0.1.schema.json)
+- [Coordination journal schema](journal-v0.1.schema.json)
+- [Native boundary implementation](native-boundary.mjs)
+- [Governance and journal implementation](governance.mjs)
+- [CLI source](../../bin/hive-relay.mjs)
+
+## Evidence and limitations
+
+- [Implementation and trust boundaries](governance-v0.1.md)
+- [Project README](README.md)
+- Native Legatus move vocabulary remains `delegate`, `handoff`, `approve`, `fail`, `retry`, `cancel`, and `resume`.
+- Journal hash-chain integrity is a local integrity proof, not authorship or authorization. Governance and policy artifacts require injected verifiers; absent verifiers deny.
+- Policy reconciliation is synthetic input analysis, not legal advice or a jurisdictional compliance determination.
+- No Legatus signature is generated or translated. Genesis P-256 and foreign Ed25519 formats remain distinct.
+- [Browser acceptance scenarios](../../tests/browser/hive-relay.spec.mjs)
+- [Offline regression tests](../../tests/hive-relay.test.mjs)
