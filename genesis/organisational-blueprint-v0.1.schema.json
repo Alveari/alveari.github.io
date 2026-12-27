@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://alveari.github.io/genesis/organisational-blueprint-v0.1.schema.json",
+  "title":"Signed declarative Hive organisational blueprint v0.1",
+  "description":"Data-only starting plan. No executable code, tool selectors, or callable actions are permitted.",
+  "type":"object","additionalProperties":false,
+  "required":["profile","version","kind","issuer","label","purpose","identityDepth","delegationDepth","approvalThreshold","branching","resourceCeiling","offspring","commitment","signature"],
+  "properties":{
+    "profile":{"const":"alv-organisational-blueprint-v0.1"},"version":{"const":1},"kind":{"enum":["root","queen-bee"]},
+    "issuer":{"type":"string","pattern":"^urn:sha256:[0-9a-f]{64}$"},"label":{"type":"string","minLength":1,"maxLength":120},"purpose":{"type":"string","minLength":1,"maxLength":240},
+    "identityDepth":{"type":"integer","minimum":1,"maximum":32},"delegationDepth":{"type":"integer","minimum":0,"maximum":8},"approvalThreshold":{"type":"integer","minimum":1,"maximum":100},"branching":{"type":"integer","minimum":1,"maximum":8},"resourceCeiling":{"type":"integer","minimum":0},
+    "offspring":{"type":"array","maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["displayName","role","cooperatesWith","executionDependencies"],"properties":{"displayName":{"type":"string","minLength":1,"maxLength":120},"role":{"type":"string","minLength":1,"maxLength":80},"cooperatesWith":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}},"executionDependencies":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}}}}},
+    "commitment":{"type":"string","pattern":"^urn:sha256:[0-9a-f]{64}$"},"signature":{"type":"object","additionalProperties":false,"required":["method","format","value"],"properties":{"method":{"const":"portal-p256-spki-sha256-v1"},"format":{"const":"ecdsa-p256-sha256-raw-rs-base64url"},"value":{"type":"string","pattern":"^[A-Za-z0-9_-]+$"}}}
+  }
+}
