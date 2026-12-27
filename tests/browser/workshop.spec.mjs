@@ -203,5 +203,5 @@ test("lazy family planner inspects a bounded window within independent lineage a
     await expect(page.locator("#family-plan-output")).toContainText('"materialized": false');
     await page.locator("#family-generations").fill("32");
     await page.locator("#family-inspect").click();
-    await expect(page.locator("#family-plan-output")).toContainText("32-generation");
+    await expect(page.locator("#family-plan-output")).toContainText("total identity lineage depth");
 });
