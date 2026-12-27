@@ -68,7 +68,24 @@
       </div>
       <div class="panel">
         <noscript><p>Enable JavaScript to use the local Genesis workshop.</p></noscript>
+        <section class="workshop-levels" aria-label="Workshop presentation level">
+          <h3>Choose how much of the workshop to see</h3>
+          <div class="level-switch" role="group" aria-label="Presentation level">
+            <button type="button" data-workshop-view="simple" aria-pressed="true">Simple</button>
+            <button type="button" data-workshop-view="advanced" aria-pressed="false">Advanced</button>
+            <button type="button" data-workshop-view="developer" aria-pressed="false">Developer</button>
+          </div>
+          <p id="workshop-view-status" class="footnote" aria-live="polite">Simple view keeps the essentials visible. Existing tools remain available in Advanced and Developer.</p>
+        </section>
         <form id="create">
+          <label for="starting-preset">Starting blueprint</label>
+          <select id="starting-preset">
+            <option value="personal-companion">Personal companion</option>
+            <option value="business-department">Business department</option>
+            <option value="research-collective">Research collective</option>
+            <option value="federated-organisation">Federated organisation</option>
+            <option value="custom">Fully custom</option>
+          </select>
           <label for="name">Hive name</label>
           <input id="name" required maxlength="200" placeholder="e.g. Orchard Hive">
           <label for="parent">Origin</label>
@@ -99,7 +116,7 @@
             <p id="grant-status" role="status"></p>
           </div>
         </section>
-        <section id="authority-demo" aria-labelledby="authority-title">
+          <section id="authority-demo" class="technical-panel" aria-labelledby="authority-title">
             <h3 id="authority-title">Authority modifier · local simulation</h3>
             <p>Signed permission envelopes stay separate from Genesis lineage. Scope is bound to a purpose, subject, audience and expiry. Delegation can only narrow a parent grant. No declared action is callable here.</p>
             <form id="authority-form">
@@ -130,7 +147,7 @@
             <p id="authority-status" role="status"></p>
             <p class="footnote">The revocation set exists only in this tab. SHA-256 is an integrity commitment, not a network revocation service. Envelope signatures use the portal’s P-256 profile with a distinct authority domain context; Genesis manifest signatures and PCP/Legatus proofs are not interchangeable.</p>
           </section>
-          <section id="advanced-settings" aria-labelledby="advanced-settings-title">
+          <section id="advanced-settings" class="technical-panel" aria-labelledby="advanced-settings-title">
             <h3 id="advanced-settings-title">Advanced Settings · explicit local root</h3>
             <p>Select and explicitly trust a local Hive before it can issue settings. These are signed configuration limits only; no executor consumes them.</p>
             <label for="settings-root">Trusted root candidate</label>
@@ -169,6 +186,33 @@ summarize-context</textarea>
               <label><input id="settings-approval" type="checkbox" checked> Require human approval</label>
               <label for="settings-expiry">Expiry in minutes</label>
               <input id="settings-expiry" type="number" min="1" max="60" value="30" required>
+              <details class="experimental-lifetime">
+                <summary>Experimental lifetime profile</summary>
+                <p>Until revoked is an experimental signed profile. It does not grant broader scope, budgets, delegation depth or approval bypass. Revocation remains local to this browser.</p>
+                <label for="settings-lifetime">Permission lifetime</label>
+                <select id="settings-lifetime">
+                  <option value="15m">15 minutes</option><option value="1h">1 hour</option>
+                  <option value="24h">24 hours</option><option value="7d">7 days</option>
+                  <option value="30d">30 days</option><option value="until-revoked">Until revoked (experimental)</option>
+                </select>
+                <div id="lifetime-preview" role="status"></div>
+                <button type="button" id="authority-limits-issue">Create signed experimental authority limits</button>
+                <label for="authority-limits-record">Experimental authority profiles</label>
+                <select id="authority-limits-record"><option value="">No experimental profiles</option></select>
+                <button type="button" id="authority-limits-verify">Verify selected experimental profile</button>
+                <button type="button" id="authority-limits-revoke" class="erase">Simulate local revocation</button>
+                <p id="authority-limits-status" role="status"></p>
+              </details>
+              <label for="settings-lineage-depth">Maximum total identity lineage depth</label>
+              <input id="settings-lineage-depth" type="number" min="1" max="32" value="32" required>
+              <p class="footnote">The current Genesis package chain limit is 32 records.</p>
+              <label for="settings-approval-threshold">Human approval threshold</label>
+              <input id="settings-approval-threshold" type="number" min="1" max="100" value="1" required>
+              <p class="field-canonical"><em>governance.approvalThreshold</em></p>
+                <label for="experimental-delegation-depth">Experimental delegation depth (0–8)</label>
+                <input id="experimental-delegation-depth" type="number" min="0" max="8" value="0">
+                <label for="experimental-compute-budget">Computational resource ceiling</label>
+                <input id="experimental-compute-budget" type="number" min="0" max="1000000" value="1000">
               <button class="primary" id="settings-issue" type="submit">Issue Advanced Settings</button>
             </form>
             <label for="settings-record">Signed settings records</label>
@@ -180,7 +224,7 @@ summarize-context</textarea>
             </div>
             <p id="settings-status" role="status"></p>
           </section>
-          <section id="protocol-bridge" aria-labelledby="protocol-bridge-title">
+          <section id="protocol-bridge" class="technical-panel developer-panel" aria-labelledby="protocol-bridge-title">
             <h3 id="protocol-bridge-title">Portable protocol record bridge</h3>
             <p>Import and export preserves the selected protocol document and signature bytes exactly. A round trip is not verification or authority translation.</p>
             <form id="protocol-bridge-form">
@@ -197,7 +241,7 @@ summarize-context</textarea>
             <div class="actions"><button id="bridge-export" type="button">Export unchanged record</button></div>
             <p id="bridge-status" role="status"></p>
           </section>
-          <section id="queen-bee" aria-labelledby="queen-title">
+          <section id="queen-bee" class="technical-panel" aria-labelledby="queen-title">
             <h3 id="queen-title">Queen Bee · synthetic family preview</h3>
             <p>This deterministic local preview stands in for AI-assisted planning. It does not call a model or activate agents. Edit each offspring identity and specialist role before creating independent browser-local Hive keys. Cooperation can be reciprocal; descriptive execution prerequisites must remain acyclic and are not run by this workshop.</p>
             <form id="queen-form">
@@ -207,10 +251,84 @@ summarize-context</textarea>
               <input id="queen-label" value="Orchard" required maxlength="120">
               <label for="queen-count">Offspring count (maximum 3)</label>
               <input id="queen-count" type="number" min="1" max="3" value="3" required>
+              <p class="field-canonical"><em>blueprint.branchingFactor</em> · compatibility path creates at most 3 in this batch</p>
+              <details id="lazy-family-planner" class="experimental-lifetime">
+                <summary>Plan and inspect a larger recursive family</summary>
+                <p>Planning is lazy: only the requested preview window is materialized. Creating local signed Hives remains a separate, bounded action.</p>
+                <label for="family-generations">Identity lineage depth (1–32)</label>
+                <input id="family-generations" type="number" min="1" max="32" value="3">
+                <label for="family-branching">Offspring branching per Hive (1–8)</label>
+                <input id="family-branching" type="number" min="1" max="8" value="2">
+                <label for="family-offset">Inspect starting at child number</label>
+                <input id="family-offset" type="number" min="0" max="1000000" value="0">
+                <label for="family-preview-size">Preview window size (1–100)</label>
+                <input id="family-preview-size" type="number" min="1" max="100" value="12">
+                <button type="button" id="family-inspect">Inspect lazy family plan</button>
+                <pre id="family-plan-output" aria-live="polite"></pre>
+              </details>
               <button id="queen-preview-button" type="submit">Preview synthetic family</button>
             </form>
             <div id="queen-plan" aria-live="polite"></div>
             <p id="queen-status" role="status"></p>
+          </section>
+          <section id="capability-library" class="technical-panel" aria-labelledby="capability-library-title">
+            <h3 id="capability-library-title">Capability library</h3>
+            <p>Search built-in examples or append your own resource and action identifiers. Entries are descriptive scope labels and are not callable.</p>
+            <label for="capability-search">Search capability examples</label>
+            <input id="capability-search" type="search" placeholder="Search knowledge, coordination, files…">
+            <div id="capability-results" role="listbox" aria-label="Capability examples"></div>
+            <label for="capability-custom-resource">Custom resource identifier</label>
+            <input id="capability-custom-resource" placeholder="urn:example:resource">
+            <label for="capability-custom-action">Custom action identifier</label>
+            <input id="capability-custom-action" placeholder="urn:example:action">
+            <button type="button" id="capability-add">Add to Advanced Settings scope</button>
+          </section>
+          <section id="memory-workshop" class="technical-panel" aria-labelledby="memory-workshop-title">
+            <h3 id="memory-workshop-title">Memory Commons · synthetic local workshop</h3>
+            <p>Practice project membership and scoped knowledge retrieval with synthetic-only records. A memory approval is a record, never executable authority. This panel does not connect to the Python SQLite store or import archives.</p>
+            <fieldset><legend>Knowledge access</legend>
+              <label for="memory-principal">Synthetic principal</label><select id="memory-principal"><option value="codex">Codex</option><option value="hermes">Hermes</option><option value="reviewer">Reviewer</option><option value="confidential-curator">Confidential curator</option></select>
+              <label for="memory-role">Role</label><select id="memory-role"><option value="project-member">Project member</option><option value="memory-writer">Knowledge writer</option><option value="decision-writer">Decision writer</option><option value="memory-approver">Approval record writer</option><option value="confidential-reader">Confidential reader</option><option value="confidential-writer">Confidential writer</option></select>
+              <label for="memory-visibility">Collection visibility</label><select id="memory-visibility"><option>public</option><option selected>internal</option><option>confidential</option></select>
+              <label for="memory-context-budget">Initial context budget (500–5000 estimated tokens)</label><input id="memory-context-budget" type="number" min="500" max="5000" step="100" value="4000">
+              <label for="memory-retention">Retention policy</label><select id="memory-retention"><option value="review">Review on date</option><option value="archive">Archive after review date</option><option value="retain">Retain until steward review</option></select>
+              <label for="memory-review-date">Review date</label><input id="memory-review-date" type="date">
+              <label for="memory-identity">Genesis identity for an attested principal mapping</label><select id="memory-identity"></select>
+              <label for="memory-authority-record">Signed Advanced Settings record</label><select id="memory-authority-record"></select>
+              <label><input id="memory-human-attestation" type="checkbox"> I attest this local principal label maps to the selected Hive for this demonstration</label>
+              <button type="button" id="memory-bind">Verify Genesis package and scoped memory authority</button>
+              <label for="memory-query">Selective retrieval query</label><input id="memory-query" type="search" placeholder="decision, checkpoint, research…">
+              <button type="button" id="memory-context">Build initial context</button>
+              <label for="memory-kind">New synthetic memory record type</label><select id="memory-kind"><option value="note">Research note</option><option value="project_state">Project state</option><option value="decision">Decision</option><option value="approval">Approval record</option><option value="task_checkpoint">Task checkpoint</option><option value="agent_handover">Agent handover</option></select>
+              <label for="memory-title">Record title</label><input id="memory-title" value="Synthetic workshop note">
+              <label for="memory-body">Record summary</label><textarea id="memory-body">Synthetic context only; no approval is executable.</textarea>
+              <button type="button" id="memory-add">Add synthetic record with current scoped role</button>
+              <button type="button" id="memory-search">Search readable records</button>
+              <button type="button" id="memory-export">Export synthetic collection</button>
+              <button type="button" id="memory-verify">Verify export integrity</button>
+              <pre id="memory-output" aria-live="polite"></pre>
+            </fieldset>
+          </section>
+          <section class="technical-panel developer-panel" aria-labelledby="developer-surfaces-title">
+            <h3 id="developer-surfaces-title">Developer surfaces</h3>
+            <p>Existing profile validation, signed authority/Advanced Settings, Genesis SDK, protocol adapters, authority CLI and Memory Commons CLI/SDK are unchanged by presentation mode.</p>
+            <ul><li><a href="gateway-manifest.schema.json">Genesis manifest schema</a></li><li><a href="authority.schema.json">Authority v0.1 schema</a></li><li><a href="advanced-settings.schema.json">Advanced Settings schema</a></li><li><a href="authority-limits-v0.2-experimental.schema.json">Experimental authority limits schema</a></li><li><a href="../memory-commons/README.md">Memory Commons CLI and SDK</a></li></ul>
+            <section aria-labelledby="blueprint-title"><h4 id="blueprint-title">Signed declarative organisational blueprint</h4>
+              <p>Blueprints contain bounded data only. Signing does not create Hives, execute code, activate agents or make approval records authoritative.</p>
+              <label for="blueprint-kind">Blueprint family</label><select id="blueprint-kind"><option value="root">Root organisation</option><option value="queen-bee">Queen Bee offspring</option></select>
+              <label for="blueprint-label">Organisation label</label><input id="blueprint-label" value="Custom organisation">
+              <label for="blueprint-purpose">Purpose</label><input id="blueprint-purpose" value="Describe a bounded cooperative purpose">
+              <label for="blueprint-identity-depth">Identity lineage depth (max 32)</label><input id="blueprint-identity-depth" type="number" min="1" max="32" value="8">
+              <label for="blueprint-delegation-depth">Delegation depth (max 8)</label><input id="blueprint-delegation-depth" type="number" min="0" max="8" value="2">
+              <label for="blueprint-approval-threshold">Approval threshold</label><input id="blueprint-approval-threshold" type="number" min="1" max="100" value="1">
+              <label for="blueprint-branching">Offspring branching</label><input id="blueprint-branching" type="number" min="1" max="8" value="2">
+              <label for="blueprint-resource-ceiling">Computational resource ceiling</label><input id="blueprint-resource-ceiling" type="number" min="0" value="1000">
+              <label for="blueprint-offspring">Declarative offspring JSON</label><textarea id="blueprint-offspring">[{"displayName":"Research Hive","role":"verification-steward","cooperatesWith":[],"executionDependencies":[]}]</textarea>
+              <label for="blueprint-record">Local signed blueprints</label><select id="blueprint-record"><option value="">No signed blueprints</option></select>
+              <div class="actions"><button id="blueprint-sign" type="button">Sign with explicitly trusted issuing Hive</button><button id="blueprint-verify" type="button">Verify signature</button><button id="blueprint-apply" type="button">Apply as editable starting values</button><button id="blueprint-export" type="button">Download signed blueprint</button></div>
+              <p id="blueprint-status" role="status"></p>
+            </section>
+            <pre id="developer-diagnostics" aria-live="polite"></pre>
           </section>
         <details>
           <summary>Restore a Hive from files</summary>
