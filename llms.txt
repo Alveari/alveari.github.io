@@ -79,3 +79,20 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Generated architecture protocol map](architecture/protocol-map.generated.md): native primitives, external protocols, adapters and extensions.
 - [Agent-wide attribution instructions](AGENTS.md): standing provenance and downstream attribution requirements.
 - [Versioned development roadmap](ROADMAP.md): outstanding checkpoints and queued work.
+- [AGNTCY interoperability research](research/interop/agntcy-research.md): research-only; no production agents, messaging or discovery are enabled.
+- [Release candidate verification report](docs/release/alv-release-001-candidate.md): consolidation map, preservation matrix, test evidence, limitations and founder acceptance checklist.
+
+## Hive organisational model
+
+- [Hive organisational primitive proposal](hive/index.md): chain-agnostic organisation, preserved Hive.bnb provenance, and explicit proposal/implementation boundaries.
+- [Hive experimental schema](hive/organisation-v0.1-experimental.schema.json): no authority, blockchain, token, treasury, or service dependency.
+- [Hive machine discovery](hive/llms.txt): schema, validator and synthetic test links.
+- [Canonical protocol provenance registry](protocols/registry-v1.json): source identity, licenses, exact pins, adapter boundaries and evidence.
+
+## Workshop evolution interfaces
+
+- [Workshop functional parity matrix](genesis/workshop-parity-v0.2.md): Existing UI, schemas, exports, CLI and SDK operations mapped to preserved implementations and regression suites.
+- [Workshop v0.2 experimental reference](genesis/workshop-v0.2-experimental.md): presentation levels, independent limits, lazy family inspection and synthetic Memory Commons view.
+- [Experimental bounded authority lifetime schema](genesis/authority-limits-v0.2-experimental.schema.json): until-revoked means explicit local revocation tracking with finite scope, budgets, delegation, approval and compute ceilings; it is not an executor.
+- [Declarative signed organisational blueprint schema](genesis/organisational-blueprint-v0.1.schema.json): root and Queen Bee organisation data, with arbitrary scripts forbidden.
+- [Browser Memory Commons fixture](genesis/memory-workshop.mjs): synthetic-only role and collection demonstration, separate from the local SQLite CLI/SDK.

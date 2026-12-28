@@ -125,3 +125,23 @@ export function evaluateGenomeAuthority(genomes: GenomeDocument[], request: { ac
 export const governancePresetNames: readonly string[];
 export function governanceModifier(preset: string, options?: Record<string, unknown>): { profile: string; preset: string; policies: GenomePolicy[]; certification: false };
 export function composeAuthorityModifiers(modifiers: Array<{ policies: GenomePolicy[] }>): Record<string, unknown>;
+
+export const capabilityLibraryProfile: "alv-capability-library-v0.1";
+export const capabilityLibrary: readonly Readonly<{ id: string; resource: string; action: string; tags: readonly string[] }>[];
+export function searchCapabilities(query: string, extensions?: Array<{ id: string; resource: string; action: string; tags?: string[] }>): Array<{ id: string; resource: string; action: string; tags: string[] }>;
+export function appendCapability(scopeText: string, identifier: string): string;
+export function inspectFamilyWindow(options: { generations: number; branching: number; offset?: number; limit?: number; root?: string; existingDepth?: number }): { profile: string; total: number; offset: number; limit: number; more: boolean; nodes: Array<Record<string, unknown>> };
+export function validateFamilyBoundary(options: { identityDepth: number; delegationDepth: number; approvalThreshold: number; branching: number; resourceCeiling: number; currentDepth?: number }): true;
+export type AuthorityLifetime = { mode: "fixed" | "until-revoked"; issuedAt: string; expiresAt: string | null };
+export function lifetimeFromPreset(preset: "15m" | "1h" | "24h" | "7d" | "30d" | "until-revoked", issuedAt?: string): AuthorityLifetime;
+export function issueAuthorityLimits(options: Record<string, unknown>): Promise<Record<string, unknown>>;
+export function verifyAuthorityLimits(profile: Record<string, unknown>, issuer: { bundle: unknown }, options: { schema: unknown; trustedRoot: Record<string, unknown>; now?: number; revoked?: Set<string> }): Promise<{ valid: true; commitment: string; expiresAt: string | null; untilRevoked: boolean }>;
+export function syntheticMemoryRecords(): Array<Record<string, unknown>>;
+export function retrieveMemory(records: Array<Record<string, unknown>>, options?: Record<string, unknown>): Record<string, unknown>;
+export function appendSyntheticMemoryRecord(records: Array<Record<string, unknown>>, options: Record<string, unknown>): Promise<Record<string, unknown>>;
+export function exportMemoryCollection(records: Array<Record<string, unknown>>, options?: Record<string, unknown>): Promise<Record<string, unknown>>;
+export function verifyMemoryCollection(bundle: Record<string, unknown>): Promise<{ valid: true; records: number; commitment: string }>;
+export function verifyMemoryPrincipalBinding(options: Record<string, unknown>): Promise<{ profile: string; principal: string; gateway: string; genesisManifestCommitment: string; authorityCommitment: string; processIdentityAuthenticated: false; roleAuthorityGranted: false }>;
+export function signOrganisationalBlueprint(signer: { key: CryptoKey; bundle: unknown }, draft: Record<string, unknown>): Promise<Record<string, unknown>>;
+export function verifyOrganisationalBlueprint(blueprint: Record<string, unknown>, signer: { bundle: unknown }): Promise<{ valid: true; commitment: string; kind: string; issuer: string }>;
+export function inspectBlueprint(blueprint: Record<string, unknown>): Record<string, unknown>;

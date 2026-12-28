@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 async function openWorkshop(page) {
     await page.goto("/genesis/");
     await expect(page.locator("#create-button")).toBeEnabled();
+    await page.locator('[data-workshop-view="advanced"]').click();
 }
 
 async function createHive(page, name, parent = "") {
@@ -112,4 +113,95 @@ test("combined workshop preserves identity, lineage and separated authority with
     await page.locator("#queen-plan button[type=button]").click();
     await expect(page.locator("#queen-status")).toContainText("No model or agent was activated");
     await expect(page.locator("#lineage li")).toHaveCount(2);
+});
+
+test("Simple, Advanced and Developer modes preserve the existing Workshop surfaces", async ({ page }) => {
+    await page.goto("/genesis/");
+    await expect(page.locator("#create-button")).toBeEnabled();
+    await expect(page.locator("#starting-preset")).toBeVisible();
+    await expect(page.locator("#authority-demo")).toBeHidden();
+    await page.locator("#starting-preset").selectOption("research-collective");
+    await expect(page.locator("#name")).toHaveValue("Research Collective Hive");
+    await expect(page.locator("#settings-actions")).toHaveValue(/verify/);
+    await page.locator('[data-workshop-view="advanced"]').click();
+    await expect(page.locator("#authority-demo")).toBeVisible();
+    await createHive(page,"View test root");
+    await expect(page.locator("#advanced-settings")).toBeVisible();
+    await page.locator('[data-workshop-view="developer"]').click();
+    await expect(page.locator("#protocol-bridge")).toBeVisible();
+    await expect(page.locator("#developer-surfaces-title")).toBeVisible();
+});
+
+test("Memory Commons Workshop is synthetic, role-scoped, searchable and tamper-evident", async ({ page }) => {
+    await openWorkshop(page);
+    await page.locator("#memory-query").fill("synthetic workshop");
+    await page.locator("#memory-search").click();
+    await expect(page.locator("#memory-output")).toContainText("m-state");
+    await page.locator("#memory-principal").selectOption("reviewer");
+    await page.locator("#memory-role").selectOption("project-member");
+    await page.locator("#memory-visibility").selectOption("confidential");
+    await page.locator("#memory-add").click();
+    await expect(page.locator("#memory-output")).toContainText("confidential-writer");
+    await page.locator("#memory-role").selectOption("confidential-writer");
+    await page.locator("#memory-add").click();
+    await expect(page.locator("#memory-output")).toContainText("urn:sha256:");
+    await page.locator("#memory-export").click();
+    await expect(page.locator("#memory-output")).toContainText("urn:sha256:");
+    await page.locator("#memory-verify").click();
+    await expect(page.locator("#memory-output")).toContainText("valid");
+});
+
+test("experimental until-revoked authority is signed and locally revocable with finite ceilings", async ({ page }) => {
+    await openWorkshop(page);
+    const {root,child}=await createRootAndChild(page);
+    await trustRoot(page,root);
+    await page.locator("#settings-issuer").selectOption(root);
+    await page.locator("#settings-subject").selectOption(child);
+    await page.locator("#advanced-settings details.experimental-lifetime summary").click();
+    await page.locator("#settings-lifetime").selectOption("until-revoked");
+    await expect(page.locator("#lifetime-preview")).toContainText("No automatic expiry");
+    await page.locator("#authority-limits-issue").click();
+    await expect(page.locator("#authority-limits-status")).toContainText("No action was executed");
+    await page.locator("#authority-limits-verify").click();
+    await expect(page.locator("#authority-limits-status")).toContainText("until local revocation");
+    await page.locator("#authority-limits-revoke").click();
+    await page.locator("#authority-limits-verify").click();
+    await expect(page.locator("#authority-limits-status")).toContainText("revoked");
+});
+
+test("memory principal binding verifies package and bounded settings after human attestation", async ({ page }) => {
+    await openWorkshop(page);
+    const {root,child}=await createRootAndChild(page);
+    await trustRoot(page,root);
+    await page.locator("#settings-issuer").selectOption(root);
+    await page.locator("#settings-subject").selectOption(child);
+    await page.locator("#settings-resources").fill("urn:alvearium:memory:project");
+    await page.locator("#settings-actions").fill("read\nwrite");
+    await page.locator("#settings-depth").fill("0");
+    await page.locator("#settings-issue").click();
+    await expect(page.locator("#settings-status")).toContainText("Settings signed and attenuated");
+    await page.locator("#memory-identity").selectOption(child);
+    await page.locator("#memory-authority-record").selectOption(await page.locator("#settings-record").inputValue());
+    await page.locator("#memory-bind").click();
+    await expect(page.locator("#memory-output")).toContainText("attest");
+    await page.locator("#memory-human-attestation").check();
+    await page.locator("#memory-bind").click();
+    await expect(page.locator("#memory-output")).toContainText('"processIdentityAuthenticated": false');
+    await expect(page.locator("#memory-output")).toContainText('"roleAuthorityGranted": false');
+});
+
+test("lazy family planner inspects a bounded window within independent lineage and branching limits", async ({ page }) => {
+    await openWorkshop(page);
+    const root=await createHive(page,"Lazy plan root");
+    await page.locator("#queen-root").selectOption(root);
+    await page.locator("#lazy-family-planner > summary").click();
+    await page.locator("#family-generations").fill("31");
+    await page.locator("#family-branching").fill("1");
+    await page.locator("#family-preview-size").fill("5");
+    await page.locator("#family-inspect").click();
+    await expect(page.locator("#family-plan-output")).toContainText('"total": 31');
+    await expect(page.locator("#family-plan-output")).toContainText('"materialized": false');
+    await page.locator("#family-generations").fill("32");
+    await page.locator("#family-inspect").click();
+    await expect(page.locator("#family-plan-output")).toContainText("total identity lineage depth");
 });

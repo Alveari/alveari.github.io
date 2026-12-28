@@ -94,6 +94,40 @@ Queen Bee makes a deterministic synthetic family preview. The operator can edit 
 
 The opaque record bridge can round-trip upstream JSON without changing source signature bytes and marks records unverified until a named upstream verifier is run. Pinned upstream suites run in isolated GitHub Actions because their dependencies are unavailable in the restricted local environment. Those independent upstream runs do not establish Alvearium adapter conformance.
 
+## Workshop views and Memory Commons
+
+The Workshop has Simple, Advanced and Developer presentation levels. Four editable
+starting blueprints cover a personal companion, business department, research
+collective and federated organisation; Fully custom leaves the fields editable.
+Advanced retains every existing field for Genesis identity, authority, settings,
+scope, budget, context, approval, delegation, protocol import/export, Queen Bee,
+restore, backup, verification and erasure. Developer exposes schemas, adapters,
+CLI/SDK links, capability identifiers and the declarative blueprint editor.
+
+The experimental `alv-authority-limits-v0.2-experimental` profile distinguishes
+identity lineage depth, delegation depth, approval threshold, family branching
+and computational resource ceilings. `until-revoked` has an explicit null expiry
+and does not remove any scope, budget, delegation, context or approval ceiling.
+The existing Genesis manifest and signed lineage path remain unchanged; their
+maximum lineage depth is 32. The new lazy family planner can count and inspect a
+bounded window up to one million proposed descendants without constructing the
+whole population. Inspection is not creation.
+
+Custom root and Queen Bee blueprints are strict declarative data, signed with a
+profile-specific P-256 signature context. Unknown fields, including script or
+tool fields, are rejected. Applying a blueprint only fills editable controls.
+
+The Memory Commons panel runs synthetic records in browser memory. It demonstrates
+role-scoped read/write checks, knowledge kinds, review dates, stale filtering,
+context budgets, selective retrieval, portable export and integrity verification.
+It does not open the local SQLite store or import Hermes/Codex archives. The
+existing [Python CLI and SDK](../memory-commons/README.md) remain independent.
+Approval records stored in memory are documentation, not authority. Visibility
+labels are not encryption. No identity binding authenticates a local agent process.
+
+See the [v0.2 experimental profile reference](workshop-v0.2-experimental.md) and
+[complete functional parity matrix](workshop-parity-v0.2.md).
+
 ## Offline authority SDK prototype
 
 The versioned SDK adds a default-deny authority evaluation engine that checks Genesis identity and lineage, trusted-root settings, scoped action/resource, digest-verified context, cumulative local budget, human approval callback and revocation. It does not execute actions. Allow and deny receipts carry signed, verifiable decision evidence. The CLI verifies public receipts without a private key.

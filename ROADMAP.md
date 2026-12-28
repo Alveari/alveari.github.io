@@ -1,6 +1,6 @@
 # Alvearium development roadmap
 
-**Roadmap version:** 1.2  
+**Roadmap version:** 1.3  
 **Updated:** 2026-12-28  
 **Continuity records:** `memory-commons/projects/index.json` and per-work-order records under `memory-commons/projects/`  
 **Standing provenance policy:** [ALV-PROVENANCE-001](AGENTS.md), applied to every existing and future work order.  
@@ -24,17 +24,21 @@ This roadmap records intended engineering work, not implementation claims. Use e
 | ALV-SITE-004 and ALV-RESEARCH-001 | PR #10, open | Research/developer portal, machine catalogue, source pins and synthetic experiment records. |
 | ALV-PROVENANCE-001 — standing provenance and continuity | PR #11, in progress | Canonical registry, generated documentation and Workshop attribution, roadmap and automated checks. |
 | ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | PR #12, research checkpoint | Context Layer reuse and interface analysis only; no Ouroboros API or implementation is assumed. See `research/interop/ouroboros-context-interoperability.md`. |
+| ALV-RELEASE-001 — Consolidation and integration | Release candidate branch, draft PR pending | Integrates preserved PR checkpoints for independent verification; does not merge, deploy or activate external execution. See `docs/release/alv-release-001-candidate.md`. |
 
 All work orders above inherit the attribution rules in the root `AGENTS.md`. A separate PR and independent tests remain preferred for implementation modules, even when adjacent work orders are coordinated.
 
 ## Queued work
 
-| ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | Evaluate Context Layer's existing encrypted local vault and propose reciprocal interfaces with Genesis, Memory Commons, Genome/organizational governance, PCP, AAA and Legatus. | Research-only checkpoint after ALV-PROVENANCE-001. Prefer compatible, licensed upstream modules; no private API assumptions, partnership claim, production integration or key custody. Source review and isolated test roadmap are in `research/interop/ouroboros-context-interoperability.md`. |
 | Work order | Purpose | Initial boundary and sequencing |
 |---|---|---|
+| ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | Evaluate Context Layer's existing encrypted local vault and propose reciprocal interfaces with Genesis, Memory Commons, Genome/organizational governance, PCP, AAA and Legatus. | Research-only. Prefer compatible licensed upstream modules; no private API assumptions, partnership claim, production integration or key custody. See `research/interop/ouroboros-context-interoperability.md`. |
+| ALV-INTEROP-AGNTCY-001 — AGNTCY interoperability research | Investigate licensed reuse, discovery, identity, messaging and reciprocal interoperability with Alvearium. | Research only; preserve AGNTCY identity/signature/trust boundaries. No implementation in this release consolidation. See `research/interop/agntcy-research.md`. |
 | ALV-VAULT-001 — Portable Identity Vault | Portable identity vault, credential broker, and authority-aware MCP, API and CLI adapters. | Harness-agnostic and locally testable first. Key custody remains user controlled; broker does not mint authority. Begin after identity/profile provenance and authority-envelope boundaries have been independently reviewed. |
 | ALV-REALITY-001 — Umwelt | Modular reality interface for observation, evidence, simulation and feedback. | Physical execution is out of scope. Model observations and evidence with explicit provenance and epistemic status; keep sensing, simulation and feedback adapters replaceable. |
 | WGL-HIVE-001 — Commercial Hive Builder | Commercial wrapper around Hive Builder with free personal/local functionality and paid hosted organisational services. | Separate commercial product work from canonical Hive protocol definitions. Keep local/free core usable; hosted service boundaries, data handling, pricing and deployment need their own design and authorisation checkpoints. |
+
+ALV-RELEASE-001 consolidates existing checkpoints without closing, rewriting or deleting their PRs or branches. The proposed merge sequence and acceptance gates are recorded in the release candidate report.
 
 ## Development and release requirements
 

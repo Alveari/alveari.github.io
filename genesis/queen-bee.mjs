@@ -118,7 +118,7 @@ export async function createRecursiveQueenBeeFamily(queenHive, plan, schema) {
     validateRecursiveQueenBeePlan(plan);
     const queenId = queenHive.bundle.chain.at(-1).manifest.id;
     requireThat(plan.queen === queenId, "Queen Bee plan root does not match the selected Hive.");
-    requireThat(queenHive.bundle.chain.length - 1 + plan.maxGenerations <= 32,
+    requireThat(queenHive.bundle.chain.length + plan.maxGenerations <= 32,
         "Recursive family would exceed the Genesis maximum lineage depth.");
     const created = [];
     const byDraftId = new Map();

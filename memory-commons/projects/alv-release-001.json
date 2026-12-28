@@ -1,0 +1,43 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrder": "ALV-RELEASE-001",
+  "state": "release-candidate-in-progress",
+  "objective": "Consolidate existing Alveari website PR checkpoints into an independently verified release candidate while preserving source PRs and branches.",
+  "sourceCheckpoints": [
+    {"pullRequest": 1, "head": "1b5a2178ac3378e0409c72348bb90967703ff70c", "base": "main"},
+    {"pullRequest": 2, "head": "abeb5a906ad8aeff2b6fd2c077a9c07d8c5dee51", "base": "#1"},
+    {"pullRequest": 3, "head": "5ea975529c3b28d1030a120d8d66ec9d4c7c134a", "base": "#2"},
+    {"pullRequest": 4, "head": "e31bf3373c7339f6eb4b2b1d07a41d9f95d9c73d", "base": "#3"},
+    {"pullRequest": 5, "head": "5106018bbd560255f24d33829eee85639b37a0d2", "base": "#4"},
+    {"pullRequest": 6, "head": "6ac5ba565c466fb8c38e9cd02dcb1dd95fd0f980", "base": "#4"},
+    {"pullRequest": 7, "head": "2e4e115cf82d654d8144324e4eb2d25a274e5fb5", "base": "#6"},
+    {"pullRequest": 8, "head": "02d5ce3692c94d3de6897c98b1319409cff162a1", "base": "#7"},
+    {"pullRequest": 9, "head": "dededb4e2369e1525ff9faaa9729d8040aee3140", "base": "#6"},
+    {"pullRequest": 10, "head": "d38849bef071da77798f4997a571cbc025257fc8", "base": "#8"},
+    {"pullRequest": 11, "head": "3c2819cfed56ae3f348cae7c0770a23dfec378d6", "base": "#10"},
+    {"pullRequest": 12, "head": "5f3cb5ee6d05851bef7a424ef7677551a5b03013", "base": "#11"}
+  ],
+  "completed": [
+    "Mapped the stacked and sibling PR graph and proposed a human-controlled integration order.",
+    "Reconciled Workshop/SDK/discovery overlaps from PR #5 with Origin/Genome and provenance content.",
+    "Preserved Hive files and discovery sections from PR #9 without overwriting the later generated provenance artifact.",
+    "Added a combined deterministic synthetic integration test and documented capability preservation.",
+    "Queued ALV-INTEROP-AGNTCY-001 as research only and retained Ouroboros, Vault, Umwelt and WGL-HIVE work."
+  ],
+  "next": [
+    "Run complete local suites against the final snapshot and record exact results.",
+    "Create the candidate branch from PR #12 using the GitHub Git Data API, without rewriting any existing ref.",
+    "Open one draft consolidated PR and wait for required hosted CI.",
+    "Leave Safari visual acceptance as a founder checklist item."
+  ],
+  "boundaries": [
+    "Do not merge to main or deploy.",
+    "Do not modify or close source PRs #1-#12.",
+    "Do not activate credentials, external execution, Directory or SLIM services.",
+    "Do not import private memory, credentials or Hive packages."
+  ]
+}

@@ -14,4 +14,10 @@ export { genomeProfile, createGenome, verifyGenome, validateGenome, proposeGenom
 export { verifyGenomeInheritance, evaluateGenomeAuthority } from "./genome-authority.mjs";
 export { governancePresetNames, governanceModifier, composeAuthorityModifiers } from "./modifiers.mjs";
 
+export { capabilityLibraryProfile, capabilityLibrary, searchCapabilities, appendCapability } from "./capability-library.mjs";
+export { familyPlanProfile, genesisLineageMaximum, familyPopulationMaximum, countFamilyNodes, inspectFamilyWindow, validateFamilyBoundary } from "./family-plan.mjs";
+export { authorityLimitsProfile, lifetimeFromPreset, validateAuthorityLimits, issueAuthorityLimits, verifyAuthorityLimits } from "./authority-limits.mjs";
+export { memoryWorkshopProfile, syntheticMemoryRecords, memoryRoleSet, appendSyntheticMemoryRecord, retrieveMemory, exportMemoryCollection, verifyMemoryCollection, verifyMemoryPrincipalBinding } from "./memory-workshop.mjs";
+export { organisationalBlueprintProfile, validateBlueprintDraft, signOrganisationalBlueprint, verifyOrganisationalBlueprint, inspectBlueprint } from "./organisational-blueprint.mjs";
+
 export const sdkProfile = "alv-authority-sdk-v0.1";

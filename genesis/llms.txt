@@ -67,7 +67,7 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 ## Advanced Settings and Queen Bee
 
 - Advanced Settings require an explicit local human trust-root selection and attenuate budgets, scopes, context ceilings, expiry, delegation depth and approval requirements across generations.
-- Queen Bee is a deterministic synthetic family planner. It makes no model request and caps each preview at three independently keyed offspring Hives. Reciprocal cooperation is allowed; descriptive execution prerequisites are checked as a separate acyclic graph and are not executed.
+- Queen Bee is a deterministic synthetic family planner. It makes no model request. The legacy signed-family creation path remains batch-capped; the new lazy planner previews bounded windows without creating an exponential in-memory tree. Reciprocal cooperation is allowed; descriptive execution prerequisites are checked as a separate acyclic graph and are not executed.
 - The ALV-INTEROP-003 SDK provides an independent default-deny authority evaluator, cumulative local budgets, callback-verified approval/context boundaries, P-256 signed decision receipts, and an offline receipt-verification CLI. It never executes proposed actions.
 - PCP, Context Layer and Legatus adapters require explicit native identity, signature and validator callbacks. Their callback-backed adapter tests and upstream schema checks do not claim complete end-to-end protocol conformance.
 - The recursive Queen Bee SDK simulator caps at three generations, three offspring per Hive and 39 total descendants. It keeps cooperative relationships independent from acyclic descriptive execution dependencies.
@@ -96,3 +96,21 @@ Authority signing is an experimental P-256 portal profile with a distinct domain
 - [Generated Workshop attribution](protocol-attribution.generated.json): data rendered by the local Genesis Workshop.
 - [Generated protocol provenance reference](../docs/protocol-provenance.generated.md)
 - [Generated architecture protocol map](../architecture/protocol-map.generated.md)
+
+## Hive organisational model
+
+- [Hive organisational primitive proposal](../hive/index.md): chain-agnostic organisation and preserved Hive.bnb provenance.
+- [Hive experimental schema](../hive/organisation-v0.1-experimental.schema.json): organisation, membership and relationships; it grants no authority.
+- [Hive machine discovery](../hive/llms.txt): schema, validator and synthetic tests.
+- [Canonical protocol registry](../protocols/registry-v1.json): the source of truth for protocol attribution; generated interop records remain linked from the Workshop.
+
+## Workshop v0.2 experimental interfaces
+
+- [Workshop functional parity matrix](workshop-parity-v0.2.md): Existing fields, operations, schemas, adapters, CLI and SDK mapped to retained code and tests.
+- [Workshop v0.2 experimental reference](workshop-v0.2-experimental.md): presentation levels, lifecycle profile, lazy family planner, privacy and verification boundaries.
+- [Authority limits schema](authority-limits-v0.2-experimental.schema.json): finite or explicitly until-revoked lifetime with independent bounded scope, budgets, delegation, approval and computational ceilings.
+- [Declarative blueprint schema](organisational-blueprint-v0.1.schema.json): signed root or Queen Bee starting values; no executable fields.
+- [Capability library](capability-library.mjs) and [family planner](family-plan.mjs): searchable scope identifiers, arbitrary custom identifiers and lazy population inspection.
+- [Synthetic Memory Commons Workshop](memory-workshop.mjs): browser-local fixture only; does not connect to SQLite or import user data.
+
+The Genesis manifest maximum remains 32 generations. These additive experimental profiles do not change manifest compatibility or native upstream signature formats. The website's local UI is not an authority-enforcing execution host.

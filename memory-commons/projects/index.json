@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-28T00:00:00.000Z",
   "classification": "public",
   "projectId": "alvearium",
-  "status": "ALV-PROVENANCE-001 is preserved at PR #11. ALV-INTEROP-OURO-001 adds a research-only checkpoint for Context Layer vault reuse and reciprocal interfaces; no implementation or private API assumptions.",
+  "status": "ALV-RELEASE-001 is preparing a separate integration candidate from PRs #1–12. Existing PRs remain unchanged. Ouroboros and AGNTCY are research-only; no production execution or external activation.",
   "checkpoints": [
     {
       "label": "ALV-MEMORY-001 base",
@@ -45,6 +45,16 @@
       "label": "ALV-SITE-004 / ALV-RESEARCH-001 draft",
       "commitment": "d38849bef071da77798f4997a571cbc025257fc8",
       "reference": "https://github.com/Alveari/alveari.github.io/pull/10"
+    },
+    {
+      "label": "ALV-PROVENANCE-001 draft",
+      "commitment": "3c2819cfed56ae3f348cae7c0770a23dfec378d6",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/11"
+    },
+    {
+      "label": "ALV-INTEROP-OURO-001 research draft",
+      "commitment": "5f3cb5ee6d05851bef7a424ef7677551a5b03013",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/12"
     }
   ],
   "workstreams": [
@@ -161,6 +171,18 @@
       "status": "draft-pr",
       "scope": "Research Context Layer encrypted local-vault reuse and proposed interfaces linking portable personal context, Genesis, Memory Commons, governance, PCP, AAA, Legatus and a possible Ouroboros consumer; no implementation or private API assumptions.",
       "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/12"
+    },
+    {
+      "id": "ALV-INTEROP-AGNTCY-001",
+      "status": "queued",
+      "scope": "Research licensed reuse and reciprocal discovery, identity, messaging and context interfaces with AGNTCY; preserve upstream native identity and verification boundaries.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/blob/main/research/interop/agntcy-research.md"
+    },
+    {
+      "id": "ALV-RELEASE-001",
+      "status": "in-progress",
+      "scope": "Consolidate PR checkpoints with capability preservation and independent integration verification; no merge/deployment/activation.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
     }
   ]
 }

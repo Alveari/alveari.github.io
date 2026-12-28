@@ -53,6 +53,12 @@ context = memory.context("alvearium", budget=4000)
 
 The SDK and CLI call the same role-filtered store. Harness-specific adapters can invoke the CLI with JSON stdin/stdout or use this SDK; this PR does not install Hermes/Codex hooks or change their settings.
 
+The Genesis Workshop also contains a separate synthetic-only browser panel for
+demonstrating roles, visibility, record kinds, review dates, selective retrieval,
+context budgets and integrity-checked exports. It does not connect to this SQLite
+store and it never imports local memory or session archives. Its UI approval
+records do not confer authority.
+
 ## Checkpoint and recovery
 
 Create a full local snapshot before handover or maintenance:
