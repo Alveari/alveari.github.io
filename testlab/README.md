@@ -85,7 +85,7 @@ node bin/alv-pqc-testlab.mjs list
 node bin/alv-pqc-testlab.mjs run pqc-signature-integrity
 node bin/alv-pqc-testlab.mjs run pqc-kem-agreement
 node bin/alv-pqc-testlab.mjs run pqc-recursive-recovery
-node --test tests/pqc-resilience.test.mjs
+node --test testlab/pqc/pqc-resilience.test.mjs
 ```
 
 The six synthetic experiments cover ML-DSA-65, ML-KEM-768, SHA-384/SHA3-512 continuity, downgrade-resistant migration, recursive recovery and resource sizing. Keys and shared secrets remain memory-only. ML-KEM WebCrypto APIs are active development; local SLH-DSA is unavailable. Results do not establish FIPS validation, independent interoperability or production suitability. See [`research/alv-pqc-001.md`](../research/alv-pqc-001.md).

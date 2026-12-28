@@ -2,9 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
-import { pqcExperimentIds, runPqcExperiment, validateResilienceProfile } from "../testlab/pqc/experiments.mjs";
+import { pqcExperimentIds, runPqcExperiment, validateResilienceProfile } from "./experiments.mjs";
 
-const registry = JSON.parse(await readFile(new URL("../testlab/pqc/registry-v1.json", import.meta.url), "utf8"));
+const registry = JSON.parse(await readFile(new URL("./registry-v1.json", import.meta.url), "utf8"));
+const profileSchema = JSON.parse(await readFile(new URL("./resilience-profile-v0.1.schema.json", import.meta.url), "utf8"));
 const profile = { profile: "alv-pqc-resilience-profile-v0.1", version: 1, status: "experimental", identityAnchor: "genesis-gateway-id-v0.1",
     signatures: [{ algorithm: "ECDSA-P256-SHA256", role: "native-compatibility", required: true }, { algorithm: "ML-DSA-65", role: "migration-proof", required: true }],
     commitments: ["SHA-256", "SHA-384", "SHA3-512"], keyEstablishment: "ML-KEM-768", verification: "all-required-proofs", fallback: "forbidden", manifestMutation: false };
@@ -17,6 +18,15 @@ test("PQC TestLab registry is isolated, synthetic, pinned to runtime and complet
     assert.equal(registry.protocolBoundary.upstreamSignatureReinterpretation, false);
     assert.equal(registry.protocolBoundary.productionKeyUse, false);
     assert.ok(registry.experiments.every(item => item.expected.length && item.limits.length && item.costModel));
+});
+
+test("experimental JSON schema declares strict profile and downgrade rules", () => {
+    assert.equal(profileSchema.$schema, "https://json-schema.org/draft/2020-12/schema");
+    assert.equal(profileSchema.additionalProperties, false);
+    assert.deepEqual(profileSchema.properties.fallback, { const: "forbidden" });
+    assert.deepEqual(profileSchema.properties.verification, { const: "all-required-proofs" });
+    assert.deepEqual(profileSchema.properties.manifestMutation, { const: false });
+    assert.equal(validateResilienceProfile(profile).valid, true);
 });
 
 test("resilience profile is opt-in and rejects downgrade, fallback and manifest mutation", () => {
@@ -39,7 +49,7 @@ for (const id of pqcExperimentIds) test(`synthetic PQC experiment: ${id}`, async
 });
 
 test("CLI emits structured JSON for list and individual experiments", () => {
-    const cli = new URL("../bin/alv-pqc-testlab.mjs", import.meta.url).pathname;
+    const cli = new URL("../../bin/alv-pqc-testlab.mjs", import.meta.url).pathname;
     const list = spawnSync(process.execPath, [cli, "list"], { encoding: "utf8" });
     assert.equal(list.status, 0, list.stderr);
     assert.equal(JSON.parse(list.stdout).experiments.length, 6);
