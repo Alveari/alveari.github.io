@@ -3,9 +3,9 @@ import { test, expect } from "@playwright/test";
 test("TestLab research catalogue presents registered scenarios and verified sanitized receipts", async ({ page }) => {
     await page.goto("/testlab/");
     await expect(page.getByRole("heading", { name: "Disposable Hive TestLab" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "genesis-lineage" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "authority-delegation" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "protocol-adapters" })).toBeVisible();
+    await expect(page.locator("#experiments").getByRole("heading", { name: "genesis-lineage", exact: true })).toBeVisible();
+    await expect(page.locator("#experiments").getByRole("heading", { name: "authority-delegation", exact: true })).toBeVisible();
+    await expect(page.locator("#experiments").getByRole("heading", { name: "protocol-adapters", exact: true })).toBeVisible();
     await expect(page.locator("#experiments")).toContainText("SHA-256 evidence verified");
     await expect(page.locator("body")).toContainText("no callable network actions");
 });

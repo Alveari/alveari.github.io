@@ -7,7 +7,7 @@
 
 - `testlab/sdk.mjs` re-exports every current `genesis/sdk.mjs` binding unchanged and adds experiment listing, bounded runs/sweeps, data-only composites, result retention and disposable-state reset.
 - `testlab/adapter.mjs` accepts strict versioned JSON operations (`list`, `run`, `sweep`, `run-definition`, `reset`); `bin/alv-testlab.mjs` uses the same adapter and outputs JSON. No HTTP/MCP listener or callable production action exists.
-- Experiment handlers call existing Genesis, Advanced Settings, Queen Bee, Genome, modifier, Hive organisation, Memory Workshop, PCP, Context Layer, Legatus and Hive Relay modules. The prior 81-test Workshop/release suite remains intact.
+- Experiment handlers call existing Genesis, Advanced Settings, Queen Bee, Genome, modifier, Hive organisation, Memory Workshop, PCP, Context Layer, Legatus and Hive Relay modules. The 81-test PR #13 suite remains intact and the expanded local Node suite passes 91/91.
 - Human Workshop controls remain unchanged from PR #13. Human and machine discovery now describe the same synthetic limitations.
 
 ## Research infrastructure
@@ -18,14 +18,14 @@
 
 Test keys stay as ephemeral WebCrypto objects in a run. The runner releases references in `finally`; it does not claim secure memory wiping. Reset requires an explicit confirmation and deletes only a marked TestLab directory under OS temp, refusing symlinks, unknown markers and extra files. Saved synthetic receipts remain. No real identity, browser workshop storage, Memory Commons, credential, or private archive path is targeted.
 
-## Verification required
+## Verification
 
-Run `node --test tests/testlab.test.mjs`, `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -p 'test_memory_commons.py' -v`, provenance generation check and `node research/verify.mjs`. Hosted Chromium, module, upstream and dossier workflows must pass on PR #14. Upstream suite and adapter-schema checks remain separate from full native interoperability.
+Local results: TestLab regression **9/9**, full Node regression **91/91**, Memory Commons Python **17/17**, provenance generator check passed, research verifier passed with 12 catalogue entries / 9 experiments / 9 retained records, JSON parsing and changed JavaScript syntax passed. Hosted PR #14 workflows are recorded on the pull request; the browser acceptance job must include the TestLab viewport and results-page cases. Upstream suite and adapter-schema checks remain separate from full native interoperability.
 
 ## Founder acceptance
 
 - [ ] Review PR #14 diff and retain PR #13 unchanged as its parent checkpoint.
 - [ ] Confirm local TestLab commands and synthetic result receipts are understandable.
-- [ ] Review the TestLab research page and browser/mobile acceptance.
+- [ ] Review the TestLab research page in Safari/mobile; hosted Chromium is automated browser evidence, not founder visual acceptance.
 - [ ] Review limits: synthetic callbacks, local revocation, no guaranteed key zeroization, no model/network/paid service.
 - [ ] Approve any later merge to `main` explicitly. This PR is not a deployment or merge authorization.

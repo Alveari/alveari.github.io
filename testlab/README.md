@@ -36,6 +36,20 @@ The registry includes isolated Genesis lineage, Queen Bee families, authority de
 
 Presets are editable configuration inputs for personal companion, business department, research collective, federated organisation and custom studies. `--generations` and `--branching` override family scale within bounds. `sweep` performs small Cartesian parameter sweeps. It records generated key-pair count and elapsed local time; no network, model or paid service is used.
 
+| Existing Workshop capability | Machine path | Experiment coverage |
+| --- | --- | --- |
+| Genesis identity and lineage | Existing exports from `testlab/sdk.mjs`; `run genesis-lineage` | Independent roots, signed parent chain, package verification |
+| Authority issuance and bounded delegation | `run authority-delegation` | Attenuation, widening rejection, expiry and simulated revocation |
+| Queen Bee family and scale planning | `run queen-bee-family`; `sweep` | Independent child identities across bounded generations and branching |
+| Cooperation and dependencies | `run cooperation-topology` | Reciprocal cooperation accepted; execution dependency cycles denied |
+| Genome and modifiers | `run genome-modifiers` | Inherited ceilings and attempted child widening |
+| Memory Workshop | `run memory-access` | Role, visibility and bounded retrieval behavior on synthetic fixtures |
+| External adapter boundaries | `run protocol-adapters` | Synthetic PCP, Context Layer and Legatus callbacks; native proof not claimed |
+| Legatus/Hive Relay journal | `run legatus-journal` | Idempotent replay and stale writer denial |
+| Cross-module behavior | `run combined-flow` or data-only definition | Identity, policy, authority, memory and coordination boundaries together |
+
+See `genesis/workshop-parity-v0.2.md` for the full browser, CLI, SDK, schema and adapter surface, including functionality not represented as a TestLab scenario.
+
 ## Erasure and retention
 
 Private test keys are memory-only WebCrypto `CryptoKey` references and are never written to a file. Each run drops its test-only key references in a `finally` block. WebCrypto does not promise secure memory zeroization; the tool does not claim it.
