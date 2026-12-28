@@ -14,6 +14,7 @@ const definition = JSON.parse(await readFile(new URL("../testlab/definitions/aut
 
 test("TestLab registry exposes all isolated modules, protocol versions, pins, costs and limitations", () => {
     assert.equal(registry.profile, "alv-testlab-experiment-registry-v1");
+    assert.equal(registry.experiments.length, 9, "the registry contains eight standalone experiments and one combined flow");
     assert.equal(new Set(registry.experiments.map(item => item.id)).size, registry.experiments.length);
     assert.deepEqual(registry.experiments.map(item => item.id), ["genesis-lineage", "queen-bee-family", "authority-delegation", "cooperation-topology", "genome-modifiers", "memory-access", "protocol-adapters", "legatus-journal", "combined-flow"]);
     assert.equal(registry.sourcePins.pcp, "cc84982fb57c9a8f4d3a90a023fde10747a2662b");
@@ -50,6 +51,18 @@ test("Queen Bee scale sweeps stay bounded and produce distinct disposable identi
     const sweep = await sweepExperiment("queen-bee-family", { preset: "research-collective" }, { generations: [1, 2, 3], branching: [1, 2] });
     assert.equal(sweep.scenarios, 6);
     assert.ok(sweep.runs.every(run => run.outcome === "passed"));
+    for (const run of sweep.runs) {
+        const { generations, branching } = run.configuration;
+        const expectedOffspring = Array.from({ length: generations }, (_, index) => branching ** (index + 1)).reduce((sum, level) => sum + level, 0);
+        const offspring = run.actual.observed[0].offspring;
+        assert.equal(offspring.length, expectedOffspring, `g=${generations}, b=${branching}: materialized offspring count`);
+        assert.equal(new Set(offspring.map(item => item.identityId)).size, expectedOffspring, `g=${generations}, b=${branching}: offspring identities are distinct`);
+        assert.equal(run.actual.keyPairs, expectedOffspring + 1, `g=${generations}, b=${branching}: count includes root and all offspring`);
+        assert.equal(run.computationalCost.identityKeyPairsGenerated, expectedOffspring + 1, `g=${generations}, b=${branching}: reported key-pair cost`);
+    }
+    const fourteenOffspring = sweep.runs.find(run => run.configuration.generations === 3 && run.configuration.branching === 2);
+    assert.equal(fourteenOffspring.actual.observed[0].offspring.length, 14);
+    assert.equal(fourteenOffspring.computationalCost.identityKeyPairsGenerated, 15, "one root plus fourteen offspring");
     await assert.rejects(sweepExperiment("queen-bee-family", {}, { generations: [1, 2, 3, 4], branching: [1, 2, 3, 4] }), /twelve/);
     await assert.rejects(runExperiment("queen-bee-family", { generations: 4, branching: 1 }), /one to three generations/);
 });

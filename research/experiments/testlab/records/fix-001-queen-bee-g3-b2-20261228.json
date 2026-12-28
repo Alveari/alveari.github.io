@@ -1,0 +1,161 @@
+{
+  "profile": "alv-testlab-research-record-v1",
+  "version": 1,
+  "classification": "public-synthetic-only",
+  "runId": "ea41c629-16d6-42e6-a733-e504e87f902e",
+  "experimentId": "queen-bee-family",
+  "hypothesis": "A bounded Queen Bee plan materializes only its configured synthetic family and preserves independent lineage.",
+  "configuration": {
+    "preset": "research-collective",
+    "generations": 3,
+    "branching": 2,
+    "purpose": "Synthetic research-workshop experiment"
+  },
+  "protocolVersions": {
+    "genesisManifest": "0.1.0",
+    "advancedSettings": "alv-advanced-settings-v0.1",
+    "genome": "genesis-genome-v0.1",
+    "hiveOrganisation": "alv-hive-organisation-v0.1-experimental",
+    "memoryWorkshop": "alv-memory-workshop-v0.1",
+    "pcp": "pcp/0.1",
+    "contextLayer": "context-layer/0.2-draft",
+    "legatus": "legatus/0.1",
+    "hiveRelayJournal": "alv-hive-relay-journal-v0.1"
+  },
+  "sourcePins": {
+    "genesis": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+    "aaa": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+    "pcp": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+    "contextLayer": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+    "legatus": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+    "hiveBnbReviewed": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+    "commons": "c368b01309e37e43cee784fa3610e67ef7ff2108"
+  },
+  "expected": [
+    "each child identity verifies",
+    "cooperation does not create execution dependencies",
+    "configured generation ceiling obeyed",
+    "identityKeyPairsGenerated counts the root and every independently keyed offspring"
+  ],
+  "actual": {
+    "checks": [
+      {
+        "label": "bounded Queen Bee family",
+        "result": "pass",
+        "detail": "14 independently keyed offspring across 3 generations"
+      }
+    ],
+    "observed": [
+      {
+        "offspring": [
+          {
+            "identityId": "urn:sha256:dce16d2d6ebc89e622e377ec33cd6f16a989ce1b29ac1117cc768310b7aef70c",
+            "role": "navigator",
+            "generation": 1,
+            "parentGateway": "urn:sha256:9701607a0578671583e6e8c33c9afa43a720e534d61785202b4f96ed0f329ca1"
+          },
+          {
+            "identityId": "urn:sha256:29c048e1ea206588c5b84d270525a0529ea6c5f0dac120ed866417f967e209df",
+            "role": "memory-curator",
+            "generation": 2,
+            "parentGateway": "urn:sha256:dce16d2d6ebc89e622e377ec33cd6f16a989ce1b29ac1117cc768310b7aef70c"
+          },
+          {
+            "identityId": "urn:sha256:6414ef8567d738c5c3a72b5fb66279ff059ca05b328e1436beb3d59c62b510d4",
+            "role": "verification-steward",
+            "generation": 3,
+            "parentGateway": "urn:sha256:29c048e1ea206588c5b84d270525a0529ea6c5f0dac120ed866417f967e209df"
+          },
+          {
+            "identityId": "urn:sha256:d0d2815b96049b4f47d70b839b664c7c08eade2e57b33e5378929ac4486e9ea7",
+            "role": "context-steward",
+            "generation": 3,
+            "parentGateway": "urn:sha256:29c048e1ea206588c5b84d270525a0529ea6c5f0dac120ed866417f967e209df"
+          },
+          {
+            "identityId": "urn:sha256:68ac535fb6b38e55cde7daa3f9040fd7b822994a11f47934c02e2856a1bada45",
+            "role": "coordination-steward",
+            "generation": 2,
+            "parentGateway": "urn:sha256:dce16d2d6ebc89e622e377ec33cd6f16a989ce1b29ac1117cc768310b7aef70c"
+          },
+          {
+            "identityId": "urn:sha256:c137451a04de21c7c047d990998edf04d841f970fb976216d456505e1fffa572",
+            "role": "navigator",
+            "generation": 3,
+            "parentGateway": "urn:sha256:68ac535fb6b38e55cde7daa3f9040fd7b822994a11f47934c02e2856a1bada45"
+          },
+          {
+            "identityId": "urn:sha256:c2fa6bb6f9c13a6929e04478a9e25b3653375295d5fee6dec21248b290da6727",
+            "role": "memory-curator",
+            "generation": 3,
+            "parentGateway": "urn:sha256:68ac535fb6b38e55cde7daa3f9040fd7b822994a11f47934c02e2856a1bada45"
+          },
+          {
+            "identityId": "urn:sha256:1e334a1d6a423d3dd4dd161e3bce71953ded775781e20ccb82f43e1b54e93b7e",
+            "role": "verification-steward",
+            "generation": 1,
+            "parentGateway": "urn:sha256:9701607a0578671583e6e8c33c9afa43a720e534d61785202b4f96ed0f329ca1"
+          },
+          {
+            "identityId": "urn:sha256:c2e6731921314980c5b9b530b4f838b4761498e5e8d15be3f6a5a2f78fbcbeb1",
+            "role": "context-steward",
+            "generation": 2,
+            "parentGateway": "urn:sha256:1e334a1d6a423d3dd4dd161e3bce71953ded775781e20ccb82f43e1b54e93b7e"
+          },
+          {
+            "identityId": "urn:sha256:c4ab2e11a87db701057e1b2aa36044c77685cc6089ba0202bc67c1a5da7bf389",
+            "role": "coordination-steward",
+            "generation": 3,
+            "parentGateway": "urn:sha256:c2e6731921314980c5b9b530b4f838b4761498e5e8d15be3f6a5a2f78fbcbeb1"
+          },
+          {
+            "identityId": "urn:sha256:73ef9c0c308170bbf2b9c7c36ab4300f7dde41b2b572f6c40ed4b83330364bce",
+            "role": "navigator",
+            "generation": 3,
+            "parentGateway": "urn:sha256:c2e6731921314980c5b9b530b4f838b4761498e5e8d15be3f6a5a2f78fbcbeb1"
+          },
+          {
+            "identityId": "urn:sha256:4e5ce0f80fa7335421ca0fd9006f4b8ae8a27158be570d68f0af01c8db676a46",
+            "role": "memory-curator",
+            "generation": 2,
+            "parentGateway": "urn:sha256:1e334a1d6a423d3dd4dd161e3bce71953ded775781e20ccb82f43e1b54e93b7e"
+          },
+          {
+            "identityId": "urn:sha256:82f2a7e075045c4c40fa9545f885302edd98d98fb75c3bc08132b4e2bf08fd72",
+            "role": "verification-steward",
+            "generation": 3,
+            "parentGateway": "urn:sha256:4e5ce0f80fa7335421ca0fd9006f4b8ae8a27158be570d68f0af01c8db676a46"
+          },
+          {
+            "identityId": "urn:sha256:826fd1c883a4a224b7b8f64dc5eea745ed66accad725b54b3e066188ea920ac6",
+            "role": "context-steward",
+            "generation": 3,
+            "parentGateway": "urn:sha256:4e5ce0f80fa7335421ca0fd9006f4b8ae8a27158be570d68f0af01c8db676a46"
+          }
+        ],
+        "generations": 3,
+        "branching": 2
+      }
+    ],
+    "keyPairs": 15
+  },
+  "outcome": "passed",
+  "epistemicStatus": "demonstrated-by-local-synthetic-test",
+  "theoreticalImplications": "Not established by this experiment.",
+  "computationalCost": {
+    "identityKeyPairsGenerated": 15,
+    "elapsedMilliseconds": 145,
+    "networkRequests": 0,
+    "modelCalls": 0,
+    "paidServices": 0
+  },
+  "verificationLimitations": [
+    "local prototype caps recursive plan at three generations and 39 offspring"
+  ],
+  "provenance": {
+    "harness": "alv-testlab-request-v1",
+    "registry": "alv-testlab-experiment-registry-v1",
+    "noPrivateKeyMaterialStored": true
+  },
+  "evidenceCommitment": "urn:sha256:a28f39bce0745f887555e9d32599c626f888ec6585e8365c86e0b37eba1a48fd"
+}

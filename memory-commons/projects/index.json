@@ -197,7 +197,7 @@
     {
       "id": "ALV-TESTLAB-001",
       "status": "draft-pr",
-      "scope": "Disposable local synthetic test library, JSON CLI/SDK adapter, parameter sweeps and integrity-committed research receipts.",
+      "scope": "Disposable local synthetic test library, JSON CLI/SDK adapter, parameter sweeps and integrity-committed research receipts; recursive Queen Bee key-pair accounting regression documented in ALV-TESTLAB-FIX-001.",
       "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/14"
     },
     {

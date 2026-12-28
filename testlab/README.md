@@ -36,7 +36,9 @@ Operations are `list`, `run`, `sweep`, data-only `run-definition` and explicitly
 
 The registry includes isolated Genesis lineage, Queen Bee families, authority delegation, cooperation topology, Genome/modifier inheritance, Memory Commons access, protocol adapters and Legatus journal experiments, plus one combined synthetic flow. The CLI does not call test files; it calls the same protocol modules that the tests exercise.
 
-Presets are editable configuration inputs for personal companion, business department, research collective, federated organisation and custom studies. `--generations` and `--branching` override family scale within bounds. `sweep` performs small Cartesian parameter sweeps. It records generated key-pair count and elapsed local time; no network, model or paid service is used.
+Presets are editable configuration inputs for personal companion, business department, research collective, federated organisation and custom studies. `--generations` and `--branching` override family scale within bounds. `sweep` performs small Cartesian parameter sweeps. For Queen Bee, `identityKeyPairsGenerated` counts the independently keyed root and every offspring (for example, three generations with branching two produces 14 offspring and reports 15 key pairs). It also records elapsed local time; no network, model or paid service is used.
+
+The [ALV-TESTLAB-FIX-001 research log](../research/experiments/testlab/logs/ALV-TESTLAB-FIX-001.md) records the original undercount, corrected sweep evidence and the nine-definition registry clarification. The earlier baseline Queen Bee receipt is retained as historical evidence and marked there as superseded for key-pair cost only.
 
 | Existing Workshop capability | Machine path | Experiment coverage |
 | --- | --- | --- |

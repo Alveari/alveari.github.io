@@ -85,6 +85,7 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Release acceptance and Safari preview](docs/release/alv-release-003-final-acceptance.md): exact localhost preview, founder checklist, compatibility evidence and GitHub Pages merge consequences.
 - [Disposable Hive TestLab](testlab/): local harness-agnostic CLI/SDK, reproducible synthetic experiments, research registry and sanitized receipts. No live agent actions.
 - [TestLab machine interface](testlab/llms.txt): commands, adapter profile, experiment schemas, contributor requirements and evidence limits.
+- [TestLab accounting research log](research/experiments/testlab/logs/ALV-TESTLAB-FIX-001.md): verified Queen Bee branching/generation counts and experiment registry count.
 
 ## Hive organisational model
 

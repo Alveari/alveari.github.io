@@ -46,6 +46,11 @@
       "file": "baseline-combined-flow-20261228.json",
       "experimentId": "combined-flow",
       "evidenceCommitment": "urn:sha256:c245b160dcb9993b0f3a740c5971d5f80ce8a554fb04ca6f0104d48ebf5e6b7a"
+    },
+    {
+      "file": "fix-001-queen-bee-g3-b2-20261228.json",
+      "experimentId": "queen-bee-family",
+      "evidenceCommitment": "urn:sha256:a28f39bce0745f887555e9d32599c626f888ec6585e8365c86e0b37eba1a48fd"
     }
   ]
 }

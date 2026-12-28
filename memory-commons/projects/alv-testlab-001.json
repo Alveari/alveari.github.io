@@ -5,10 +5,11 @@
   "projectId": "alvearium",
   "workOrderId": "ALV-TESTLAB-001",
   "status": "draft-pr",
-  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "updatedAt": "2026-12-28T02:12:51Z",
   "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": null},
   "objective": "Provide local harness-agnostic JSON interfaces and disposable synthetic Workshop experiments without altering existing browser functionality.",
-  "acceptance": ["Existing Genesis SDK exports remain available unchanged", "Nine isolated synthetic experiments and a data-only composite definition pass", "Bounded sweeps generate independent keys", "Reset only removes a marked TestLab temporary directory", "Sanitized evidence records are integrity committed"],
+  "acceptance": ["Existing Genesis SDK exports remain available unchanged", "The pinned registry contains nine experiment definitions: eight standalone and one combined flow", "Bounded Queen Bee sweeps report one root plus every independently keyed offspring across branching and generation combinations", "Reset only removes a marked TestLab temporary directory", "Sanitized evidence records are integrity committed"],
   "knownLimitations": ["WebCrypto does not guarantee secure memory zeroization", "Native adapter callback fixtures do not prove remote trust", "No live agent or external execution"],
-  "resume": "Run node --test tests/testlab.test.mjs, then the full local suite and hosted browser/upstream workflows."
+  "researchFinding": "research/experiments/testlab/logs/ALV-TESTLAB-FIX-001.md",
+  "resume": "Run node --test tests/testlab.test.mjs, then the full local suite and hosted browser/upstream workflows; key-pair accounting correction is on PR #14 and does not alter PR #13 or the release order."
 }

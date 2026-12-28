@@ -47,6 +47,10 @@ export async function executeScenario(name, { preset, generations, branching, pu
         } else if (name === "queen-bee-family") {
             const plan = proposeRecursiveQueenBeePlan({ queen: idOf(root), label: "Disposable lineage", generations, offspringPerHive: branching });
             const family = await createRecursiveQueenBeeFamily(root, plan, schema);
+            // The family constructor creates a distinct Genesis key pair for every
+            // offspring. Retain those handles alongside the root for accurate cost
+            // accounting and the existing finally-block reference release.
+            keys.push(...family.map(item => item.hive));
             check(family.length > 0 && family.length <= 39, "family remains within local cap");
             for (const item of family) check((await verifyBundle(item.hive.bundle, schema)).record.manifest.id === idOf(item.hive), "offspring verifies");
             const maxDepth = Math.max(...family.map(item => item.generation));

@@ -4,6 +4,7 @@
 
 - [TestLab usage](README.md): CLI, SDK, reset scope and verification limits.
 - [Experiment registry](registry-v1.json): hypotheses, variables, expectations, protocol versions, costs and limitations.
+- [ALV-TESTLAB-FIX-001 research log](../research/experiments/testlab/logs/ALV-TESTLAB-FIX-001.md): Queen Bee key-pair accounting correction and nine-definition registry count.
 - [Registry schema](registry-v1.schema.json): validates the experiment catalogue and required evidence fields.
 - [Composite definition schema](composite-definition-v1.schema.json): data-only suites of existing registered scenarios.
 - [Reusable composite definition](definitions/authority-context-governance.json): synthetic authority, memory, adapter and Legatus sequence.
