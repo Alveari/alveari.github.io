@@ -1,6 +1,6 @@
 # Alvearium development roadmap
 
-**Roadmap version:** 1.3  
+**Roadmap version:** 1.4  
 **Updated:** 2026-12-28  
 **Continuity records:** `memory-commons/projects/index.json` and per-work-order records under `memory-commons/projects/`  
 **Standing provenance policy:** [ALV-PROVENANCE-001](AGENTS.md), applied to every existing and future work order.  
@@ -24,7 +24,9 @@ This roadmap records intended engineering work, not implementation claims. Use e
 | ALV-SITE-004 and ALV-RESEARCH-001 | PR #10, open | Research/developer portal, machine catalogue, source pins and synthetic experiment records. |
 | ALV-PROVENANCE-001 — standing provenance and continuity | PR #11, in progress | Canonical registry, generated documentation and Workshop attribution, roadmap and automated checks. |
 | ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | PR #12, research checkpoint | Context Layer reuse and interface analysis only; no Ouroboros API or implementation is assumed. See `research/interop/ouroboros-context-interoperability.md`. |
-| ALV-RELEASE-001 — Consolidation and integration | [PR #13, draft](https://github.com/Alveari/alveari.github.io/pull/13) | Integrates preserved PR checkpoints for independent verification; does not merge, deploy or activate external execution. See `docs/release/alv-release-001-candidate.md`. |
+| ALV-RELEASE-001 — Consolidation and integration | [PR #13, draft; founder visual acceptance positive](https://github.com/Alveari/alveari.github.io/pull/13) | Preserves source PRs and capability matrix; hosted local, upstream and Chromium suites passed. Awaiting founder merge approval. |
+| ALV-TESTLAB-001 — Disposable Hive Research Environment | [PR #14, draft](https://github.com/Alveari/alveari.github.io/pull/14) | Local JSON CLI/SDK adapter and synthetic research scenarios. No live actions, credential use, model calls or persistent private keys. |
+| ALV-RELEASE-002 — Complete Workshop, TestLab and Release Readiness | [PR #14, draft](https://github.com/Alveari/alveari.github.io/pull/14) | Integrates TestLab with PR #13, verifies capability/discovery/browser parity and prepares Hermes handoff; no merge/deployment. |
 
 All work orders above inherit the attribution rules in the root `AGENTS.md`. A separate PR and independent tests remain preferred for implementation modules, even when adjacent work orders are coordinated.
 

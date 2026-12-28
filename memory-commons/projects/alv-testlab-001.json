@@ -1,0 +1,14 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrderId": "ALV-TESTLAB-001",
+  "status": "draft-pr",
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": null},
+  "objective": "Provide local harness-agnostic JSON interfaces and disposable synthetic Workshop experiments without altering existing browser functionality.",
+  "acceptance": ["Existing Genesis SDK exports remain available unchanged", "Nine isolated synthetic experiments and a data-only composite definition pass", "Bounded sweeps generate independent keys", "Reset only removes a marked TestLab temporary directory", "Sanitized evidence records are integrity committed"],
+  "knownLimitations": ["WebCrypto does not guarantee secure memory zeroization", "Native adapter callback fixtures do not prove remote trust", "No live agent or external execution"],
+  "resume": "Run node --test tests/testlab.test.mjs, then the full local suite and hosted browser/upstream workflows."
+}

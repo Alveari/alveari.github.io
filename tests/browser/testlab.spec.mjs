@@ -1,0 +1,19 @@
+import { test, expect } from "@playwright/test";
+
+test("TestLab research catalogue presents registered scenarios and verified sanitized receipts", async ({ page }) => {
+    await page.goto("/testlab/");
+    await expect(page.getByRole("heading", { name: "Disposable Hive TestLab" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "genesis-lineage" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "authority-delegation" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "protocol-adapters" })).toBeVisible();
+    await expect(page.locator("#experiments")).toContainText("SHA-256 evidence verified");
+    await expect(page.locator("body")).toContainText("no callable network actions");
+});
+
+test("TestLab catalogue stays readable on a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/testlab/");
+    await expect(page.locator("h1")).toBeVisible();
+    const body = await page.locator("body").evaluate(element => ({ width: element.clientWidth, scroll: element.scrollWidth }));
+    expect(body.scroll).toBeLessThanOrEqual(body.width + 1);
+});

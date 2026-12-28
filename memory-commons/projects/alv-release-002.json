@@ -1,0 +1,14 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrderId": "ALV-RELEASE-002",
+  "status": "draft-pr",
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": null},
+  "objective": "Integrate TestLab into the consolidated release candidate and verify public research discovery, SDK parity, security boundaries and browser behavior.",
+  "acceptance": ["PR #13 remains unchanged and is a parent checkpoint", "All Genesis SDK exports remain exposed", "Local, schema, research and Chromium suites pass", "External source pins and original attribution remain intact", "No merge, deployment, credential activation or live execution"],
+  "knownLimitations": ["Hosted CI and manual founder review must be checked after PR creation", "Full native external interoperability is not claimed"],
+  "resume": "Read TestLab README and registry, run all local suites, create PR #14 as a child of PR #13, then verify hosted CI."
+}

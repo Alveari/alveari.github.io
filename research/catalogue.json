@@ -24,6 +24,16 @@
       ]
     },
     {
+      "id": "testlab",
+      "name": "Disposable Hive TestLab",
+      "maturity": "offline-synthetic-test-harness",
+      "canonicalSource": "https://github.com/Alveari/alveari.github.io/tree/alv-testlab-001-20261228/testlab",
+      "implementation": "https://alveari.github.io/testlab/",
+      "licenseStatus": "Existing Alveari website repository terms retained; upstream protocol notices and licenses stay separately authoritative.",
+      "capabilities": ["local JSON CLI/SDK adapter", "disposable independently generated test keys", "bounded Queen Bee experiments", "role-scoped synthetic Memory Commons scenarios", "sanitized SHA-256 evidence receipts", "data-only composite definitions and parameter sweeps"],
+      "limitations": ["no callable network actions or agent runtime", "keys are ephemeral references without guaranteed memory zeroization", "synthetic adapter callbacks do not prove native signatures or remote trust", "browser Memory fixture is not the SQLite Memory Commons store"]
+    },
+    {
       "id": "origin-genome",
       "name": "Origin and Genome",
       "maturity": "experimental-draft-pr",

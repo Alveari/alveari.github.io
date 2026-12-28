@@ -10,3 +10,4 @@
 - [Offline catalogue/commitment verifier](verify.mjs): deterministic metadata integrity check.
 - [AGNTCY interoperability research](interop/agntcy-research.md): research-only mapping for Directory, Identity, SLIM and OASF; no implementation or activation.
 - [Ouroboros / Context Layer research](interop/ouroboros-context-interoperability.md): encrypted local-vault reuse and reciprocal interface proposal.
+- [Disposable Hive TestLab](../testlab/): local CLI/SDK research harness with machine-readable experiment registry and sanitized result receipts.

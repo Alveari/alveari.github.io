@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 test("research catalogue verifier checks public maturity and synthetic experiment commitment", () => {
     const result = spawnSync(process.execPath, ["research/verify.mjs"], { encoding: "utf8" });
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Verified 11 public research entries/);
+    assert.match(result.stdout, /Verified 12 public research entries/);
 });
 
 test("portal preserves old pages and exposes research, machine discovery and founder contact", async () => {
@@ -37,7 +37,16 @@ test("homepage local links resolve to static files and do not point at absent ro
 
 test("research portal routes and catalogue files exist", async () => {
     for (const path of ["research/index.html", "research/catalogue.json", "research/catalogue.schema.json", "research/llms.txt",
-        "research/modules/CONTRIBUTING.md", "research/experiments/genome-inheritance.json", "research/experiments/reproducibility.schema.json"]) {
+        "research/modules/CONTRIBUTING.md", "research/experiments/genome-inheritance.json", "research/experiments/reproducibility.schema.json",
+        "testlab/index.html", "testlab/registry-v1.json", "testlab/registry-v1.schema.json", "testlab/README.md", "testlab/llms.txt",
+        "testlab/composite-definition-v1.schema.json", "testlab/definitions/authority-context-governance.json", "bin/alv-testlab.mjs"]) {
         await access(new URL("../" + path, import.meta.url));
     }
+});
+
+test("site and agent discovery describe the offline TestLab without adding callable AAA actions", async () => {
+    const [site, agents, aaa, testlab] = await Promise.all(["../llms.txt", "../agents/llms.txt", "../.well-known/agents.json", "../testlab/llms.txt"].map(path => readFile(new URL(path, import.meta.url), "utf8")));
+    assert.match(site, /testlab\//); assert.match(agents, /alv-testlab-request-v1|TestLab JSON request adapter/); assert.match(testlab, /no callable network actions/i);
+    assert.equal(JSON.parse(aaa).agent_card.endpoints.action_root, "none");
+    assert.equal(JSON.parse(aaa).endpoints.length, 0);
 });

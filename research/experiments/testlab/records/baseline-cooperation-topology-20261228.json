@@ -1,0 +1,83 @@
+{
+  "profile": "alv-testlab-research-record-v1",
+  "version": 1,
+  "classification": "public-synthetic-only",
+  "runId": "5446e1ef-d6ca-4ca5-b749-2967ce747878",
+  "experimentId": "cooperation-topology",
+  "hypothesis": "Reciprocal cooperation is valid while execution-dependency cycles are rejected.",
+  "configuration": {
+    "preset": "research-collective",
+    "generations": 3,
+    "branching": 2,
+    "purpose": "Synthetic research-workshop experiment"
+  },
+  "protocolVersions": {
+    "genesisManifest": "0.1.0",
+    "advancedSettings": "alv-advanced-settings-v0.1",
+    "genome": "genesis-genome-v0.1",
+    "hiveOrganisation": "alv-hive-organisation-v0.1-experimental",
+    "memoryWorkshop": "alv-memory-workshop-v0.1",
+    "pcp": "pcp/0.1",
+    "contextLayer": "context-layer/0.2-draft",
+    "legatus": "legatus/0.1",
+    "hiveRelayJournal": "alv-hive-relay-journal-v0.1"
+  },
+  "sourcePins": {
+    "genesis": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+    "aaa": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+    "pcp": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+    "contextLayer": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+    "legatus": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+    "hiveBnbReviewed": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+    "commons": "c368b01309e37e43cee784fa3610e67ef7ff2108"
+  },
+  "expected": [
+    "reciprocal cooperation accepted",
+    "dependency cycle rejected",
+    "authorityGranted=false"
+  ],
+  "actual": {
+    "checks": [
+      {
+        "label": "reciprocal cooperation accepted",
+        "result": "pass",
+        "detail": "cooperation links remain distinct from execution edges"
+      },
+      {
+        "label": "execution dependency cycle rejected",
+        "result": "pass",
+        "detail": "verified"
+      }
+    ],
+    "observed": [
+      {
+        "members": [
+          "urn:sha256:0f0dba6205a04756c3d1f5de4059c62e95821186cf2f8c9186b55f73460532d7",
+          "urn:sha256:6c1904743649cd4d0d18f18ea0968168a9679d546712f0bfa4d47530f19cf683"
+        ],
+        "reciprocal": true,
+        "authorityGranted": false
+      }
+    ],
+    "keyPairs": 2
+  },
+  "outcome": "passed",
+  "epistemicStatus": "demonstrated-by-local-synthetic-test",
+  "theoreticalImplications": "Not established by this experiment.",
+  "computationalCost": {
+    "identityKeyPairsGenerated": 2,
+    "elapsedMilliseconds": 18,
+    "networkRequests": 0,
+    "modelCalls": 0,
+    "paidServices": 0
+  },
+  "verificationLimitations": [
+    "organisation model is experimental and local"
+  ],
+  "provenance": {
+    "harness": "alv-testlab-request-v1",
+    "registry": "alv-testlab-experiment-registry-v1",
+    "noPrivateKeyMaterialStored": true
+  },
+  "evidenceCommitment": "urn:sha256:59b2511e6609d46488975de4b0751d292f2d04055740d3ac0663caaf42870209"
+}

@@ -1,0 +1,51 @@
+{
+  "profile": "alv-testlab-record-index-v1",
+  "version": 1,
+  "records": [
+    {
+      "file": "baseline-genesis-lineage-20261228.json",
+      "experimentId": "genesis-lineage",
+      "evidenceCommitment": "urn:sha256:4382420aa9eab36a4259a5ac84956189f8825754679b8906d7a8016421384f60"
+    },
+    {
+      "file": "baseline-queen-bee-family-20261228.json",
+      "experimentId": "queen-bee-family",
+      "evidenceCommitment": "urn:sha256:a02242e63c6afce9c3e407b3deadc03ea7f14f7d68709f569f9d5b91af9205ba"
+    },
+    {
+      "file": "baseline-authority-delegation-20261228.json",
+      "experimentId": "authority-delegation",
+      "evidenceCommitment": "urn:sha256:e5038687dfc92fb5242de5422c2a33fedcde0a12ad1ea9b203b96944156d7564"
+    },
+    {
+      "file": "baseline-cooperation-topology-20261228.json",
+      "experimentId": "cooperation-topology",
+      "evidenceCommitment": "urn:sha256:59b2511e6609d46488975de4b0751d292f2d04055740d3ac0663caaf42870209"
+    },
+    {
+      "file": "baseline-genome-modifiers-20261228.json",
+      "experimentId": "genome-modifiers",
+      "evidenceCommitment": "urn:sha256:c6663eeec2bdf157f2dadf5fa4c971cc1b39ac4bcf775f20149152deef539648"
+    },
+    {
+      "file": "baseline-memory-access-20261228.json",
+      "experimentId": "memory-access",
+      "evidenceCommitment": "urn:sha256:18d1ff28d924daca2d76a944958698a6c2b9bf2d132f7c57792ab7ac0d8b2079"
+    },
+    {
+      "file": "baseline-protocol-adapters-20261228.json",
+      "experimentId": "protocol-adapters",
+      "evidenceCommitment": "urn:sha256:1ce5a6738268a143f723c6f41fcf24d57dbf97fb2ad84fed798f81c716e93fd9"
+    },
+    {
+      "file": "baseline-legatus-journal-20261228.json",
+      "experimentId": "legatus-journal",
+      "evidenceCommitment": "urn:sha256:3c068af8082c0b951686623eb1ec4693bfac9226d06332eaa4c642e599e6ee5d"
+    },
+    {
+      "file": "baseline-combined-flow-20261228.json",
+      "experimentId": "combined-flow",
+      "evidenceCommitment": "urn:sha256:c245b160dcb9993b0f3a740c5971d5f80ce8a554fb04ca6f0104d48ebf5e6b7a"
+    }
+  ]
+}

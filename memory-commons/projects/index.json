@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-28T00:00:00.000Z",
   "classification": "public",
   "projectId": "alvearium",
-  "status": "ALV-RELEASE-001 is preparing a separate integration candidate from PRs #1–12. Existing PRs remain unchanged. Ouroboros and AGNTCY are research-only; no production execution or external activation.",
+  "status": "ALV-RELEASE-001 PR #13 is draft and founder visual review is positive. ALV-TESTLAB-001 / ALV-RELEASE-002 are isolated in draft PR #14. Existing PRs remain unchanged; no production execution or external activation.",
   "checkpoints": [
     {
       "label": "ALV-MEMORY-001 base",
@@ -55,6 +55,11 @@
       "label": "ALV-INTEROP-OURO-001 research draft",
       "commitment": "5f3cb5ee6d05851bef7a424ef7677551a5b03013",
       "reference": "https://github.com/Alveari/alveari.github.io/pull/12"
+    },
+    {
+      "label": "ALV-RELEASE-001 consolidated draft",
+      "commitment": "04153a8e9dfdf59864076a8756c3d1db171430b8",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/13"
     }
   ],
   "workstreams": [
@@ -183,6 +188,18 @@
       "status": "in-progress",
       "scope": "Consolidate PR checkpoints with capability preservation and independent integration verification; no merge/deployment/activation.",
       "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    },
+    {
+      "id": "ALV-TESTLAB-001",
+      "status": "draft-pr",
+      "scope": "Disposable local synthetic test library, JSON CLI/SDK adapter, parameter sweeps and integrity-committed research receipts.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/14"
+    },
+    {
+      "id": "ALV-RELEASE-002",
+      "status": "draft-pr",
+      "scope": "TestLab, machine discovery, research catalogue, security and browser acceptance consolidation.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/14"
     }
   ]
 }
