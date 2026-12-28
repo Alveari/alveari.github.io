@@ -16,6 +16,14 @@ node bin/alv-testlab.mjs run-definition testlab/definitions/authority-context-go
 node bin/alv-testlab.mjs reset --confirm-disposable
 ```
 
+The same harness request can be made through the SDK without CLI argument parsing:
+
+```sh
+node --input-type=module -e 'import { handleTestLabRequest } from "./testlab/adapter.mjs"; const r = await handleTestLabRequest({profile:"alv-testlab-request-v1",version:1,requestId:"hermes-local-001",operation:"run",experimentId:"authority-delegation",options:{preset:"research-collective"}}); console.log(JSON.stringify(r));'
+```
+
+Direct SDK consumers may also import the original Genesis functions (`createGateway`, `verifyBundle`, `exportKey`, `restoreKey`, `issueGrant`, `readStatus`, manifest validation and canonical parsing) from `testlab/sdk.mjs`. `genesis/sdk.d.ts` documents the typed package and authority interfaces. The JSON TestLab request contract never accepts or returns private key bytes.
+
 Use the [machine registry](../testlab/registry-v1.json) to select an experiment and inspect its hypothesis, protocol versions, source pins, expected results and limitations. `--save` writes only a sanitized JSON result in `research/experiments/testlab/records/`; it never saves private keys. Reset erases only the marked TestLab temp directory. It preserves the saved research receipts and all other local stores.
 
 For a concise Memory Commons context, if the local store is already configured and the caller has the `hermes` read role:

@@ -8,6 +8,10 @@ test("TestLab research catalogue presents registered scenarios and verified sani
     await expect(page.locator("#experiments").getByRole("heading", { name: "protocol-adapters", exact: true })).toBeVisible();
     await expect(page.locator("#experiments")).toContainText("SHA-256 evidence verified");
     await expect(page.locator("body")).toContainText("no callable network actions");
+    await expect(page.getByRole("link", { name: "Contribute an experiment" })).toHaveAttribute("href", "CONTRIBUTING.md");
+    const guide = await page.request.get("/research/modules/CONTRIBUTING.md");
+    expect(guide.ok()).toBeTruthy();
+    expect(await guide.text()).toContain("Run and contribute a TestLab experiment");
 });
 
 test("TestLab catalogue stays readable on a narrow viewport", async ({ page }) => {

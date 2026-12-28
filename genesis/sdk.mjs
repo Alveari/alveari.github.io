@@ -1,3 +1,10 @@
+// Preserve the original Genesis package and browser primitives as first-class
+// machine SDK exports. Their manifest/profile implementation remains unchanged.
+export {
+    maxDepth, maxFileBytes, canonical, parseFile, validateManifest, createGateway,
+    verifyBundle, exportKey, restoreKey, issueGrant, readStatus
+} from "./profile.mjs";
+
 export {
     authorityEngineProfile, proposalProfile, decisionReceiptProfile, AuthorityEvaluationEngine,
     evaluateProposedAction, verifyDecisionReceipt

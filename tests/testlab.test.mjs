@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import * as workshop from "../genesis/sdk.mjs";
+import * as genesisProfile from "../genesis/profile.mjs";
 import { handleTestLabRequest } from "../testlab/adapter.mjs";
 import { experimentCommitment, initializeDisposableState, listExperiments, resetDisposableState, runExperiment, runExperimentDefinition, saveResearchRecord, sweepExperiment, workshopSdk } from "../testlab/sdk.mjs";
 
@@ -22,6 +23,8 @@ test("TestLab registry exposes all isolated modules, protocol versions, pins, co
 
 test("machine SDK preserves every current Genesis Workshop SDK export", () => {
     for (const [name, exported] of Object.entries(workshop)) assert.equal(workshopSdk[name], exported, `Workshop SDK export ${name} survives unchanged`);
+    for (const name of ["maxDepth", "maxFileBytes", "canonical", "parseFile", "validateManifest", "createGateway", "verifyBundle", "exportKey", "restoreKey", "issueGrant", "readStatus"])
+        assert.equal(workshop[name], genesisProfile[name], `core Genesis primitive is not exposed unchanged: ${name}`);
 });
 
 test("independent scenarios generate fresh key pairs and retain sanitized, committed evidence", async () => {

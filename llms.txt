@@ -81,6 +81,8 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 - [Versioned development roadmap](ROADMAP.md): outstanding checkpoints and queued work.
 - [AGNTCY interoperability research](research/interop/agntcy-research.md): research-only; no production agents, messaging or discovery are enabled.
 - [Release candidate verification report](docs/release/alv-release-001-candidate.md): consolidation map, preservation matrix, test evidence, limitations and founder acceptance checklist.
+- [Next isolated work-order briefs](docs/release/alv-release-003-work-orders.md): Vault/Context Layer/Ouroboros reuse, AGNTCY research, Umwelt and commercial Hive Builder; planning only.
+- [Release acceptance and Safari preview](docs/release/alv-release-003-final-acceptance.md): exact localhost preview, founder checklist, compatibility evidence and GitHub Pages merge consequences.
 - [Disposable Hive TestLab](testlab/): local harness-agnostic CLI/SDK, reproducible synthetic experiments, research registry and sanitized receipts. No live agent actions.
 - [TestLab machine interface](testlab/llms.txt): commands, adapter profile, experiment schemas, contributor requirements and evidence limits.
 

@@ -18,6 +18,8 @@ node bin/alv-testlab.mjs reset --confirm-disposable
 
 ## SDK and request envelope
 
+`genesis/sdk.mjs` and this TestLab SDK expose the core Genesis profile operations (`createGateway`, `verifyBundle`, `exportKey`, `restoreKey`, `issueGrant`, `readStatus`, `validateManifest`, `parseFile`, and `canonical`) alongside the authority, settings, Genome, Queen Bee, Memory and protocol adapter exports. The SDK type declarations are in `genesis/sdk.d.ts`. Private backup export remains an explicit local caller operation; TestLab's JSON adapter never accepts or returns private key bytes.
+
 ```js
 import { handleTestLabRequest } from "./testlab/adapter.mjs";
 const result = await handleTestLabRequest({

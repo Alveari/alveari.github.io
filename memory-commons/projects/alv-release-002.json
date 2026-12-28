@@ -5,10 +5,11 @@
   "projectId": "alvearium",
   "workOrderId": "ALV-RELEASE-002",
   "status": "draft-pr",
-  "updatedAt": "2026-12-28T01:43:00.000Z",
-  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": "ee52ae145f9727c52217d4ea00b0ca1996fc2b1c"},
+  "updatedAt": "2026-12-28T01:57:34.000Z",
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": "17b19bc1c98f8e2465cc9a6b820d22fcfd9de19a"},
   "objective": "Integrate TestLab into the consolidated release candidate and verify public research discovery, SDK parity, security boundaries and browser behavior.",
   "acceptance": ["PR #13 remains unchanged and is a parent checkpoint", "All Genesis SDK exports remain exposed", "Local, schema, research and Chromium suites pass", "External source pins and original attribution remain intact", "No merge, deployment, credential activation or live execution"],
   "knownLimitations": ["Founder Safari visual review remains outstanding", "Full native external interoperability is not claimed", "WebCrypto test-key references are not guaranteed to be securely zeroized"],
-  "resume": "Read TestLab README and registry, then review the TestLab page manually in Safari. All six hosted PR #14 workflows passed. PR #13 remains unchanged; merge is unauthorized."
+  "resume": "Use the isolated ephemeral-port Safari command in the ALV-RELEASE-003 handoff. Review the TestLab results and contributor routes. Then, only after founder approval, merge #13, retarget #14 to main and rerun all checks. PR #13 currently remains unchanged.",
+  "releasePublicationNote": "The standard Pages source was previously set to main/(root), so merging a website change to main is expected to publish it automatically. Confirm Pages settings in GitHub before founder approval; this environment could not read the Pages settings endpoint."
 }

@@ -1,10 +1,10 @@
 {
   "profile": "alv-memory-project-index-v1",
   "version": 1,
-  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "updatedAt": "2026-12-28T01:57:34.000Z",
   "classification": "public",
   "projectId": "alvearium",
-  "status": "ALV-RELEASE-001 PR #13 is draft and founder visual review is positive. ALV-TESTLAB-001 / ALV-RELEASE-002 are isolated in draft PR #14. Existing PRs remain unchanged; no production execution or external activation.",
+  "status": "PR #13 remains open/draft at 04153a8e. PR #14 is open/draft, stacked on #13; all six hosted workflows pass at verified checkpoint 17b19bc1. ALV-RELEASE-003 prepares Safari acceptance, contributor onboarding and merge/publication consequences. No merge/deployment or external activation.",
   "checkpoints": [
     {
       "label": "ALV-MEMORY-001 base",
@@ -60,6 +60,11 @@
       "label": "ALV-RELEASE-001 consolidated draft",
       "commitment": "04153a8e9dfdf59864076a8756c3d1db171430b8",
       "reference": "https://github.com/Alveari/alveari.github.io/pull/13"
+    },
+    {
+      "label": "ALV-RELEASE-002 hosted-verified TestLab draft",
+      "commitment": "17b19bc1c98f8e2465cc9a6b820d22fcfd9de19a",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/14"
     }
   ],
   "workstreams": [
@@ -199,6 +204,12 @@
       "id": "ALV-RELEASE-002",
       "status": "draft-pr",
       "scope": "TestLab, machine discovery, research catalogue, security and browser acceptance consolidation.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/14"
+    },
+    {
+      "id": "ALV-RELEASE-003",
+      "status": "draft-pr",
+      "scope": "Review current PR heads, provide isolated Safari preview, prepare contributor onboarding and next work-order briefs, and confirm Pages publication consequences before approval.",
       "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/14"
     }
   ]

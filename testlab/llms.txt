@@ -9,6 +9,7 @@
 - [Reusable composite definition](definitions/authority-context-governance.json): synthetic authority, memory, adapter and Legatus sequence.
 - [Research record schema](research-record-v1.schema.json): sanitized result and evidence commitment contract.
 - [Experiment contribution guide](CONTRIBUTING.md): reviewed data definitions and deterministic handlers.
+- [Public research module contribution guide](../research/modules/CONTRIBUTING.md): human/agent CLI and SDK onboarding, reproducible experiment submissions and separate module proposals.
 - [Human research results view](index.html): scenario catalogue and evidence boundaries.
 - [Genesis Workshop SDK](../genesis/sdk.mjs): existing identity, authority, Genome, Queen Bee and protocol adapter exports.
 - [Protocol provenance registry](../protocols/registry-v1.json): source identity, licensing, pins and verification boundaries.

@@ -6,6 +6,7 @@
 ## Interface and capability preservation
 
 - `testlab/sdk.mjs` re-exports every current `genesis/sdk.mjs` binding unchanged and adds experiment listing, bounded runs/sweeps, data-only composites, result retention and disposable-state reset.
+- `genesis/sdk.mjs` exposes the original Genesis profile operations unchanged, with matching TypeScript declarations. TestLab does not wrap, replace or silently alter manifest/lineage signing, backup restore or local grant verification.
 - `testlab/adapter.mjs` accepts strict versioned JSON operations (`list`, `run`, `sweep`, `run-definition`, `reset`); `bin/alv-testlab.mjs` uses the same adapter and outputs JSON. No HTTP/MCP listener or callable production action exists.
 - Experiment handlers call existing Genesis, Advanced Settings, Queen Bee, Genome, modifier, Hive organisation, Memory Workshop, PCP, Context Layer, Legatus and Hive Relay modules. The 81-test PR #13 suite remains intact and the expanded local Node suite passes 91/91.
 - Human Workshop controls remain unchanged from PR #13. Human and machine discovery now describe the same synthetic limitations.

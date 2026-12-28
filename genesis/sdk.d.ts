@@ -2,6 +2,30 @@ export type GatewayId = `urn:sha256:${string}`;
 export type ContextClass = "public" | "synthetic-private" | "secret";
 export type DecisionStatus = "allow" | "deny";
 
+export const maxDepth: 32;
+export const maxFileBytes: number;
+export function canonical(value: unknown): string;
+export function parseFile(source: string): unknown;
+export function validateManifest(manifest: unknown, schema: unknown): void;
+export interface GenesisRecord {
+    manifest: Record<string, unknown>;
+    digest: string;
+    publicKey: string;
+    signature: string;
+    parentSignature?: string;
+}
+export interface GenesisPackage {
+    profile: "alvearium-genesis-portal-v1";
+    chain: GenesisRecord[];
+}
+export interface GenesisGateway { bundle: GenesisPackage; key: CryptoKey; }
+export function createGateway(name: string, schema: unknown, parent?: GenesisGateway): Promise<GenesisGateway>;
+export function verifyBundle(bundle: GenesisPackage, schema: unknown): Promise<{ record: GenesisRecord; publicKey: CryptoKey }>;
+export function exportKey(gateway: GenesisGateway): Promise<{ profile: string; gateway: GatewayId; privateKey: string }>;
+export function restoreKey(bundle: GenesisPackage, backup: { profile: string; gateway: GatewayId; privateKey: string }, schema: unknown): Promise<GenesisGateway>;
+export function issueGrant(parent: GenesisGateway, childId: GatewayId, now?: number): Promise<{ claims: { subject: GatewayId; resource: GatewayId; action: string; issued: number; expires: number }; signature: string }>;
+export function readStatus(grant: { claims: Record<string, unknown>; signature: string }, parent: GenesisPackage, child: GenesisPackage, schema: unknown, now?: number): Promise<string>;
+
 export interface ProposedContext {
     commitment: GatewayId;
     classification: ContextClass;
