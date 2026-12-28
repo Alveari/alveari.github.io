@@ -24,7 +24,7 @@ This roadmap records intended engineering work, not implementation claims. Use e
 | ALV-SITE-004 and ALV-RESEARCH-001 | PR #10, open | Research/developer portal, machine catalogue, source pins and synthetic experiment records. |
 | ALV-PROVENANCE-001 — standing provenance and continuity | PR #11, in progress | Canonical registry, generated documentation and Workshop attribution, roadmap and automated checks. |
 | ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | PR #12, research checkpoint | Context Layer reuse and interface analysis only; no Ouroboros API or implementation is assumed. See `research/interop/ouroboros-context-interoperability.md`. |
-| ALV-RELEASE-001 — Consolidation and integration | Release candidate branch, draft PR pending | Integrates preserved PR checkpoints for independent verification; does not merge, deploy or activate external execution. See `docs/release/alv-release-001-candidate.md`. |
+| ALV-RELEASE-001 — Consolidation and integration | [PR #13, draft](https://github.com/Alveari/alveari.github.io/pull/13) | Integrates preserved PR checkpoints for independent verification; does not merge, deploy or activate external execution. See `docs/release/alv-release-001-candidate.md`. |
 
 All work orders above inherit the attribution rules in the root `AGENTS.md`. A separate PR and independent tests remain preferred for implementation modules, even when adjacent work orders are coordinated.
 

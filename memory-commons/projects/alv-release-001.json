@@ -5,7 +5,7 @@
   "classification": "public",
   "projectId": "alvearium",
   "workOrder": "ALV-RELEASE-001",
-  "state": "release-candidate-in-progress",
+  "state": "draft-release-candidate-open",
   "objective": "Consolidate existing Alveari website PR checkpoints into an independently verified release candidate while preserving source PRs and branches.",
   "sourceCheckpoints": [
     {"pullRequest": 1, "head": "1b5a2178ac3378e0409c72348bb90967703ff70c", "base": "main"},
@@ -26,13 +26,13 @@
     "Reconciled Workshop/SDK/discovery overlaps from PR #5 with Origin/Genome and provenance content.",
     "Preserved Hive files and discovery sections from PR #9 without overwriting the later generated provenance artifact.",
     "Added a combined deterministic synthetic integration test and documented capability preservation.",
-    "Queued ALV-INTEROP-AGNTCY-001 as research only and retained Ouroboros, Vault, Umwelt and WGL-HIVE work."
+    "Queued ALV-INTEROP-AGNTCY-001 as research only and retained Ouroboros, Vault, Umwelt and WGL-HIVE work.",
+    "Opened consolidated draft PR #13; hosted Genesis, Memory, Hive Relay, dossier, pinned upstream and Chromium browser workflows passed."
   ],
   "next": [
-    "Run complete local suites against the final snapshot and record exact results.",
-    "Create the candidate branch from PR #12 using the GitHub Git Data API, without rewriting any existing ref.",
-    "Open one draft consolidated PR and wait for required hosted CI.",
-    "Leave Safari visual acceptance as a founder checklist item."
+    "Founder reviews the PR #13 diff, preservation matrix and merge sequence.",
+    "Founder performs visual Safari acceptance of the hosted Chromium-verified Workshop.",
+    "Keep source PRs open and the consolidated candidate unmerged until explicit founder approval."
   ],
   "boundaries": [
     "Do not merge to main or deploy.",

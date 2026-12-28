@@ -38,13 +38,13 @@ The new deterministic synthetic integration scenario covers Genesis root/child i
 
 ### Local evidence recorded during candidate construction
 
-- Node suite after PR #5/#9 reconciliation: **80/80 passed**.
+- Final Node suite: **81/81 passed**.
 - Python Memory Commons suite: **17/17 passed**.
 - Provenance generator `--check`: passed; four generated artifacts matched 14 registry entries.
-- JSON parse: 47 files passed before the final roadmap/index edits; rerun is required for this candidate.
-- Changed JavaScript syntax checks: passed before the release integration test was added.
-- New integrated scenario: **1/1 passed**. Full Node suite, schemas, links and provenance checks must be rerun on the final candidate commit.
-- Local browser execution is not available in this environment. The repository's hosted Chromium acceptance workflow is the required automated browser evidence; visual founder Safari acceptance remains a manual check.
+- JSON parsing, changed JavaScript syntax and research integrity checks passed on the final snapshot.
+- Hosted GitHub Actions on PR #13: Genesis/Workshop regression, Memory Commons, Hive Relay, dossier, pinned PCP/Context Layer/Legatus conformance and Chromium browser acceptance all **passed**.
+- Pinned upstream jobs ran each upstream suite and validated emitted adapter fixtures against native schemas. This is upstream-suite plus adapter-schema evidence, not full live native interoperability.
+- Local browser execution is unavailable here; hosted Chromium passed. Founder Safari visual acceptance remains a manual check.
 
 Upstream workflow results are not equivalent to full adapter conformance. Report separately: schema validation, local adapter behavior, upstream suite result, browser behavior, and end-to-end native interoperability. An injected verifier callback or structurally valid envelope is not proof of a live native trust chain.
 
@@ -54,7 +54,7 @@ Root `AGENTS.md`, `protocols/registry-v1.json`, generated provenance references 
 
 ## Remaining limitations
 
-- Hosted CI must complete against the pushed candidate; local shell networking prevented a normal Git clone. This candidate was assembled in a separate filesystem snapshot and needs a GitHub API-created branch/commit with parent PR #12 before the draft PR can be opened.
+- Local shell networking prevented a normal Git clone. The candidate was assembled in a separate filesystem snapshot and published as a GitHub API-created branch/commit with PR #12 as parent; hosted CI now passes.
 - Chromium browser CI is not a substitute for final Safari/device visual acceptance.
 - Full external adapter interoperability, remote identity trust, distributed revocation, live Directory/SLIM services and production agent execution are not established.
 - Memory Workshop UI is synthetic and does not connect to the SQLite store; no private archives or credentials were imported.
