@@ -1,0 +1,16 @@
+{
+  "profile": "alv-pqc-testlab-registry-v1",
+  "version": 1,
+  "classification": "public-synthetic-only",
+  "runtime": {"tested": "Node.js v26.15.0", "library": "Node WebCrypto / node:crypto", "externalDependencies": []},
+  "protocolBoundary": {"genesisManifestMutation": false, "upstreamSignatureReinterpretation": false, "productionKeyUse": false},
+  "profileSchema": "testlab/pqc/resilience-profile-v0.1.schema.json",
+  "experiments": [
+    {"id":"pqc-signature-integrity","hypothesis":"ML-DSA-65 verification rejects modified signatures and substituted keys.","variables":["algorithm","payloadBytes"],"expected":["valid signature verifies","tampered signature rejects","different public key rejects"],"costModel":"One ephemeral key pair and signature; elapsed time and public/signature sizes only.","limits":["Node platform implementation only","not a FIPS validation claim"]},
+    {"id":"pqc-kem-agreement","hypothesis":"ML-KEM-768 encapsulation and decapsulation agree, while tampering and wrong keys fail.","variables":["algorithm","ciphertextMutation","recipientKey"],"expected":["encapsulated and decapsulated secrets match","tampered ciphertext rejects or produces a nonmatching secret","wrong key does not match"],"costModel":"Two ephemeral recipient key pairs and one encapsulation; shared secrets remain memory-only.","limits":["Node WebCrypto API is active development","not a hybrid KEM"]},
+    {"id":"pqc-digest-continuity","hypothesis":"Versioned SHA-384 and SHA3-512 commitments are domain-separated and preserve historical SHA-256 references.","variables":["domain","canonicalPayload","digest"],"expected":["same domain and bytes reproduce","different domains differ","legacy SHA-256 remains independently verifiable"],"costModel":"Three local digest operations; no keys or network.","limits":["digest integrity is not authentication"]},
+    {"id":"pqc-migration-downgrade","hypothesis":"A migration transition is accepted only when all configured proofs and monotonic sequence checks succeed.","variables":["oldKeyStatus","proofSet","sequence","profile"],"expected":["complete all-of proof accepted","missing proof and fallback rejected","compromised old key requires precommitted recovery"],"costModel":"Synthetic verifier assertions with ephemeral keys; no persistent identity.","limits":["test record is not a production migration protocol"]},
+    {"id":"pqc-recursive-recovery","hypothesis":"A simulated recovery event preserves descendant identities while propagating restrictions and revocation through a bounded lineage.","variables":["generations","branching","revocationDepth"],"expected":["descendants remain addressable","inherited authority never widens","revoked ancestry denies dependent authority"],"costModel":"Data-only fixtures; bounded by 4 generations and branching factor 3.","limits":["local propagation simulation only; no network-wide revocation"]},
+    {"id":"pqc-resource-sweep","hypothesis":"Profile measurements expose package and operation costs without storing private material.","variables":["algorithm","payloadBytes","iterations"],"expected":["public/signature/ciphertext byte counts recorded","elapsed time recorded","secret values omitted"],"costModel":"Measured locally; model, network and paid-service costs are zero.","limits":["machine-specific timings are not portable benchmarks"]}
+  ]
+}

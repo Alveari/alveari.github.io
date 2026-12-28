@@ -1,0 +1,23 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrderId": "ALV-PQC-001",
+  "status": "draft-pr",
+  "updatedAt": "2026-12-29T00:00:00Z",
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pulls", "commitment": null},
+  "objective": "Research cryptographic evolution and resilience independently and test versioned experimental profiles with synthetic TestLab identities.",
+  "completed": [
+    "Inventoried Genesis, Authority, Genome, Queen Bee, Memory Commons, Chronosphere, Hive Relay, PCP, Legatus, Context Layer and AAA crypto boundaries.",
+    "Added ALV-PQC-001 before ALV-VAULT-001 in roadmap version 1.7.",
+    "Added opt-in no-fallback profile, isolated six-experiment registry, JSON CLI, research note and regression tests.",
+    "Confirmed local Node WebCrypto ML-DSA-65 and ML-KEM-768 experiments; SLH-DSA is unavailable in this runtime."
+  ],
+  "knownLimitations": [
+    "Platform WebCrypto implementation is not independently audited or claimed FIPS validated; Node ML-KEM APIs are active development.",
+    "No SLH-DSA implementation or independent-library interoperability test is included.",
+    "No production migration/recovery protocol, key erasure guarantee, network-wide revocation or upstream protocol adoption is claimed."
+  ],
+  "resume": "Review draft PR and hosted runtime support; consider independent pinned implementation and interoperability fixtures before any canonical profile. Preserve native Genesis P-256/SHA-256 and upstream PCP/Legatus formats."
+}

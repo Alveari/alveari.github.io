@@ -75,3 +75,17 @@ python3 -m unittest discover -s tests -p 'test_memory_commons.py' -v
 ```
 
 No Hermes/Codex configuration is changed. To use Memory Commons after an experiment, follow its local policy and context budget separately; TestLab records do not grant Memory roles or execution authority.
+
+## Experimental post-quantum module
+
+ALV-PQC-001 is isolated from the existing nine-experiment registry and every Genesis signature path. It has its own machine registry, versioned profile schema, JSON CLI and research note. It requires Node.js v26.15.0 in the tested local environment:
+
+```sh
+node bin/alv-pqc-testlab.mjs list
+node bin/alv-pqc-testlab.mjs run pqc-signature-integrity
+node bin/alv-pqc-testlab.mjs run pqc-kem-agreement
+node bin/alv-pqc-testlab.mjs run pqc-recursive-recovery
+node --test tests/pqc-resilience.test.mjs
+```
+
+The six synthetic experiments cover ML-DSA-65, ML-KEM-768, SHA-384/SHA3-512 continuity, downgrade-resistant migration, recursive recovery and resource sizing. Keys and shared secrets remain memory-only. ML-KEM WebCrypto APIs are active development; local SLH-DSA is unavailable. Results do not establish FIPS validation, independent interoperability or production suitability. See [`research/alv-pqc-001.md`](../research/alv-pqc-001.md).
