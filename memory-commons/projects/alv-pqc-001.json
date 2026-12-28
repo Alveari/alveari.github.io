@@ -6,7 +6,7 @@
   "workOrderId": "ALV-PQC-001",
   "status": "draft-pr",
   "updatedAt": "2026-12-29T00:00:00Z",
-  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pulls", "commitment": null},
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/15", "commitment": "73945be452f32826a7b75cb34c610a68c2b11d5c"},
   "objective": "Research cryptographic evolution and resilience independently and test versioned experimental profiles with synthetic TestLab identities.",
   "completed": [
     "Inventoried Genesis, Authority, Genome, Queen Bee, Memory Commons, Chronosphere, Hive Relay, PCP, Legatus, Context Layer and AAA crypto boundaries.",

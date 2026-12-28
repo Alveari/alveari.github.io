@@ -168,7 +168,7 @@
       "id": "ALV-PQC-001",
       "status": "draft-pr",
       "scope": "NIST post-quantum research, crypto-agility profiles and isolated synthetic signature, KEM, migration, recovery and resource experiments; native signatures and production keys are unchanged.",
-      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/15"
     },
     {
       "id": "ALV-REALITY-001",
