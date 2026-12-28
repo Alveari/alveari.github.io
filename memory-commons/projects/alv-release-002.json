@@ -5,10 +5,10 @@
   "projectId": "alvearium",
   "workOrderId": "ALV-RELEASE-002",
   "status": "draft-pr",
-  "updatedAt": "2026-12-28T01:40:00.000Z",
-  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": "30eb1cb2afd64bc83eb13c3f1c97c45434856949"},
+  "updatedAt": "2026-12-28T01:43:00.000Z",
+  "checkpoint": {"reference": "https://github.com/Alveari/alveari.github.io/pull/14", "commitment": "ee52ae145f9727c52217d4ea00b0ca1996fc2b1c"},
   "objective": "Integrate TestLab into the consolidated release candidate and verify public research discovery, SDK parity, security boundaries and browser behavior.",
   "acceptance": ["PR #13 remains unchanged and is a parent checkpoint", "All Genesis SDK exports remain exposed", "Local, schema, research and Chromium suites pass", "External source pins and original attribution remain intact", "No merge, deployment, credential activation or live execution"],
-  "knownLimitations": ["TestLab hosted Chromium rerun and founder Safari visual review remain acceptance gates", "Full native external interoperability is not claimed", "WebCrypto test-key references are not guaranteed to be securely zeroized"],
-  "resume": "Read TestLab README and registry, inspect the latest hosted PR #14 browser workflow, then review the TestLab page manually. PR #13 must remain unchanged; merge is unauthorized."
+  "knownLimitations": ["Founder Safari visual review remains outstanding", "Full native external interoperability is not claimed", "WebCrypto test-key references are not guaranteed to be securely zeroized"],
+  "resume": "Read TestLab README and registry, then review the TestLab page manually in Safari. All six hosted PR #14 workflows passed. PR #13 remains unchanged; merge is unauthorized."
 }

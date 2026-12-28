@@ -20,7 +20,7 @@ Test keys stay as ephemeral WebCrypto objects in a run. The runner releases refe
 
 ## Verification
 
-Local results: TestLab regression **9/9**, full Node regression **91/91**, Memory Commons Python **17/17**, provenance generator check passed, research verifier passed with 12 catalogue entries / 9 experiments / 9 retained records, JSON parsing and changed JavaScript syntax passed. Hosted PR #14 workflows are recorded on the pull request; the browser acceptance job must include the TestLab viewport and results-page cases. Upstream suite and adapter-schema checks remain separate from full native interoperability.
+Local results: TestLab regression **9/9**, full Node regression **91/91**, Memory Commons Python **17/17**, provenance generator check passed, research verifier passed with 12 catalogue entries / 9 experiments / 9 retained records, JSON parsing and changed JavaScript syntax passed. Hosted PR #14: **6/6 workflows passed**, including Chromium **19/19** browser scenarios (the new research-results and narrow-viewport cases both pass). Pinned upstream suites and adapter-schema checks remain separate from full native interoperability.
 
 ## Founder acceptance
 
