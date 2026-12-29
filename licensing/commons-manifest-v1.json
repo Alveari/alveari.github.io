@@ -5,7 +5,7 @@
   "classification": "public-policy-record",
   "repository": {
     "name": "Alveari public portal",
-    "url": "https://alveari.github.io/alvearium-site",
+    "url": "https://github.com/Alveari/alveari.github.io",
     "existingRootLicense": "CC0-1.0",
     "noticeStatus": "Preserved unchanged. This manifest records scope and provenance; it does not replace, amend or retroactively relicense the existing notice."
   },
