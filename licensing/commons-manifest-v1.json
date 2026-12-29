@@ -1,0 +1,187 @@
+{
+  "profile": "alv-commons-license-provenance-v1",
+  "version": 1,
+  "recordedAt": "2026-12-29",
+  "classification": "public-policy-record",
+  "repository": {
+    "name": "Alveari public portal",
+    "url": "https://alveari.github.io/alvearium-site",
+    "existingRootLicense": "CC0-1.0",
+    "noticeStatus": "Preserved unchanged. This manifest records scope and provenance; it does not replace, amend or retroactively relicense the existing notice."
+  },
+  "commonsIntent": "Alvearium is intended as a public commons for cooperative intelligence, without proprietary gatekeeping or compulsory licensing fees for the underlying coordination standard. Commercial services may provide hosting, implementation, integration, education and support without claiming ownership of that standard.",
+  "scopeRule": "CC0 applies only to material the relevant rights holder has actually dedicated under the existing notice. This record does not infer ownership, authorship or a grant over third-party material, separate repositories, trademarks, private information or infrastructure.",
+  "founderConfirmedDirection": {
+    "confirmedAt": "2026-12-29",
+    "scope": "First-party Alvearium material, including software, is intended to remain wide-open under the existing CC0-1.0 dedication where the relevant rights are controlled. This direction does not change the root notice or extend it to third-party contributions.",
+    "preservation": "Preserve upstream names, authorship, licenses, notices and all existing privacy, commercial-infrastructure and brand exclusions."
+  },
+  "firstPartyMaterial": [
+    {
+      "category": "specifications",
+      "paths": [
+        "genesis/**/*.schema.json",
+        "genesis/**/*.md",
+        "hive/**/*.md",
+        "architecture/**/*.md",
+        "protocols/registry-v1.json"
+      ],
+      "provenance": "Alvearium-authored site material, subject to file-level authorship and embedded-source checks.",
+      "licenseStatus": "existing-CC0-where-rights-controlled",
+      "boundary": "A link, wrapper, schema reference or description does not change an upstream work's license."
+    },
+    {
+      "category": "documentation",
+      "paths": [
+        "README.md",
+        "AGENTS.md",
+        "docs/**",
+        "agents/**",
+        "research/**",
+        "llms.txt",
+        "**/llms.txt"
+      ],
+      "provenance": "Alvearium-authored public documentation, excluding copied quotations, third-party files and separately marked material.",
+      "licenseStatus": "existing-CC0-where-rights-controlled",
+      "boundary": "Attribution, privacy, confidentiality and third-party notices continue to apply."
+    },
+    {
+      "category": "research",
+      "paths": [
+        "research/**"
+      ],
+      "provenance": "Public Alvearium research notes and synthetic experiment records in this repository.",
+      "licenseStatus": "existing-CC0-where-rights-controlled",
+      "boundary": "No private archives, raw correspondence, customer information or credentials are included in this category."
+    },
+    {
+      "category": "architecture-proposal",
+      "paths": [
+        "architecture/**",
+        "chronosphere.html",
+        "manifesto_chronosphere.html",
+        "manifesto_nectar.html",
+        "press_release_chronosphere.html",
+        "press_release_nectar.html"
+      ],
+      "provenance": "First-party Alvearium architectural proposals; canonical architecture source remains the separate Apache-2.0 repository at the registry pin.",
+      "licenseStatus": "existing-CC0-where-rights-controlled",
+      "boundary": "Proposal descriptions do not imply an operational component or relicense the separate architecture repository, third-party contributions or trademarks."
+    },
+    {
+      "category": "software",
+      "paths": [
+        "genesis/**/*.mjs",
+        "genesis/**/*.js",
+        "genesis/**/*.ts",
+        "scripts/**",
+        "bin/**",
+        "tests/**"
+      ],
+      "provenance": "Mixed first-party implementation and test material; each path must be checked against imports, vendored directories, notices and source history.",
+      "licenseStatus": "existing-CC0-where-rights-controlled",
+      "boundary": "Founder confirms first-party software is intended to remain wide-open under the existing root CC0 notice where rights are controlled. Third-party software remains under its original terms and notices."
+    }
+  ],
+  "thirdPartyComponents": [
+    {
+      "name": "AAA / Agent Aware Starter",
+      "creator": "Sierra Catalina",
+      "registryRecord": "AAA / Agent Aware Starter",
+      "sitePaths": [
+        "genesis/interop/upstream/aaa/**"
+      ],
+      "integrationBoundary": "Vendored subset only; preserve upstream LICENSE, LICENSING.md and file-specific MIT or MIT OR Apache-2.0 terms."
+    },
+    {
+      "name": "PCP",
+      "creator": "Sierra Catalina",
+      "registryRecord": "PCP",
+      "sitePaths": [
+        "genesis/interop/pcp-adapter.mjs"
+      ],
+      "integrationBoundary": "External protocol; this path is an Alvearium adapter, not copied PCP code. Preserve upstream MIT terms and native signature format."
+    },
+    {
+      "name": "Context Layer",
+      "creator": "Sierra Catalina",
+      "registryRecord": "Context Layer",
+      "sitePaths": [
+        "genesis/interop/context-layer-adapter.mjs"
+      ],
+      "integrationBoundary": "External protocol; this path is an Alvearium adapter. Preserve upstream Apache-2.0 terms for executable material and CC-BY-4.0 for prose, including notices and attribution."
+    },
+    {
+      "name": "Legatus",
+      "creator": "Sierra Catalina",
+      "registryRecord": "Legatus",
+      "sitePaths": [
+        "genesis/interop/legatus-adapter.mjs"
+      ],
+      "integrationBoundary": "External protocol; this path is an Alvearium adapter. Preserve its name, authorship, MIT terms and native move/signature boundaries."
+    }
+  ],
+  "separatelyMaintainedRepositories": [
+    {
+      "name": "Genesis",
+      "creator": "Derek Winer and contributors recorded upstream",
+      "registryRecord": "Genesis",
+      "licenseBoundary": "Alvearium-native protocol in a separate repository; no repository-wide SPDX license is reported at the pin. Do not infer reuse permission from this portal's CC0 notice."
+    },
+    {
+      "name": "Hive.bnb",
+      "creator": "Derek Winer",
+      "registryRecord": "Hive",
+      "licenseBoundary": "Separate source with custom Open Source Without Malice terms and NOASSERTION metadata; no reuse permission is inferred."
+    },
+    {
+      "name": "Alvearium architecture repository",
+      "creator": "Derek Winer and contributors recorded upstream",
+      "registryRecord": "Alvearium architecture",
+      "licenseBoundary": "Separate Apache-2.0 repository; preserve its license, third-party notices and separate trademark terms."
+    },
+    {
+      "name": "Waggle",
+      "creator": "Derek Winer and contributors recorded upstream",
+      "registryRecord": "Waggle",
+      "licenseBoundary": "Separate source reports NOASSERTION; references and adapters do not grant reuse rights."
+    },
+    {
+      "name": "Alvearium Commons",
+      "creator": "Derek Winer and contributors recorded upstream",
+      "registryRecord": "Alvearium Commons",
+      "licenseBoundary": "Separate MIT-licensed repository at the registry pin; preserve its notices. A reference does not copy or relicense code."
+    },
+    {
+      "name": "REA",
+      "creator": "As recorded in each upstream repository",
+      "registryRecord": "REA",
+      "licenseBoundary": "Separate MIT-licensed repositories at registry pins; preserve each repository's notices. A reference does not copy or relicense code."
+    }
+  ],
+  "canonicalProvenance": {
+    "registryPath": "protocols/registry-v1.json",
+    "generatedReferences": [
+      "docs/protocol-provenance.generated.md",
+      "architecture/protocol-map.generated.md",
+      "genesis/protocol-attribution.generated.json"
+    ],
+    "rule": "The protocol registry is authoritative for upstream repositories, exact pins, creators, license descriptions, integration boundaries, extensions, evidence and limitations. This commons manifest adds repository-wide scope and does not override registry entries."
+  },
+  "excludedFromCommonsDedication": [
+    "private data, raw private correspondence and session archives",
+    "credentials, private keys, Hive backups and signing material",
+    "customer records and personal information",
+    "commercial operational infrastructure, service configurations and secrets",
+    "third-party contributions or works not controlled by the relevant rights holder",
+    "Alvearium, Alveari, Genesis, WaggleLogic, AdventureWaggle and other brand names, logos, trade dress and trademark rights"
+  ],
+  "unresolvedFounderDecisions": [
+    {
+      "id": "unlicensed-upstream-material",
+      "status": "rights-review-required-before-reuse",
+      "question": "Genesis and Waggle source repositories have NOASSERTION/no repository-wide license at reviewed pins; Hive.bnb has custom terms. No additional reuse right is assumed."
+    }
+  ],
+  "commercialPrinciple": "Hosting, implementation, integration, education and services are compatible with an open coordination commons and do not confer ownership of the underlying standard."
+}
