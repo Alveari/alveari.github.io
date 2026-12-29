@@ -75,6 +75,7 @@ The Genesis portal also publishes AAA discovery with `action_root: none`. Its au
 ## Protocol provenance
 
 - [Canonical protocol registry](protocols/registry-v1.json): origins, creators, licenses, pinned versions, integration boundaries, extensions, verification and limitations.
+- [Commons license and provenance manifest](licensing/commons-manifest-v1.json): first-party CC0 scope, upstream exclusions, commercial boundaries and unresolved rights review.
 - [Generated protocol provenance reference](docs/protocol-provenance.generated.md): human-readable attribution generated from the registry.
 - [Generated architecture protocol map](architecture/protocol-map.generated.md): native primitives, external protocols, adapters and extensions.
 - [Agent-wide attribution instructions](AGENTS.md): standing provenance and downstream attribution requirements.
