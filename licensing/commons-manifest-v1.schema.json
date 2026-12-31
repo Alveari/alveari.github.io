@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/licensing/commons-manifest-v1.schema.json",
+  "title": "Alvearium Commons License and Provenance Manifest",
+  "type": "object",
+  "required": [
+    "profile",
+    "version",
+    "recordedAt",
+    "repository",
+    "commonsIntent",
+    "scopeRule",
+    "founderConfirmedDirection",
+    "firstPartyMaterial",
+    "thirdPartyComponents",
+    "separatelyMaintainedRepositories",
+    "canonicalProvenance",
+    "excludedFromCommonsDedication",
+    "unresolvedFounderDecisions",
+    "commercialPrinciple"
+  ],
+  "properties": {
+    "profile": {
+      "const": "alv-commons-license-provenance-v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "classification": {
+      "const": "public-policy-record"
+    },
+    "repository": {
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "existingRootLicense",
+        "noticeStatus"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "existingRootLicense": {
+          "const": "CC0-1.0"
+        },
+        "noticeStatus": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "commonsIntent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scopeRule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "founderConfirmedDirection": {
+      "type": "object",
+      "required": [
+        "confirmedAt",
+        "scope",
+        "preservation"
+      ],
+      "properties": {
+        "confirmedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "preservation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "firstPartyMaterial": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "paths",
+          "provenance",
+          "licenseStatus",
+          "boundary"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "software",
+              "specifications",
+              "documentation",
+              "research",
+              "architecture-proposal"
+            ]
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "licenseStatus": {
+            "const": "existing-CC0-where-rights-controlled"
+          },
+          "boundary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "thirdPartyComponents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "creator",
+          "registryRecord",
+          "sitePaths",
+          "integrationBoundary"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "registryRecord": {
+            "type": "string"
+          },
+          "sitePaths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "integrationBoundary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "separatelyMaintainedRepositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "creator",
+          "registryRecord",
+          "licenseBoundary"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "registryRecord": {
+            "type": "string"
+          },
+          "licenseBoundary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "canonicalProvenance": {
+      "type": "object",
+      "required": [
+        "registryPath",
+        "generatedReferences",
+        "rule"
+      ],
+      "properties": {
+        "registryPath": {
+          "type": "string"
+        },
+        "generatedReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rule": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "excludedFromCommonsDedication": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolvedFounderDecisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "question"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "currentState": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "commercialPrinciple": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
