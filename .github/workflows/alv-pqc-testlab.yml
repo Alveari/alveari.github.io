@@ -1,0 +1,22 @@
+name: ALV PQC isolated TestLab
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/alv-pqc-testlab.yml'
+      - 'testlab/pqc/**'
+      - 'bin/alv-pqc-testlab.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-pqc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+      - name: Run isolated synthetic profile and algorithm tests
+        run: node --test testlab/pqc/pqc-resilience.test.mjs

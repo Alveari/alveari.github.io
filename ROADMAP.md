@@ -1,7 +1,7 @@
 # Alvearium development roadmap
 
-**Roadmap version:** 1.6  
-**Updated:** 2026-12-28  
+**Roadmap version:** 1.7  
+**Updated:** 2026-12-29  
 **Continuity records:** `memory-commons/projects/index.json` and per-work-order records under `memory-commons/projects/`  
 **Standing provenance policy:** [ALV-PROVENANCE-001](AGENTS.md), applied to every existing and future work order.  
 **Current public checkpoints:** [open Alveari pull requests](https://github.com/Alveari/alveari.github.io/pulls)
@@ -37,6 +37,7 @@ All work orders above inherit the attribution rules in the root `AGENTS.md`. A s
 |---|---|---|
 | ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | Evaluate Context Layer's existing encrypted local vault and propose reciprocal interfaces with Genesis, Memory Commons, Genome/organizational governance, PCP, AAA and Legatus. | Research-only. Prefer compatible licensed upstream modules; no private API assumptions, partnership claim, production integration or key custody. See `research/interop/ouroboros-context-interoperability.md`. |
 | ALV-INTEROP-AGNTCY-001 — AGNTCY interoperability research | Investigate licensed reuse, discovery, identity, messaging and reciprocal interoperability with Alvearium. | Research only; preserve AGNTCY identity/signature/trust boundaries. No implementation in this release consolidation. See `research/interop/agntcy-research.md`. |
+| ALV-PQC-001 — Cryptographic Evolution and Resilience | Research NIST post-quantum standards, AI-accelerated cryptanalysis, algorithm agility, identity-preserving migration and recursive Hive recovery; build isolated synthetic TestLab profiles and experiments. | Independent research/prototype before ALV-VAULT-001 is finalised. Preserve native protocol signatures, use established libraries, and do not migrate production keys or deploy. See `research/alv-pqc-001.md`. |
 | ALV-VAULT-001 — Portable Identity Vault | Portable identity vault, credential broker, and authority-aware MCP, API and CLI adapters. | Harness-agnostic and locally testable first. Key custody remains user controlled; broker does not mint authority. Begin after identity/profile provenance and authority-envelope boundaries have been independently reviewed. |
 | ALV-REALITY-001 — Umwelt | Modular reality interface for observation, evidence, simulation and feedback. | Physical execution is out of scope. Model observations and evidence with explicit provenance and epistemic status; keep sensing, simulation and feedback adapters replaceable. |
 | WGL-HIVE-001 — Commercial Hive Builder | Commercial wrapper around Hive Builder with free personal/local functionality and paid hosted organisational services. | Separate commercial product work from canonical Hive protocol definitions. Keep local/free core usable; hosted service boundaries, data handling, pricing and deployment need their own design and authorisation checkpoints. |
