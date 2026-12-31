@@ -1,0 +1,11 @@
+{
+  "profile": "alv-testlab-presets-v1",
+  "version": 1,
+  "presets": {
+    "personal-companion": {"family": {"generations": 2, "branching": 1}, "governance": "independent-agent", "purpose": "Synthetic personal-workshop experiment"},
+    "business-department": {"family": {"generations": 2, "branching": 2}, "governance": "enterprise", "purpose": "Synthetic department-workshop experiment"},
+    "research-collective": {"family": {"generations": 3, "branching": 2}, "governance": "research-laboratory", "purpose": "Synthetic research-workshop experiment"},
+    "federated-organisation": {"family": {"generations": 3, "branching": 3}, "governance": "cooperative", "purpose": "Synthetic federation-workshop experiment"},
+    "custom": {"family": {"generations": 2, "branching": 1}, "governance": "custom", "purpose": "Synthetic custom-workshop experiment"}
+  }
+}

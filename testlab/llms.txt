@@ -1,0 +1,18 @@
+# Alvearium Disposable TestLab
+
+> Local deterministic synthetic experiments against the existing Workshop SDK; no callable network actions.
+
+- [TestLab usage](README.md): CLI, SDK, reset scope and verification limits.
+- [Experiment registry](registry-v1.json): hypotheses, variables, expectations, protocol versions, costs and limitations.
+- [ALV-TESTLAB-FIX-001 research log](../research/experiments/testlab/logs/ALV-TESTLAB-FIX-001.md): Queen Bee key-pair accounting correction and nine-definition registry count.
+- [Registry schema](registry-v1.schema.json): validates the experiment catalogue and required evidence fields.
+- [Composite definition schema](composite-definition-v1.schema.json): data-only suites of existing registered scenarios.
+- [Reusable composite definition](definitions/authority-context-governance.json): synthetic authority, memory, adapter and Legatus sequence.
+- [Research record schema](research-record-v1.schema.json): sanitized result and evidence commitment contract.
+- [Experiment contribution guide](CONTRIBUTING.md): reviewed data definitions and deterministic handlers.
+- [Public research module contribution guide](../research/modules/CONTRIBUTING.md): human/agent CLI and SDK onboarding, reproducible experiment submissions and separate module proposals.
+- [Human research results view](index.html): scenario catalogue and evidence boundaries.
+- [Genesis Workshop SDK](../genesis/sdk.mjs): existing identity, authority, Genome, Queen Bee and protocol adapter exports.
+- [Protocol provenance registry](../protocols/registry-v1.json): source identity, licensing, pins and verification boundaries.
+
+CLI: `node bin/alv-testlab.mjs list|run|sweep|reset`. Reset requires explicit disposable-state confirmation. Private test keys are never persisted. No agent runtime or external tool execution is enabled.

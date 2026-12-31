@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/testlab/research-record-v1.schema.json",
+  "title": "Sanitized Alvearium TestLab research record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "version", "classification", "runId", "experimentId", "hypothesis", "configuration", "protocolVersions", "sourcePins", "expected", "actual", "outcome", "epistemicStatus", "theoreticalImplications", "computationalCost", "verificationLimitations", "provenance", "evidenceCommitment"],
+  "properties": {
+    "profile": {"const": "alv-testlab-research-record-v1"},
+    "version": {"const": 1},
+    "classification": {"const": "public-synthetic-only"},
+    "runId": {"type": "string", "format": "uuid"},
+    "experimentId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "hypothesis": {"type": "string", "minLength": 1},
+    "configuration": {"type": "object"},
+    "protocolVersions": {"type": "object", "minProperties": 1},
+    "sourcePins": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{40}$"}},
+    "expected": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "actual": {"type": "object", "required": ["checks", "observed", "keyPairs"]},
+    "outcome": {"enum": ["passed", "failed"]},
+    "epistemicStatus": {"enum": ["demonstrated-by-local-synthetic-test", "failed-local-synthetic-test"]},
+    "theoreticalImplications": {"type": "string"},
+    "computationalCost": {"type": "object", "required": ["identityKeyPairsGenerated", "elapsedMilliseconds", "networkRequests", "modelCalls", "paidServices"], "properties": {
+    "identityKeyPairsGenerated": {"type": ["integer", "null"], "minimum": 0}, "elapsedMilliseconds": {"type": "integer", "minimum": 0}, "networkRequests": {"const": 0}, "modelCalls": {"const": 0}, "paidServices": {"const": 0}
+    }},
+    "verificationLimitations": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"type": "object", "required": ["harness", "registry", "noPrivateKeyMaterialStored"]},
+    "evidenceCommitment": {"type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$"}
+  }
+}

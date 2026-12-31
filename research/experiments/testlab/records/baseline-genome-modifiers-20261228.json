@@ -1,0 +1,84 @@
+{
+  "profile": "alv-testlab-research-record-v1",
+  "version": 1,
+  "classification": "public-synthetic-only",
+  "runId": "c26d938a-3eca-446a-a9ba-ca6fbbc59ab8",
+  "experimentId": "genome-modifiers",
+  "hypothesis": "Inherited Genome authority ceilings and composed modifiers do not widen descendant permissions.",
+  "configuration": {
+    "preset": "research-collective",
+    "generations": 3,
+    "branching": 2,
+    "purpose": "Synthetic research-workshop experiment"
+  },
+  "protocolVersions": {
+    "genesisManifest": "0.1.0",
+    "advancedSettings": "alv-advanced-settings-v0.1",
+    "genome": "genesis-genome-v0.1",
+    "hiveOrganisation": "alv-hive-organisation-v0.1-experimental",
+    "memoryWorkshop": "alv-memory-workshop-v0.1",
+    "pcp": "pcp/0.1",
+    "contextLayer": "context-layer/0.2-draft",
+    "legatus": "legatus/0.1",
+    "hiveRelayJournal": "alv-hive-relay-journal-v0.1"
+  },
+  "sourcePins": {
+    "genesis": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+    "aaa": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+    "pcp": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+    "contextLayer": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+    "legatus": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+    "hiveBnbReviewed": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+    "commons": "c368b01309e37e43cee784fa3610e67ef7ff2108"
+  },
+  "expected": [
+    "allowed action accepted",
+    "ancestor-denied action rejected",
+    "effective depth is minimum ceiling"
+  ],
+  "actual": {
+    "checks": [
+      {
+        "label": "Genome inheritance and modifiers narrow authority",
+        "result": "pass",
+        "detail": "child proposal cannot widen the root's signed read-only ceiling"
+      }
+    ],
+    "observed": [
+      {
+        "genomeCommitments": [
+          "urn:sha256:7dea1d1202445df891dda99175cb53989399610968fa31dd07725e554f286f37",
+          "urn:sha256:a769c49e55ab73e75b675e5a9aaee06cafdeea1758fa49f0b07e0d7c613d07c7"
+        ],
+        "effectiveModifier": {
+          "allowedActions": [
+            "read"
+          ],
+          "maxDelegationDepth": 0,
+          "approvalRequired": true
+        },
+        "writeAllowed": false
+      }
+    ],
+    "keyPairs": 2
+  },
+  "outcome": "passed",
+  "epistemicStatus": "demonstrated-by-local-synthetic-test",
+  "theoreticalImplications": "Not established by this experiment.",
+  "computationalCost": {
+    "identityKeyPairsGenerated": 2,
+    "elapsedMilliseconds": 27,
+    "networkRequests": 0,
+    "modelCalls": 0,
+    "paidServices": 0
+  },
+  "verificationLimitations": [
+    "policy presets are not legal-compliance certifications"
+  ],
+  "provenance": {
+    "harness": "alv-testlab-request-v1",
+    "registry": "alv-testlab-experiment-registry-v1",
+    "noPrivateKeyMaterialStored": true
+  },
+  "evidenceCommitment": "urn:sha256:c6663eeec2bdf157f2dadf5fa4c971cc1b39ac4bcf775f20149152deef539648"
+}

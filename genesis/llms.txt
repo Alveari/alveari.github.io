@@ -64,6 +64,19 @@ The workshop implements the provisional v0.1.0 manifest contract and the experim
 
 Authority signing is an experimental P-256 portal profile with a distinct domain context, not PCP/Legatus Ed25519. Context, approval, coordination and receipts are shells only. No live agent activation, network revocation or external execution is present.
 
+## Offline disposable research harness
+
+- [TestLab CLI and SDK](../testlab/README.md): local JSON interface for deterministic synthetic scenarios, bounded parameter sweeps, sanitized receipts and disposable-state reset.
+- [TestLab scenario registry](../testlab/registry-v1.json): machine-readable hypotheses, variables, versions, source pins, cost estimates and verification limits.
+- [TestLab results catalogue](../testlab/): browser view of retained synthetic experiment records; each record's SHA-256 commitment is checked locally.
+
+TestLab exercises existing Workshop modules. It does not add an execution host, call model providers, contact protocol services or persist private test keys. Its callbacks are synthetic and do not establish upstream end-to-end conformance.
+
+## Machine SDK
+
+- [Genesis SDK entrypoint](sdk.mjs): original profile create/verify, backup restore/export and scoped grant operations, plus Authority, Settings, Genome, Queen Bee, Memory and protocol module exports.
+- [Genesis SDK TypeScript declarations](sdk.d.ts): typed machine interface surface. Private backup export is an explicit local caller function; TestLab's JSON adapter never carries private key material.
+
 ## Advanced Settings and Queen Bee
 
 - Advanced Settings require an explicit local human trust-root selection and attenuate budgets, scopes, context ceilings, expiry, delegation depth and approval requirements across generations.

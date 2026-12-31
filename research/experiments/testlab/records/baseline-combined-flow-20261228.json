@@ -1,0 +1,82 @@
+{
+  "profile": "alv-testlab-research-record-v1",
+  "version": 1,
+  "classification": "public-synthetic-only",
+  "runId": "c6462fcd-8690-40a8-a91b-c758ed93f3a5",
+  "experimentId": "combined-flow",
+  "hypothesis": "Genesis identity, Genome, authority, Memory, cooperation, adapter evidence and Legatus coordination remain separate in one local flow.",
+  "configuration": {
+    "preset": "research-collective",
+    "generations": 3,
+    "branching": 2,
+    "purpose": "Synthetic research-workshop experiment"
+  },
+  "protocolVersions": {
+    "genesisManifest": "0.1.0",
+    "advancedSettings": "alv-advanced-settings-v0.1",
+    "genome": "genesis-genome-v0.1",
+    "hiveOrganisation": "alv-hive-organisation-v0.1-experimental",
+    "memoryWorkshop": "alv-memory-workshop-v0.1",
+    "pcp": "pcp/0.1",
+    "contextLayer": "context-layer/0.2-draft",
+    "legatus": "legatus/0.1",
+    "hiveRelayJournal": "alv-hive-relay-journal-v0.1"
+  },
+  "sourcePins": {
+    "genesis": "ca1466f18323546cd4fad6c674b01d48f82e23f7",
+    "aaa": "79dc09a76ba5f2f934e0a3df174cfccf1fbc56ed",
+    "pcp": "cc84982fb57c9a8f4d3a90a023fde10747a2662b",
+    "contextLayer": "fdb374535bfeb44d8bb610a3dfea71cd00b27f9c",
+    "legatus": "5991f154e9ef7dc44e33e76df51094e4aee908a8",
+    "hiveBnbReviewed": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+    "commons": "c368b01309e37e43cee784fa3610e67ef7ff2108"
+  },
+  "expected": [
+    "signed evidence verifies",
+    "memory stays synthetic",
+    "imported coordination authorityGranted=false"
+  ],
+  "actual": {
+    "checks": [
+      {
+        "label": "combined cross-module scenario",
+        "result": "pass",
+        "detail": "Genesis, Genome, authority scope, Memory, cooperation and Legatus remain separated"
+      }
+    ],
+    "observed": [
+      {
+        "rootId": "urn:sha256:e5a55479a525265a622bb01595e96a9fb1d55090bebe8be9101460444ee001c4",
+        "childId": "urn:sha256:30e40e6651ebf986528cdeb9898cd6dce9c2ea789a38da9dc85b3ed6994001f8",
+        "genomeCommitment": "urn:sha256:f5926327979a05c71892406b20f91c7b0c10e50ba8e8d0d4248b382417a2c4d7",
+        "memoryIds": [
+          "m-state",
+          "m-decision",
+          "m-approval",
+          "m-checkpoint"
+        ],
+        "coordinationAuthorityGranted": false
+      }
+    ],
+    "keyPairs": 2
+  },
+  "outcome": "passed",
+  "epistemicStatus": "demonstrated-by-local-synthetic-test",
+  "theoreticalImplications": "Not established by this experiment.",
+  "computationalCost": {
+    "identityKeyPairsGenerated": 2,
+    "elapsedMilliseconds": 35,
+    "networkRequests": 0,
+    "modelCalls": 0,
+    "paidServices": 0
+  },
+  "verificationLimitations": [
+    "adapter trust callbacks are synthetic and injected"
+  ],
+  "provenance": {
+    "harness": "alv-testlab-request-v1",
+    "registry": "alv-testlab-experiment-registry-v1",
+    "noPrivateKeyMaterialStored": true
+  },
+  "evidenceCommitment": "urn:sha256:c245b160dcb9993b0f3a740c5971d5f80ce8a554fb04ca6f0104d48ebf5e6b7a"
+}

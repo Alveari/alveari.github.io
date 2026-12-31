@@ -7,6 +7,10 @@
 - [Research catalogue](../research/catalogue.json)
 - [Module contribution specification](../research/modules/CONTRIBUTING.md)
 - [Genesis workshop](../genesis/)
+- [Disposable TestLab guide](../testlab/README.md): Hermes can run JSON-only offline experiments without a persistent browser session.
+- [TestLab CLI](../bin/alv-testlab.mjs): `node bin/alv-testlab.mjs list|run|sweep|run-definition|reset`.
+- [TestLab machine registry](../testlab/registry-v1.json): hypotheses, bounded variables, source pins, protocol profiles, expected observations and limits.
+- [TestLab JSON request adapter](../testlab/adapter.mjs): local request envelope; no external action or network endpoint.
 
 - [Canonical protocol provenance registry](../protocols/registry-v1.json): preserve original protocol identity, authorship, licenses, exact pins and adapter boundaries.
 - [Generated attribution reference](../docs/protocol-provenance.generated.md)

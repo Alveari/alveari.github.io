@@ -1,6 +1,6 @@
 # Alvearium development roadmap
 
-**Roadmap version:** 1.3  
+**Roadmap version:** 1.6  
 **Updated:** 2026-12-28  
 **Continuity records:** `memory-commons/projects/index.json` and per-work-order records under `memory-commons/projects/`  
 **Standing provenance policy:** [ALV-PROVENANCE-001](AGENTS.md), applied to every existing and future work order.  
@@ -24,7 +24,10 @@ This roadmap records intended engineering work, not implementation claims. Use e
 | ALV-SITE-004 and ALV-RESEARCH-001 | PR #10, open | Research/developer portal, machine catalogue, source pins and synthetic experiment records. |
 | ALV-PROVENANCE-001 — standing provenance and continuity | PR #11, in progress | Canonical registry, generated documentation and Workshop attribution, roadmap and automated checks. |
 | ALV-INTEROP-OURO-001 — Ouroboros and Context Layer interoperability | PR #12, research checkpoint | Context Layer reuse and interface analysis only; no Ouroboros API or implementation is assumed. See `research/interop/ouroboros-context-interoperability.md`. |
-| ALV-RELEASE-001 — Consolidation and integration | [PR #13, draft](https://github.com/Alveari/alveari.github.io/pull/13) | Integrates preserved PR checkpoints for independent verification; does not merge, deploy or activate external execution. See `docs/release/alv-release-001-candidate.md`. |
+| ALV-RELEASE-001 — Consolidation and integration | [PR #13, draft; founder visual acceptance positive](https://github.com/Alveari/alveari.github.io/pull/13) | Preserves source PRs and capability matrix; hosted local, upstream and Chromium suites passed. Awaiting founder merge approval. |
+| ALV-TESTLAB-001 — Disposable Hive Research Environment | [PR #14, draft](https://github.com/Alveari/alveari.github.io/pull/14) | Local JSON CLI/SDK adapter and synthetic research scenarios; Queen Bee sweep accounting includes root plus every offspring, and the pinned registry has nine definitions. No live actions, credential use, model calls or persistent private keys. |
+| ALV-RELEASE-002 — Complete Workshop, TestLab and Release Readiness | [PR #14, draft](https://github.com/Alveari/alveari.github.io/pull/14) | Integrates TestLab with PR #13, verifies capability/discovery/browser parity and prepares Hermes handoff; no merge/deployment. |
+| ALV-RELEASE-003 — Final Acceptance and Publication Preparation | [PR #14, draft](https://github.com/Alveari/alveari.github.io/pull/14) | Final cumulative review, TestLab contributor onboarding, Safari preview and Pages publication consequence review. No merge until founder accepts. |
 
 All work orders above inherit the attribution rules in the root `AGENTS.md`. A separate PR and independent tests remain preferred for implementation modules, even when adjacent work orders are coordinated.
 
@@ -37,6 +40,8 @@ All work orders above inherit the attribution rules in the root `AGENTS.md`. A s
 | ALV-VAULT-001 — Portable Identity Vault | Portable identity vault, credential broker, and authority-aware MCP, API and CLI adapters. | Harness-agnostic and locally testable first. Key custody remains user controlled; broker does not mint authority. Begin after identity/profile provenance and authority-envelope boundaries have been independently reviewed. |
 | ALV-REALITY-001 — Umwelt | Modular reality interface for observation, evidence, simulation and feedback. | Physical execution is out of scope. Model observations and evidence with explicit provenance and epistemic status; keep sensing, simulation and feedback adapters replaceable. |
 | WGL-HIVE-001 — Commercial Hive Builder | Commercial wrapper around Hive Builder with free personal/local functionality and paid hosted organisational services. | Separate commercial product work from canonical Hive protocol definitions. Keep local/free core usable; hosted service boundaries, data handling, pricing and deployment need their own design and authorisation checkpoints. |
+
+Prepared Safari, publication and merge handoff is in [`docs/release/alv-release-003-final-acceptance.md`](docs/release/alv-release-003-final-acceptance.md). Scopes and acceptance gates for the next independent work orders are in [`docs/release/alv-release-003-work-orders.md`](docs/release/alv-release-003-work-orders.md). These are planning records only; they do not authorize implementation or external action.
 
 ALV-RELEASE-001 consolidates existing checkpoints without closing, rewriting or deleting their PRs or branches. The proposed merge sequence and acceptance gates are recorded in the release candidate report.
 

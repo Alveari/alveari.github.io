@@ -1,0 +1,14 @@
+{
+  "profile": "alv-testlab-composite-definition-v1",
+  "version": 1,
+  "id": "authority-context-governance",
+  "hypothesis": "Separately executed authority, memory and adapter scenarios preserve their stated local boundaries when collected as a reusable experiment suite.",
+  "steps": [
+    {"experimentId": "authority-delegation", "options": {"preset": "research-collective"}},
+    {"experimentId": "memory-access", "options": {"preset": "personal-companion"}},
+    {"experimentId": "protocol-adapters", "options": {"preset": "research-collective"}},
+    {"experimentId": "legatus-journal", "options": {"preset": "federated-organisation"}}
+  ],
+  "expected": ["authority widening, expiry and revocation reject", "memory access is role scoped", "native adapter boundaries remain distinct", "journal replay does not execute moves"],
+  "source": "Alvearium TestLab maintained synthetic contribution fixture"
+}
