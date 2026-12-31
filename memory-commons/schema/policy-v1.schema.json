@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/memory-commons/schema/policy-v1.schema.json",
+  "title": "Local Memory Commons principal and role policy v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "version", "principals"],
+  "properties": {
+    "profile": { "const": "alv-memory-policy-v1" }, "version": { "const": 1 },
+    "principals": { "type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "array", "uniqueItems": true,
+      "items": { "enum": ["public-reader", "project-member", "memory-writer", "decision-writer", "memory-approver", "confidential-reader", "confidential-writer", "memory-steward"] }
+    } }
+  }
+}

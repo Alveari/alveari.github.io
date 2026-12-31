@@ -1,0 +1,11 @@
+store/
+records/
+snapshots/
+policy.json
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+__pycache__/
+*.py[cod]

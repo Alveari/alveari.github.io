@@ -53,3 +53,64 @@ The workshop implements the provisional v0.1.0 manifest contract and the experim
 - [Alvearium contribution guide](https://github.com/DerekWiner/alvearium/blob/main/CONTRIBUTING.md)
 - [Provisional Foundation declaration](../foundation/index.html.md)
 - [Site-wide discovery index](../llms.txt)
+
+
+## Experimental authority scaffold
+
+- [Authority schema](authority.schema.json): separate local purpose-bound envelope; it does not change Genesis manifests.
+- [Interop source pins and roadmap](interop/README.md): reviewed upstream interfaces, license boundaries, Alvearium mapping and maturity.
+- [Offline conformance manifest](interop/conformance.json): deterministic synthetic cases.
+- [AAA discovery](../.well-known/agents.json): `action_root` is `none`; no callable production actions.
+
+Authority signing is an experimental P-256 portal profile with a distinct domain context, not PCP/Legatus Ed25519. Context, approval, coordination and receipts are shells only. No live agent activation, network revocation or external execution is present.
+
+## Advanced Settings and Queen Bee
+
+- Advanced Settings require an explicit local human trust-root selection and attenuate budgets, scopes, context ceilings, expiry, delegation depth and approval requirements across generations.
+- Queen Bee is a deterministic synthetic family planner. It makes no model request. The legacy signed-family creation path remains batch-capped; the new lazy planner previews bounded windows without creating an exponential in-memory tree. Reciprocal cooperation is allowed; descriptive execution prerequisites are checked as a separate acyclic graph and are not executed.
+- The ALV-INTEROP-003 SDK provides an independent default-deny authority evaluator, cumulative local budgets, callback-verified approval/context boundaries, P-256 signed decision receipts, and an offline receipt-verification CLI. It never executes proposed actions.
+- PCP, Context Layer and Legatus adapters require explicit native identity, signature and validator callbacks. Their callback-backed adapter tests and upstream schema checks do not claim complete end-to-end protocol conformance.
+- The recursive Queen Bee SDK simulator caps at three generations, three offspring per Hive and 39 total descendants. It keeps cooperative relationships independent from acyclic descriptive execution dependencies.
+- The portable protocol bridge preserves foreign JSON and signature bytes. It does not convert signatures or treat unverified PCP, Context Layer or Legatus records as authority.
+- Current executable tests include the pinned AAA strict-pair suite. PCP, Context Layer and Legatus conformance suites have not run locally because their dependencies are unavailable in the isolated environment.
+
+## Origin and Genome experimental interfaces
+
+- [Founding-origin sidecar schema](origin-v0.1-experimental.schema.json): independent, descendant, Genome-template, adopted and collectively founded claims; does not alter Genesis manifests.
+- [Genome schema](genome-v0.1.schema.json): signed constitutional policies, consent, provenance, extension profiles and amendment record.
+- [Origin and Genome implementation boundaries](origin-genome-v0.1.md): verification steps, experimental founding semantics and non-authority limits.
+- [Origin and Genome SDK source](sdk.mjs): P-256 profiles with distinct contexts from Genesis manifest and lineage signatures.
+- [Origin and Genome offline tests](../tests/origin-genome.test.mjs): synthetic cases for parent binding, separation from affiliation, collective threshold, amendment consent and critical extensions.
+
+## Genome inheritance and governance modifiers (experimental)
+
+- [Governance modifiers](modifiers-v0.1.md): six declarative constitutional starting profiles; none certifies compliance.
+- [Genome authority evaluator](genome-authority.mjs): verifies ordered signed ancestor Genome DAGs and applies every authority ceiling conjunctively.
+- [Modifier SDK](sdk.mjs): exported policy construction and monotonic composition helpers.
+- [Inheritance and modifier tests](../tests/genome-authority.test.mjs): descendant widening, missing parent and fail-closed extension cases.
+
+
+## Canonical protocol provenance
+
+- [Protocol provenance registry](../protocols/registry-v1.json): source identity, creator, license, pin, integration boundary, extensions and verification status.
+- [Generated Workshop attribution](protocol-attribution.generated.json): data rendered by the local Genesis Workshop.
+- [Generated protocol provenance reference](../docs/protocol-provenance.generated.md)
+- [Generated architecture protocol map](../architecture/protocol-map.generated.md)
+
+## Hive organisational model
+
+- [Hive organisational primitive proposal](../hive/index.md): chain-agnostic organisation and preserved Hive.bnb provenance.
+- [Hive experimental schema](../hive/organisation-v0.1-experimental.schema.json): organisation, membership and relationships; it grants no authority.
+- [Hive machine discovery](../hive/llms.txt): schema, validator and synthetic tests.
+- [Canonical protocol registry](../protocols/registry-v1.json): the source of truth for protocol attribution; generated interop records remain linked from the Workshop.
+
+## Workshop v0.2 experimental interfaces
+
+- [Workshop functional parity matrix](workshop-parity-v0.2.md): Existing fields, operations, schemas, adapters, CLI and SDK mapped to retained code and tests.
+- [Workshop v0.2 experimental reference](workshop-v0.2-experimental.md): presentation levels, lifecycle profile, lazy family planner, privacy and verification boundaries.
+- [Authority limits schema](authority-limits-v0.2-experimental.schema.json): finite or explicitly until-revoked lifetime with independent bounded scope, budgets, delegation, approval and computational ceilings.
+- [Declarative blueprint schema](organisational-blueprint-v0.1.schema.json): signed root or Queen Bee starting values; no executable fields.
+- [Capability library](capability-library.mjs) and [family planner](family-plan.mjs): searchable scope identifiers, arbitrary custom identifiers and lazy population inspection.
+- [Synthetic Memory Commons Workshop](memory-workshop.mjs): browser-local fixture only; does not connect to SQLite or import user data.
+
+The Genesis manifest maximum remains 32 generations. These additive experimental profiles do not change manifest compatibility or native upstream signature formats. The website's local UI is not an authority-enforcing execution host.

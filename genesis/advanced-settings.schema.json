@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/advanced-settings.schema.json",
+  "title": "Alvearium Advanced Settings profile",
+  "description": "Local signed configuration for scoped capabilities and review boundaries. It is not an executor or Genesis manifest extension.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "commitment", "claims", "signature"],
+  "properties": {
+    "profile": { "const": "alv-advanced-settings-v0.1" },
+    "commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+    "claims": {
+      "type": "object", "additionalProperties": false,
+      "required": ["issuerGateway", "subjectGateway", "trustedRootGateway", "purpose", "audience", "scope", "budget", "context", "delegationDepth", "approvalRequired", "issuedAt", "expiresAt", "parentCommitment"],
+      "properties": {
+        "issuerGateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "subjectGateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "trustedRootGateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "purpose": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "audience": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "scope": { "type": "object", "additionalProperties": false, "required": ["resources", "actions"], "properties": {
+          "resources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "actions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        } },
+        "budget": { "type": "object", "additionalProperties": false, "required": ["invocations", "contextBytes", "receiptRecords"], "properties": {
+          "invocations": { "type": "integer", "minimum": 0 }, "contextBytes": { "type": "integer", "minimum": 0 }, "receiptRecords": { "type": "integer", "minimum": 0 }
+        } },
+        "context": { "type": "object", "additionalProperties": false, "required": ["public", "syntheticPrivate", "secret"], "properties": {
+          "public": { "type": "boolean" }, "syntheticPrivate": { "type": "boolean" }, "secret": { "const": false }
+        } },
+        "delegationDepth": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "approvalRequired": { "type": "boolean" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "parentCommitment": { "oneOf": [{ "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }, { "type": "null" }] }
+      }
+    },
+    "signature": { "type": "object", "additionalProperties": false, "required": ["method", "format", "value"], "properties": {
+      "method": { "const": "portal-p256-spki-sha256-v1" },
+      "format": { "const": "ecdsa-p256-sha256-raw-rs-base64url" },
+      "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" }
+    } }
+  }
+}

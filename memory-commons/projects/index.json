@@ -1,0 +1,188 @@
+{
+  "profile": "alv-memory-project-index-v1",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "classification": "public",
+  "projectId": "alvearium",
+  "status": "ALV-RELEASE-001 is preparing a separate integration candidate from PRs #1–12. Existing PRs remain unchanged. Ouroboros and AGNTCY are research-only; no production execution or external activation.",
+  "checkpoints": [
+    {
+      "label": "ALV-MEMORY-001 base",
+      "commitment": "e31bf3373c7339f6eb4b2b1d07a41d9f95d9c73d",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/4"
+    },
+    {
+      "label": "ALV-WORKSHOP-004 draft",
+      "commitment": "5106018bbd560255f24d33829eee85639b37a0d2",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/5"
+    },
+    {
+      "label": "ALV-GOVERNANCE-001 draft",
+      "commitment": "6ac5ba565c466fb8c38e9cd02dcb1dd95fd0f980",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/6"
+    },
+    {
+      "label": "Original Hive.bnb reviewed revision",
+      "commitment": "66d3a8652ecad49f90fc5664962f1a8111ed309d",
+      "reference": "https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d"
+    },
+    {
+      "label": "ALV-ORIGIN-001 / ALV-GENOME-001 draft",
+      "commitment": "2e4e115cf82d654d8144324e4eb2d25a274e5fb5",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/7"
+    },
+    {
+      "label": "ALV-INHERITANCE-001 / ALV-MODIFIERS-001 draft",
+      "commitment": "02d5ce3692c94d3de6897c98b1319409cff162a1",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/8"
+    },
+    {
+      "label": "ALV-HIVE-001 / ALV-INTEROP-004 draft",
+      "commitment": "dededb4e2369e1525ff9faaa9729d8040aee3140",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/9"
+    },
+    {
+      "label": "ALV-SITE-004 / ALV-RESEARCH-001 draft",
+      "commitment": "d38849bef071da77798f4997a571cbc025257fc8",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/10"
+    },
+    {
+      "label": "ALV-PROVENANCE-001 draft",
+      "commitment": "3c2819cfed56ae3f348cae7c0770a23dfec378d6",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/11"
+    },
+    {
+      "label": "ALV-INTEROP-OURO-001 research draft",
+      "commitment": "5f3cb5ee6d05851bef7a424ef7677551a5b03013",
+      "reference": "https://github.com/Alveari/alveari.github.io/pull/12"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "ALV-INTEROP-001",
+      "status": "in-progress",
+      "scope": "Authority, discovery and coordination interfaces; action_root none.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/1"
+    },
+    {
+      "id": "ALV-INTEROP-002",
+      "status": "draft-pr",
+      "scope": "Advanced Settings, authority boundaries and recursive Queen Bee prototype.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/2"
+    },
+    {
+      "id": "ALV-INTEROP-003",
+      "status": "draft-pr",
+      "scope": "Offline authority engine, receipts and narrowly scoped protocol adapters.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/3"
+    },
+    {
+      "id": "ALV-MEMORY-001",
+      "status": "draft-pr",
+      "scope": "Local-first Memory Commons prototype with synthetic tests.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/4"
+    },
+    {
+      "id": "ALV-WORKSHOP-004",
+      "status": "draft-pr",
+      "scope": "Simple, Advanced and Developer Workshop levels and Memory Commons UI.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/5"
+    },
+    {
+      "id": "ALV-GOVERNANCE-001",
+      "status": "draft-pr",
+      "scope": "Hive Relay local governance gate and durable synthetic coordination journal.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/6"
+    },
+    {
+      "id": "ALV-ORIGIN-001",
+      "status": "draft-pr",
+      "scope": "Experimental founding-origin sidecars keep signed Genesis ancestry separate from organisational affiliation, adoption and collective founding.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/7"
+    },
+    {
+      "id": "ALV-GENOME-001",
+      "status": "draft-pr",
+      "scope": "Signed, versioned constitutional policies, provenance, extension rules and consented amendment records.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/7"
+    },
+    {
+      "id": "ALV-HIVE-001",
+      "status": "draft-pr",
+      "scope": "Reconcile the original Hive.bnb governance and memory intent with a chain-agnostic organisation primitive.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/9"
+    },
+    {
+      "id": "ALV-INHERITANCE-001",
+      "status": "draft-pr",
+      "scope": "Enforce inherited Genome limits in authority evaluation and recursive family planning without widening descendant authority.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/8"
+    },
+    {
+      "id": "ALV-MODIFIERS-001",
+      "status": "draft-pr",
+      "scope": "Composable governance policy configurations for independent agents, research, cooperatives, enterprises, DAOs and custom packs.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/8"
+    },
+    {
+      "id": "ALV-INTEROP-004",
+      "status": "draft-pr",
+      "scope": "Attributed Legatus, PCP and Context Layer adapter boundaries with preserved native signatures and conformance evidence.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/9"
+    },
+    {
+      "id": "ALV-SITE-004",
+      "status": "draft-pr",
+      "scope": "Research and developer portal refresh with preserved historic material and Genesis entry points.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/10"
+    },
+    {
+      "id": "ALV-RESEARCH-001",
+      "status": "draft-pr",
+      "scope": "Extensible research catalogue, module contribution specification and reproducible synthetic experiments.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/10"
+    },
+    {
+      "id": "ALV-PROVENANCE-001",
+      "status": "in-progress",
+      "scope": "Standing attribution policy, canonical registry, generated references and versioned project continuity.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/11"
+    },
+    {
+      "id": "ALV-VAULT-001",
+      "status": "queued",
+      "scope": "Portable identity vault, credential broker and authority-aware MCP/API/CLI adapters.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    },
+    {
+      "id": "ALV-REALITY-001",
+      "status": "queued",
+      "scope": "Umwelt observation, evidence, simulation and feedback interface; physical execution out of scope.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    },
+    {
+      "id": "WGL-HIVE-001",
+      "status": "queued",
+      "scope": "Commercial Hive Builder with free personal/local use and separately governed paid hosted organisational services.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    },
+    {
+      "id": "ALV-INTEROP-OURO-001",
+      "status": "draft-pr",
+      "scope": "Research Context Layer encrypted local-vault reuse and proposed interfaces linking portable personal context, Genesis, Memory Commons, governance, PCP, AAA, Legatus and a possible Ouroboros consumer; no implementation or private API assumptions.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pull/12"
+    },
+    {
+      "id": "ALV-INTEROP-AGNTCY-001",
+      "status": "queued",
+      "scope": "Research licensed reuse and reciprocal discovery, identity, messaging and context interfaces with AGNTCY; preserve upstream native identity and verification boundaries.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/blob/main/research/interop/agntcy-research.md"
+    },
+    {
+      "id": "ALV-RELEASE-001",
+      "status": "in-progress",
+      "scope": "Consolidate PR checkpoints with capability preservation and independent integration verification; no merge/deployment/activation.",
+      "checkpoint": "https://github.com/Alveari/alveari.github.io/pulls"
+    }
+  ]
+}

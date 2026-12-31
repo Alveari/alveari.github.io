@@ -1,0 +1,177 @@
+{
+  "profile": "alv-research-catalogue-v0.1",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "classification": "public",
+  "modules": [
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "maturity": "browser-local-prototype",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium-genesis",
+      "implementation": "https://github.com/Alveari/alveari.github.io/tree/main/genesis",
+      "licenseStatus": "upstream terms preserved; website files carry repository terms",
+      "capabilities": [
+        "local identity",
+        "manifest signature",
+        "recursive lineage verification",
+        "local permission demonstration"
+      ],
+      "limitations": [
+        "no gateway hosting",
+        "no network revocation",
+        "no autonomous activation"
+      ]
+    },
+    {
+      "id": "origin-genome",
+      "name": "Origin and Genome",
+      "maturity": "experimental-draft-pr",
+      "canonicalSource": "https://github.com/Alveari/alveari.github.io/pull/7",
+      "implementation": "https://github.com/Alveari/alveari.github.io/tree/alv-origin-genome-20261228/genesis",
+      "licenseStatus": "existing repository terms; no upstream Hive.bnb code copied",
+      "capabilities": [
+        "detached founding statement",
+        "signed policy profile",
+        "consented amendment prototype"
+      ],
+      "limitations": [
+        "experimental founding mechanisms",
+        "no network consensus",
+        "no governance authority by possession"
+      ]
+    },
+    {
+      "id": "hive",
+      "name": "Hive",
+      "maturity": "experimental-schema-draft-pr",
+      "canonicalSource": "https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d",
+      "implementation": "https://github.com/Alveari/alveari.github.io/pull/9",
+      "licenseStatus": "upstream custom terms with NOASSERTION; proposal references but does not copy upstream text or code",
+      "capabilities": [
+        "chain-agnostic organisation schema",
+        "role and relationship validation"
+      ],
+      "limitations": [
+        "no deployed organisation network",
+        "no contract or chain dependency"
+      ]
+    },
+    {
+      "id": "hive-relay",
+      "name": "Hive Relay",
+      "maturity": "offline-synthetic-prototype",
+      "canonicalSource": "https://github.com/Alveari/alveari.github.io/pull/6",
+      "implementation": "https://github.com/Alveari/alveari.github.io/tree/alv-governance-001-hive-relay-20261228/waggle/hive-relay",
+      "licenseStatus": "repository terms retained",
+      "capabilities": [
+        "offline charter evaluation",
+        "durable synthetic coordination journal"
+      ],
+      "limitations": [
+        "no live Legatus move",
+        "no legal compliance determination"
+      ]
+    },
+    {
+      "id": "commons",
+      "name": "Alvearium Commons",
+      "maturity": "upstream-reference-implementation",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium-commons",
+      "implementation": "https://github.com/DerekWiner/alvearium-commons",
+      "licenseStatus": "see authoritative repository notices",
+      "capabilities": [
+        "context provider and evidence boundaries"
+      ],
+      "limitations": [
+        "website adapters do not provide remote retrieval"
+      ]
+    },
+    {
+      "id": "rea",
+      "name": "REA",
+      "maturity": "upstream-research-and-implementation",
+      "canonicalSource": "https://github.com/DerekWiner/rea-core",
+      "implementation": "https://github.com/DerekWiner/rea-core",
+      "licenseStatus": "see authoritative repository notices",
+      "capabilities": [
+        "resource and evidence models"
+      ],
+      "limitations": [
+        "this portal does not assert REA-backed experiment truth"
+      ]
+    },
+    {
+      "id": "waggle",
+      "name": "Waggle",
+      "maturity": "architecture-proposal",
+      "canonicalSource": "https://github.com/DerekWiner/waggle.sol",
+      "implementation": "https://github.com/DerekWiner/waggle.sol",
+      "licenseStatus": "See authoritative upstream repository notices.",
+      "capabilities": [
+        "interaction and coordination architecture reference",
+        "Legatus interoperability boundary is separately attributed"
+      ],
+      "limitations": [
+        "website Hive Relay is a local synthetic prototype",
+        "no active agent or native move execution"
+      ]
+    },
+    {
+      "id": "chronosphere",
+      "name": "Chronosphere",
+      "maturity": "architecture-proposal",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium",
+      "implementation": "https://alveari.github.io/chronosphere.html",
+      "licenseStatus": "Website terms remain unchanged; check authoritative repository notices for source reuse.",
+      "capabilities": [
+        "temporal and causal architecture proposal"
+      ],
+      "limitations": [
+        "no distributed clock, causal network or temporal consensus is deployed"
+      ]
+    },
+    {
+      "id": "nectar",
+      "name": "Nectar",
+      "maturity": "architecture-proposal",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium",
+      "implementation": "https://alveari.github.io/nectar_economics.html",
+      "licenseStatus": "Website terms remain unchanged; check authoritative repository notices for source reuse.",
+      "capabilities": [
+        "optional resource and value-flow architecture proposal"
+      ],
+      "limitations": [
+        "no token, chain, payment, treasury or economic execution in this portal"
+      ]
+    },
+    {
+      "id": "kernel69",
+      "name": "Kernel69",
+      "maturity": "architecture-proposal",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium",
+      "implementation": "https://alveari.github.io/architecture_specs_alvearium.html",
+      "licenseStatus": "Website terms remain unchanged; check authoritative repository notices for source reuse.",
+      "capabilities": [
+        "governance and safety architectural proposals"
+      ],
+      "limitations": [
+        "no trust-scoring, autonomous spawning or security certification is implemented"
+      ]
+    },
+    {
+      "id": "alvearium",
+      "name": "Alvearium",
+      "maturity": "architecture-proposal",
+      "canonicalSource": "https://github.com/DerekWiner/alvearium",
+      "implementation": "https://github.com/DerekWiner/alvearium",
+      "licenseStatus": "Apache-2.0 repository license and trademark terms remain authoritative.",
+      "capabilities": [
+        "modular cooperation architecture"
+      ],
+      "limitations": [
+        "protocol proposals and implementation maturity vary by repository"
+      ]
+    }
+  ]
+}

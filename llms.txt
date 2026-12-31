@@ -42,3 +42,58 @@ For onboarding, read the Genesis versioned reference, choose the public package 
 - [Fork the Alveari website](https://github.com/Alveari/alveari.github.io/fork): The repository carries CC0 terms for site material. Check upstream terms for referenced or vendored files.
 - [Website maintenance guide](https://github.com/Alveari/alveari.github.io/blob/main/README.md)
 - [Website licence](https://github.com/Alveari/alveari.github.io/blob/main/LICENSE)
+
+
+The Genesis portal also publishes AAA discovery with `action_root: none`. Its authority modifier is a local synthetic demonstration; no autonomous agent actions are available.
+
+## Hive Relay governance prototype
+
+- [Hive Relay local prototype](waggle/hive-relay/): synthetic human-facing governance boundary, not a live Legatus executor.
+- [Hive Relay machine discovery](waggle/hive-relay/llms.txt): charter and policy profiles, journal CLI, and safety limits.
+- [Governance protocol boundary](waggle/hive-relay/governance-v0.1.md): native move names, journal integrity, and policy evidence semantics.
+
+## Evolutionary architecture sprint
+
+- [Public-safe Memory Commons project index](memory-commons/projects/index.json): versioned project status and draft checkpoints; no private session records.
+- [Origin and Genome reference](genesis/origin-genome-v0.1.md): experimental founding sidecars, signed constitutional policies and amendment boundaries.
+- [Original Hive.bnb specification](https://github.com/DerekWiner/hive.bnb/tree/66d3a8652ecad49f90fc5664962f1a8111ed309d): reviewed at an exact commit; retained as a separate upstream proposal.
+
+- [Genome governance modifiers](genesis/modifiers-v0.1.md): policy presets are configurations, never legal compliance certifications.
+- [Genome authority inheritance](genesis/genome-authority.mjs): signed ancestor ceilings apply conjunctively before a local authority decision.
+
+## Public research and developer portal
+
+- [Research catalogue](research/catalogue.json): versioned modules, canonical sources, implementation maturity, licensing status, capabilities and limitations.
+- [Human research catalogue](research/): browse module entries and reproducible work.
+- [Research discovery guide](research/llms.txt): catalogue, contribution specification and experiment metadata.
+- [Agent onboarding](agents/llms.txt): no callable production actions; public documentation and independent verification steps.
+- [Module contribution specification](research/modules/CONTRIBUTING.md): provenance, license, security boundary, positive and negative tests.
+- [Reproducible synthetic experiment](research/experiments/genome-inheritance.json): Genome authority attenuation with a verified SHA-256 fixture commitment.
+- [Previous homepage](archive/homepage-before-research-portal.html): retained historic landing-page copy.
+
+
+## Protocol provenance
+
+- [Canonical protocol registry](protocols/registry-v1.json): origins, creators, licenses, pinned versions, integration boundaries, extensions, verification and limitations.
+- [Commons license and provenance manifest](licensing/commons-manifest-v1.json): first-party CC0 scope, upstream exclusions, commercial boundaries and unresolved rights review.
+- [Generated protocol provenance reference](docs/protocol-provenance.generated.md): human-readable attribution generated from the registry.
+- [Generated architecture protocol map](architecture/protocol-map.generated.md): native primitives, external protocols, adapters and extensions.
+- [Agent-wide attribution instructions](AGENTS.md): standing provenance and downstream attribution requirements.
+- [Versioned development roadmap](ROADMAP.md): outstanding checkpoints and queued work.
+- [AGNTCY interoperability research](research/interop/agntcy-research.md): research-only; no production agents, messaging or discovery are enabled.
+- [Release candidate verification report](docs/release/alv-release-001-candidate.md): consolidation map, preservation matrix, test evidence, limitations and founder acceptance checklist.
+
+## Hive organisational model
+
+- [Hive organisational primitive proposal](hive/index.md): chain-agnostic organisation, preserved Hive.bnb provenance, and explicit proposal/implementation boundaries.
+- [Hive experimental schema](hive/organisation-v0.1-experimental.schema.json): no authority, blockchain, token, treasury, or service dependency.
+- [Hive machine discovery](hive/llms.txt): schema, validator and synthetic test links.
+- [Canonical protocol provenance registry](protocols/registry-v1.json): source identity, licenses, exact pins, adapter boundaries and evidence.
+
+## Workshop evolution interfaces
+
+- [Workshop functional parity matrix](genesis/workshop-parity-v0.2.md): Existing UI, schemas, exports, CLI and SDK operations mapped to preserved implementations and regression suites.
+- [Workshop v0.2 experimental reference](genesis/workshop-v0.2-experimental.md): presentation levels, independent limits, lazy family inspection and synthetic Memory Commons view.
+- [Experimental bounded authority lifetime schema](genesis/authority-limits-v0.2-experimental.schema.json): until-revoked means explicit local revocation tracking with finite scope, budgets, delegation, approval and compute ceilings; it is not an executor.
+- [Declarative signed organisational blueprint schema](genesis/organisational-blueprint-v0.1.schema.json): root and Queen Bee organisation data, with arbitrary scripts forbidden.
+- [Browser Memory Commons fixture](genesis/memory-workshop.mjs): synthetic-only role and collection demonstration, separate from the local SQLite CLI/SDK.

@@ -75,6 +75,56 @@ async function checkSignature(key, context, value, signature) {
     requireThat(await crypto.subtle.verify(algorithm, key, decode(signature), encoder.encode(canonical([profile, context, value]))), "Invalid " + context + " signature.");
 }
 
+// Authority workshop envelopes use a distinct signing context. This keeps their
+// signatures domain-separated from Genesis manifest, lineage, and local grants.
+export async function signAuthorityValue(key, value) {
+    return sign(key, "authority-envelope-v1", value);
+}
+
+export async function verifyAuthorityValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "authority-envelope-v1", value, signature);
+    return true;
+}
+
+export async function signSettingsValue(key, value) {
+    return sign(key, "advanced-settings-v1", value);
+}
+
+export async function verifySettingsValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "advanced-settings-v1", value, signature);
+    return true;
+}
+
+// Decision receipts have a separate signature domain from settings and Genesis packages.
+export async function signDecisionReceiptValue(key, value) {
+    return sign(key, "authority-decision-receipt-v1", value);
+}
+
+export async function verifyDecisionReceiptValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "authority-decision-receipt-v1", value, signature);
+    return true;
+}
+
+// Origin and Genome records use their own versioned signing contexts. These
+// helpers do not alter Genesis manifest or lineage signature bytes.
+export async function signOriginValue(key, value) {
+    return sign(key, "genesis-origin-v0.1-experimental", value);
+}
+
+export async function verifyOriginValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "genesis-origin-v0.1-experimental", value, signature);
+    return true;
+}
+
+export async function signGenomeValue(key, value) {
+    return sign(key, "genesis-genome-v0.1", value);
+}
+
+export async function verifyGenomeValue(publicKey, value, signature) {
+    await checkSignature(publicKey, "genesis-genome-v0.1", value, signature);
+    return true;
+}
+
 // Schema is the pinned upstream draft. These keywords cover that schema. Unknown keywords fail closed.
 function matches(value, schema) {
     return Object.entries(schema).every(([keyword, rule]) => {

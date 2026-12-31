@@ -16,17 +16,7 @@ Do not describe identity verification, production sandboxing, payment processing
 
 ## Deployment
 
-The organisation site's canonical origin is `https://alveari.github.io/`.
-Serve the root of `main` in the public `alveari/alveari.github.io` repository
-using GitHub Pages. The staged `.nojekyll` marker preserves the static HTML
-and Markdown discovery files. Relative links also work from a local HTTP
-preview. Edition 2 dossier publication metadata retains the original release
-URL and evidence.
-
-The original [website repository](https://github.com/DerekWiner/alvearium-site)
-is the history source. When creating the organisation site, carry forward its
-existing Git commits. Exclude local downloads, credentials and private backups
-from Git and from the Pages publishing source.
+This repository is configured for GitHub Pages. Check the repository's Pages settings and any configured domain before changing deployment structure.
 
 ## Maintenance
 
@@ -72,3 +62,21 @@ optional ICM context adapter. The portal reuses the Gateway Manifest schema,
 and uses native Web Crypto for its experimental proofs. Discovery, live
 gateway runtime interoperability, and chain integrations are outside this
 workshop profile.
+
+## Public research and developer portal
+
+The Alveari-hosted portal presents the Alvearium protocol architecture, independent repositories and implementation maturity.
+
+- [Public portal](https://alveari.github.io/)
+- [Genesis workshop](https://alveari.github.io/genesis/)
+- [For agents](https://alveari.github.io/agents/)
+- [Site machine guide](https://alveari.github.io/llms.txt)
+- [Genesis machine guide](https://alveari.github.io/genesis/llms.txt)
+- [Research catalogue](https://alveari.github.io/research/)
+
+Historic manifestos, specifications, whitepapers and press releases remain at their existing paths. The previous homepage is preserved at `archive/homepage-before-research-portal.html`. See the [module contribution specification](research/modules/CONTRIBUTING.md) and the [versioned catalogue](research/catalogue.json) for provenance, maturity, licensing, reproducibility and limitation requirements.
+
+
+## Protocol provenance
+
+Repository-wide attribution requirements live in [AGENTS.md](AGENTS.md). `protocols/registry-v1.json` is canonical; its human-readable documentation, architecture map and Genesis Workshop attribution data are generated with `node scripts/generate-protocol-provenance.mjs`. Run the generator with `--check` to verify checked-in outputs. The registry records exact upstream pins, licenses, integration boundaries, native extensions, evidence and limitations.

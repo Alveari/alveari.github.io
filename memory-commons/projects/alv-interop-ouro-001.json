@@ -1,0 +1,28 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrderId": "ALV-INTEROP-OURO-001",
+  "status": "draft-pr",
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "checkpoint": {
+    "reference": "https://github.com/Alveari/alveari.github.io/pull/12",
+    "commitment": "3c2819cfed56ae3f348cae7c0770a23dfec378d6"
+  },
+  "objective": "Research Sierra Catalina's Ouroboros and its public relationship to Context Layer; evaluate reuse of the existing Context Layer local vault and propose isolated, reciprocal Alvearium interfaces before any implementation.",
+  "acceptance": [
+    "Keep ALV-PROVENANCE-001 PR #11 unchanged and stack this research checkpoint independently.",
+    "Record the Context Layer local-core vault, version pin, Apache-2.0 code and CC-BY-4.0 prose scope, keyProvider boundary, maturity and known limits.",
+    "Distinguish Ouroboros public product statements from unpublished APIs, avoid private API assumptions and make no partnership claim.",
+    "Propose reciprocal, versioned interfaces among portable personal context, verified Genesis identities, Memory Commons proposals, Genome/organizational constraints, PCP authority, AAA discovery and Legatus coordination.",
+    "Provide a staged isolated testing roadmap with negative cases and explicit signature/trust boundaries.",
+    "Do not implement, deploy, activate credentials, handle real context data or change upstream repositories."
+  ],
+  "knownLimitations": [
+    "Public ouro.chat currently exposes an early-access landing page rather than an API contract.",
+    "Context Layer v0.2 and its local-core vault are experimental; its injected key provider is not a production credential broker or established cross-device recovery design.",
+    "Genesis P-256, Context Layer profile signatures, PCP native proofs and Legatus signatures remain distinct."
+  ],
+  "resume": "Read AGENTS.md, ROADMAP.md, protocols/registry-v1.json and research/interop/ouroboros-context-interoperability.md. Keep PR #11 unchanged. Any code work requires a separate follow-up work order, source/license review, pinned interface contract and isolated synthetic conformance tests."
+}

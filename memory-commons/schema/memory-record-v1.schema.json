@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/memory-commons/schema/memory-record-v1.schema.json",
+  "title": "Alvearium Memory Commons portable record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "version", "id", "project", "kind", "visibility", "epistemic_status", "title", "body", "data", "author", "created_at", "updated_at", "review_after", "status", "tags", "provenance"],
+  "properties": {
+    "profile": { "const": "alv-memory-record-v1" },
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$" },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$" },
+    "kind": { "enum": ["project_state", "decision", "approval", "task_checkpoint", "agent_handover", "note"] },
+    "visibility": { "enum": ["public", "internal", "confidential"] },
+    "epistemic_status": { "enum": ["observation", "assertion", "interpretation", "verified_fact"], "description": "A label on the record, not evidence that the claim is true." },
+    "title": { "type": "string", "minLength": 1, "maxLength": 100000 },
+    "body": { "type": "string", "minLength": 1, "maxLength": 100000 },
+    "data": { "type": "object" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 100000 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "review_after": { "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "status": { "enum": ["active", "superseded", "archived"] },
+    "tags": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 100000 } },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["origin"],
+      "properties": {
+        "origin": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "source_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "source_commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "genesis_gateway": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "authority_commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+        "chronosphere_event_id": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "decision" } }, "required": ["kind"] }, "then": { "properties": { "data": { "type": "object", "required": ["choice", "rationale", "consequences"], "properties": { "choice": { "type": "string", "minLength": 1 }, "rationale": { "type": "string", "minLength": 1 }, "consequences": { "type": "array" } } } } } },
+    { "if": { "properties": { "kind": { "const": "approval" } }, "required": ["kind"] }, "then": { "properties": { "data": { "type": "object", "required": ["request", "decision", "approved_by", "scope"], "properties": { "request": { "type": "string", "minLength": 1 }, "decision": { "enum": ["approve", "deny", "allow", "reject"] }, "approved_by": { "type": "string", "minLength": 1 }, "scope": { "oneOf": [{ "type": "string", "minLength": 1 }, { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }, { "type": "object", "minProperties": 1 }] } } } } } },
+    { "if": { "properties": { "kind": { "const": "task_checkpoint" } }, "required": ["kind"] }, "then": { "properties": { "data": { "type": "object", "required": ["task", "completed", "next", "blockers"], "properties": { "task": { "type": "string", "minLength": 1 }, "completed": { "$ref": "#/$defs/stringList" }, "next": { "$ref": "#/$defs/stringList" }, "blockers": { "$ref": "#/$defs/stringList" } } } } } },
+    { "if": { "properties": { "kind": { "const": "agent_handover" } }, "required": ["kind"] }, "then": { "properties": { "data": { "type": "object", "required": ["from", "to", "current_state", "next_actions", "constraints"], "properties": { "from": { "type": "string", "minLength": 1 }, "to": { "type": "string", "minLength": 1 }, "current_state": { "type": "string", "minLength": 1 }, "next_actions": { "$ref": "#/$defs/stringList" }, "constraints": { "$ref": "#/$defs/stringList" } } } } } },
+    { "if": { "properties": { "kind": { "const": "project_state" } }, "required": ["kind"] }, "then": { "properties": { "data": { "type": "object", "required": ["status", "current", "next", "blockers"], "properties": { "status": { "type": "string", "minLength": 1 }, "current": { "$ref": "#/$defs/stringList" }, "next": { "$ref": "#/$defs/stringList" }, "blockers": { "$ref": "#/$defs/stringList" } } } } } }
+  ],
+  "$defs": { "stringList": { "type": "array", "items": { "type": "string" } } }
+}

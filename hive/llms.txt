@@ -1,0 +1,9 @@
+# Alvearium Hive
+
+> Experimental chain-agnostic organisational primitive. This schema grants no authority and requires no blockchain, token, wallet, treasury, or deployed service.
+
+- [Hive proposal and provenance](index.md): mapping to Genesis, Genome, Commons, Waggle, Chronosphere, REA and Nectar; pinned Hive.bnb source and custom rights boundary.
+- [Experimental organisation schema](organisation-v0.1-experimental.schema.json): identities, Genome references, members, roles, organisation relationships and optional adapters.
+- [Deterministic validator](organisation.mjs): local data and graph validation only; no signature verification or execution.
+- [Attributed upstream interoperability register](../genesis/interop/upstream-attribution-v0.1.json): pinned AAA, PCP, Context Layer, Legatus and Hive.bnb sources with licensing and maturity boundaries.
+- [Synthetic tests](../tests/hive-organisation.test.mjs): cooperation, graph-cycle and provenance assertions.

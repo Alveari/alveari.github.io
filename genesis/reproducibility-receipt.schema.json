@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/genesis/reproducibility-receipt.schema.json",
+  "title": "Alvearium reproducibility receipt shell",
+  "description": "A local deterministic validation receipt, not proof of external execution or truth.",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile", "contractVersion", "fixtureSet", "inputCommitment", "result", "adapterIdentity", "recordedAt", "commitment"],
+  "properties": {
+    "profile": { "const": "alv-reproducibility-receipt-v0.1" },
+    "contractVersion": { "type": "string", "minLength": 1 },
+    "fixtureSet": { "type": "string", "minLength": 1 },
+    "inputCommitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" },
+    "result": { "enum": ["valid", "invalid"] },
+    "adapterIdentity": { "type": "string", "minLength": 1 },
+    "recordedAt": { "type": "string", "format": "date-time" },
+    "commitment": { "type": "string", "pattern": "^urn:sha256:[0-9a-f]{64}$" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alveari.github.io/memory-commons/schema/project-state-v1.schema.json",
+  "title": "Concise current project-state payload v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["status", "current", "next", "blockers"],
+  "properties": {
+    "status": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "current": { "type": "array", "maxItems": 30, "items": { "type": "string", "maxLength": 512 } },
+    "next": { "type": "array", "maxItems": 30, "items": { "type": "string", "maxLength": 512 } },
+    "blockers": { "type": "array", "maxItems": 30, "items": { "type": "string", "maxLength": 512 } },
+    "acceptance": { "type": "array", "maxItems": 40, "items": { "type": "string", "maxLength": 512 } },
+    "checkpoint_ref": { "type": ["string", "null"], "maxLength": 512 }
+  }
+}

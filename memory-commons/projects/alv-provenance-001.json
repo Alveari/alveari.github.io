@@ -1,0 +1,28 @@
+{
+  "profile": "alv-memory-project-state-v1",
+  "version": 1,
+  "classification": "public",
+  "projectId": "alvearium",
+  "workOrderId": "ALV-PROVENANCE-001",
+  "status": "in-progress",
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "checkpoint": {
+    "reference": "https://github.com/Alveari/alveari.github.io/pull/11",
+    "commitment": null
+  },
+  "objective": "Apply permanent provenance rules to all current and future work orders and maintain generated machine/human references from one pinned protocol registry.",
+  "acceptance": [
+    "Root AGENTS.md states permanent attribution, distinct protocol/adapters/extensions and downstream rules.",
+    "Registry records protocol origin, creator, upstream repository, license, pin, integration boundaries, extensions, verification and limitations.",
+    "Workshop attribution and human protocol/architecture docs are reproducibly generated from the registry.",
+    "Discovery documents link to the registry; action_root remains none.",
+    "ROADMAP and project index preserve current checkpoints and add Vault, Umwelt and WGL Hive work orders.",
+    "Automated tests verify all generated files and completeness of public provenance references."
+  ],
+  "knownLimitations": [
+    "Genesis and Waggle upstream repositories have no SPDX license declaration in the reviewed GitHub metadata.",
+    "Hive.bnb retains custom terms and NOASSERTION; no source material is copied.",
+    "PCP, Context Layer and Legatus adapter-specific evidence does not establish complete native end-to-end interoperability."
+  ],
+  "resume": "Read AGENTS.md and ROADMAP.md, validate protocols/registry-v1.json against its schema, run node scripts/generate-protocol-provenance.mjs --check and node --test tests/protocol-provenance.test.mjs, then inspect the ALV-PROVENANCE-001 draft PR. Do not deploy or activate credentials."
+}
